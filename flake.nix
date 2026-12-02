@@ -5,7 +5,7 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     # The base shell of every zeabur-oss repository: Bun, the release tools and the shared linters.
     oss = {
-      url = "github:zeabur-oss/.github/0558836e9cf7e00101c99d4fd123276e4a20fe20";
+      url = "github:zeabur-oss/.github/524114afd5e6616c12966c3b54cc5ffdc5a44805";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
