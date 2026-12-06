@@ -1,8 +1,7 @@
 name: CodeQL
 
-# Advanced setup instead of default setup, so that .github/codeql/codeql-config.yml can leave out
-# code that only tests and maintainers run. The category matches default setup's, so existing
-# alerts carry over.
+# Advanced setup, so that .github/codeql/codeql-config.yml can leave out code that only tests and
+# maintainers run. The category matches default setup's, so existing alerts carry over.
 on:
   push:
     branches: [main]
