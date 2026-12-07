@@ -73,7 +73,7 @@
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.0",
-    "@zeabur-oss/release": "github:zeabur-oss/.github#1bdb22ba01423490b6faec5f029c18c7c4e979d7",
+    "@zeabur-oss/release": "github:zeabur-oss/.github#7fc3cdbd62cc4446a6d218a08743af4ed7c78244",
     "class-variance-authority": "0.7.1",
     "cn": "0.5.2",
     "oxfmt": "0.80.0",
@@ -106,5 +106,5 @@
       "optional": true
     }
   },
-  "packageManager": "bun@1.4.4"
+  "packageManager": "bun@1.4.5"
 }
