@@ -35,6 +35,9 @@ nix develop -c scripts/ci/test.sh
 nix develop -c scripts/ci/storybook.sh  # bun run build-storybook
 ```
 
+The dev shell installs a git pre-commit hook (`scripts/hooks/pre-commit`) that checks formatting
+before each commit; CI runs the other checks.
+
 Work in Storybook (`bun run storybook`, http://localhost:6006); switch light and dark in its
 toolbar.
 
