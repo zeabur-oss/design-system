@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Format (scripts/ci/fmt.sh), lint, types, fallow, shellcheck and jactionlint. `fallow audit --base HEAD^` needs
-# the parent commit (fetch-depth: 2).
+# Format (scripts/ci/fmt.sh), lint, types, fallow, shellcheck and jactionlint.
+# `fallow audit --base HEAD^` needs the parent commit (fetch-depth: 2).
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 
