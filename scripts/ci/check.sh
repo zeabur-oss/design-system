@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Format, lint, types, fallow, shellcheck, jactionlint and nixfmt. `fallow audit --base HEAD^` needs
-# the parent commit (fetch-depth: 2).
+# Format (scripts/ci/fmt.sh), lint, types, fallow, shellcheck and jactionlint.
+# `fallow audit --base HEAD^` needs the parent commit (fetch-depth: 2).
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 
@@ -12,13 +12,11 @@ if [[ "$want" != "$have" ]]; then
   exit 1
 fi
 
-nixfmt --check flake.nix
 shellcheck scripts/ci/*.sh
 jactionlint
 bun ci
-bun run fmt:check
+scripts/ci/fmt.sh
 bun run lint
 bun run typecheck
 bun run fallow dead-code
 bun run fallow audit --base HEAD^
-bun run fallow health --report-only --css
