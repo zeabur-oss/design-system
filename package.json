@@ -72,7 +72,7 @@
     "@types/node": "26.6.11",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "@vitejs/plugin-react": "6.3.0",
+    "@vitejs/plugin-react": "6.3.1",
     "@zeabur-oss/release": "github:zeabur-oss/.github#11f16156522fcd2d7a50215025aa9f331aafc962",
     "class-variance-authority": "0.7.1",
     "cn": "0.5.2",
@@ -86,7 +86,7 @@
     "tailwindcss": "4.3.5",
     "typescript": "7.0.2",
     "unplugin-icons": "24.0.0",
-    "vite": "8.4.0"
+    "vite": "8.4.1"
   },
   "peerDependencies": {
     "@base-ui/react": "^1.8.0",
