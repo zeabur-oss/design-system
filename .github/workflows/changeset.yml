@@ -13,4 +13,4 @@ concurrency:
 
 jobs:
   changeset:
-    uses: zeabur-oss/.github/.github/workflows/changeset.yml@11f16156522fcd2d7a50215025aa9f331aafc962 # main
+    uses: zeabur-oss/.github/.github/workflows/changeset.yml@ec95bf3a8bea0839b4d90d03aafc8c1023e9fee8 # main
