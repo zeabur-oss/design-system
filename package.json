@@ -62,8 +62,8 @@
     "@base-ui/react": "1.9.0",
     "@iconify-json/ph": "1.2.2",
     "@shadcn/lint": "0.2.5",
-    "@storybook/addon-themes": "11.0.4",
-    "@storybook/react-vite": "11.0.4",
+    "@storybook/addon-themes": "11.0.5",
+    "@storybook/react-vite": "11.0.5",
     "@svgr/core": "8.1.0",
     "@svgr/plugin-jsx": "8.1.0",
     "@tailwindcss/cli": "4.3.5",
@@ -82,10 +82,10 @@
     "react-dom": "19.3.1",
     "recharts": "3.11.3",
     "sonner": "2.0.8",
-    "storybook": "11.0.4",
+    "storybook": "11.0.5",
     "tailwindcss": "4.3.5",
     "typescript": "7.0.2",
-    "unplugin-icons": "24.0.0",
+    "unplugin-icons": "24.0.1",
     "vite": "8.4.2"
   },
   "peerDependencies": {
