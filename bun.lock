@@ -8,8 +8,8 @@
         "@base-ui/react": "1.9.0",
         "@iconify-json/ph": "1.2.2",
         "@shadcn/lint": "0.2.5",
-        "@storybook/addon-themes": "11.0.4",
-        "@storybook/react-vite": "11.0.4",
+        "@storybook/addon-themes": "11.0.5",
+        "@storybook/react-vite": "11.0.5",
         "@svgr/core": "8.1.0",
         "@svgr/plugin-jsx": "8.1.0",
         "@tailwindcss/cli": "4.3.5",
@@ -28,10 +28,10 @@
         "react-dom": "19.3.1",
         "recharts": "3.11.3",
         "sonner": "2.0.8",
-        "storybook": "11.0.4",
+        "storybook": "11.0.5",
         "tailwindcss": "4.3.5",
         "typescript": "7.0.2",
-        "unplugin-icons": "24.0.0",
+        "unplugin-icons": "24.0.1",
         "vite": "8.4.2",
       },
       "peerDependencies": {
@@ -461,17 +461,17 @@
 
     "@standard-schema/utils": ["@standard-schema/utils@0.3.0", "", {}, "sha512-e7Mew686owMaPJVNNLs55PUvgz371nKgwsc4vxE49zsODpJEnxgxRo2y/OKrqueavXgZNMDVj3DdHFlaSAeU8g=="],
 
-    "@storybook/addon-themes": ["@storybook/addon-themes@11.0.4", "", { "dependencies": { "ts-dedent": "^2.2.0" }, "peerDependencies": { "storybook": "^11.0.4" } }, "sha512-RAoL/FYuhCOdJyJkOp80Ds4/zjVm10rJlgFuXLqqi3CQ2FQN4KX30vaMaq0kswmnvKcbMWHWjqP2Qku+1AACJA=="],
+    "@storybook/addon-themes": ["@storybook/addon-themes@11.0.5", "", { "dependencies": { "ts-dedent": "^2.2.0" }, "peerDependencies": { "storybook": "^11.0.5" } }, "sha512-cqoPhmafTrTFcpyOjslzfVkS419w6GB+Kov/bsyvxojl8vE4L8Zv1JdZnEGFK+GxU9OAUW5K+YcmEdUCgcHm4A=="],
 
-    "@storybook/builder-vite": ["@storybook/builder-vite@11.0.4", "", { "peerDependencies": { "storybook": "^11.0.4", "vite": "^6.3.0 || ^7.0.0 || ^8.0.0" } }, "sha512-odEg+ba6xyTDE6hHjb30DbrAFJZeJKartUjTc/zmBpaC4M6vNV3lLJ79Cv0ozGEZVDMDEIW0ryYY4ZH3H3AK2g=="],
+    "@storybook/builder-vite": ["@storybook/builder-vite@11.0.5", "", { "peerDependencies": { "storybook": "^11.0.5", "vite": "^6.3.0 || ^7.0.0 || ^8.0.0" } }, "sha512-ItSJsFVEwtuVYb/ZJqyIwjj/tkOZePYaQXS2aJ9E+dp+9MsYyGScXRz8UPg85AJrtxdhdpdgLrvMK6guBZCcLA=="],
 
     "@storybook/global": ["@storybook/global@5.0.0", "", {}, "sha512-FcOqPAXACP0I3oJ/ws6/rrPT9WGhu915Cg8D02a9YxLo0DE9zI+a9A5gRGvmQ09fiWPukqI8ZAEoQEdWUKMQdQ=="],
 
     "@storybook/icons": ["@storybook/icons@2.2.0", "", { "peerDependencies": { "react": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0" } }, "sha512-FpUB/xizIrV1ILhCIYFo+TtQNN9YEoLjfcnAW0JtOXL+BcM2aisSysI0B54JMWDnljriXySBHgN6ps4s9lb75A=="],
 
-    "@storybook/react": ["@storybook/react@11.0.4", "", { "peerDependencies": { "@types/react": "^18.0.0 || ^19.0.0", "@types/react-dom": "^18.0.0 || ^19.0.0", "react": "^18.0.0 || ^19.0.0", "react-docgen": "^8.0.2", "react-docgen-typescript": "^2.2.2", "react-dom": "^18.0.0 || ^19.0.0", "storybook": "^11.0.4", "typescript": "^5.9.0 || ^6.0.0 || ^7.0.0" }, "optionalPeers": ["@types/react", "@types/react-dom", "react-docgen", "react-docgen-typescript"] }, "sha512-Ka6mKsPVc2A4pYcNEX6IrWAqtgm88Vs2W1akp5JR1WdGOW681CKzjMYPu0L7xoy1W1QiowUqRouxjpiX1589tA=="],
+    "@storybook/react": ["@storybook/react@11.0.5", "", { "peerDependencies": { "@types/react": "^18.0.0 || ^19.0.0", "@types/react-dom": "^18.0.0 || ^19.0.0", "react": "^18.0.0 || ^19.0.0", "react-docgen": "^8.0.2", "react-docgen-typescript": "^2.2.2", "react-dom": "^18.0.0 || ^19.0.0", "storybook": "^11.0.5", "typescript": "^5.9.0 || ^6.0.0 || ^7.0.0" }, "optionalPeers": ["@types/react", "@types/react-dom", "react-docgen", "react-docgen-typescript"] }, "sha512-NgLdxWM1mtH8u+kZqsLiQYde4MQPdntd8lXywCTSMwuOJ6rOb144HInPNcLpMAQhsxj9HqHUxrqSojREOMISnw=="],
 
-    "@storybook/react-vite": ["@storybook/react-vite@11.0.4", "", { "dependencies": { "@storybook/builder-vite": "11.0.4", "@storybook/react": "11.0.4" }, "peerDependencies": { "@joshwooding/vite-plugin-react-docgen-typescript": "^0.7.0", "react": "^18.0.0 || ^19.0.0", "react-docgen": "^8.0.2", "react-docgen-typescript": "^2.2.2", "react-dom": "^18.0.0 || ^19.0.0", "storybook": "^11.0.4", "typescript": "^5.9.0 || ^6.0.0 || ^7.0.0", "vite": "^6.3.0 || ^7.0.0 || ^8.0.0" }, "optionalPeers": ["@joshwooding/vite-plugin-react-docgen-typescript", "react-docgen", "react-docgen-typescript"] }, "sha512-VzGJuRau4SRJ/TcS6MEtke1bOKBgkMV/2tKHttlgmOT9U0X5Vp9RMqz7KBG06kD2t9P/janSHOhrHCv4Ujgssw=="],
+    "@storybook/react-vite": ["@storybook/react-vite@11.0.5", "", { "dependencies": { "@storybook/builder-vite": "11.0.5", "@storybook/react": "11.0.5" }, "peerDependencies": { "@joshwooding/vite-plugin-react-docgen-typescript": "^0.7.0", "react": "^18.0.0 || ^19.0.0", "react-docgen": "^8.0.2", "react-docgen-typescript": "^2.2.2", "react-dom": "^18.0.0 || ^19.0.0", "storybook": "^11.0.5", "typescript": "^5.9.0 || ^6.0.0 || ^7.0.0", "vite": "^6.3.0 || ^7.0.0 || ^8.0.0" }, "optionalPeers": ["@joshwooding/vite-plugin-react-docgen-typescript", "react-docgen", "react-docgen-typescript"] }, "sha512-8wwJfFEXsTCf320G17ILjg0+T/AnQpnjzHNHNkfF6BZiNSAVX6DqWsVywuJnak/jzPMS+H3FHQmSDBIAFYR38A=="],
 
     "@svgr/babel-plugin-add-jsx-attribute": ["@svgr/babel-plugin-add-jsx-attribute@8.0.0", "", { "peerDependencies": { "@babel/core": "^7.0.0-0" } }, "sha512-b9MIk7yhdS1pMCZM8VeNfUlSKVRhsHZNMl5O9SfaX0l0t5wjdgu4IDzGB8bpnGBBOjGST3rRFVsaaEtI4W6f7g=="],
 
@@ -833,7 +833,7 @@
 
     "source-map-js": ["source-map-js@1.3.0", "", {}, "sha512-pdUVfIWcK0kCgK831ibqkZDcL7I9zljjOu0TQFnA+fiQ6y1CYqYB7RkTOHHO45FGMg5P/Mvk/+4ToQ7gAYAL5Q=="],
 
-    "storybook": ["storybook@11.0.4", "", { "dependencies": { "@storybook/global": "^5.0.0", "@storybook/icons": "^2.0.2", "esbuild": "^0.18.0 || ^0.19.0 || ^0.20.0 || ^0.21.0 || ^0.22.0 || ^0.23.0 || ^0.24.0 || ^0.25.0 || ^0.26.0 || ^0.27.0 || ^0.28.0", "oxc-parser": "^0.155.0", "oxc-resolver": "11.21.2" }, "peerDependencies": { "@types/react": "^18.0.0 || ^19.0.0", "prettier": "^2 || ^3" }, "optionalPeers": ["@types/react", "prettier"], "bin": "./dist/bin/dispatcher.js" }, "sha512-E2AU/jVZId9VIOszh3AuKg7tdygSOfop/UwUUrkGKCNNtpkyPdpjkUciz9m4gjAmDJN0th0VfRr0B6FY7OH27w=="],
+    "storybook": ["storybook@11.0.5", "", { "dependencies": { "@storybook/global": "^5.0.0", "@storybook/icons": "^2.0.2", "esbuild": "^0.18.0 || ^0.19.0 || ^0.20.0 || ^0.21.0 || ^0.22.0 || ^0.23.0 || ^0.24.0 || ^0.25.0 || ^0.26.0 || ^0.27.0 || ^0.28.0", "oxc-parser": "^0.155.0", "oxc-resolver": "11.21.2" }, "peerDependencies": { "@types/react": "^18.0.0 || ^19.0.0", "prettier": "^2 || ^3" }, "optionalPeers": ["@types/react", "prettier"], "bin": "./dist/bin/dispatcher.js" }, "sha512-Qiz/9POV4OBDEPXPVE7KgRVKThXiqRZPiJ8JNyZgYqoTDb/kaNWB5xfviUUqG3E4UoIXuE+fsAgq5qutDdH0xw=="],
 
     "svg-parser": ["svg-parser@2.1.0", "", {}, "sha512-bwLf38YmY+TDYHJw1Ex0Co8c4yeXuJAo8YnXGZrscxrvYoVVIvLeniEkV1Ks/54VteMnL4FtyN1+P+TZJdUPmQ=="],
 
@@ -861,7 +861,7 @@
 
     "unplugin": ["unplugin@3.7.0", "", { "dependencies": { "@jridgewell/remapping": "^2.3.5", "@rolldown/pluginutils": "^1.0.1", "picomatch": "^4.0.7", "webpack-virtual-modules": "^0.6.2" }, "peerDependencies": { "@farmfe/core": "*", "@rsbuild/core": "*", "@rspack/core": "*", "bun-types-no-globals": "*", "esbuild": "*", "rolldown": "*", "rollup": "*", "unloader": "*", "vite": "*", "webpack": "*" }, "optionalPeers": ["@farmfe/core", "@rsbuild/core", "@rspack/core", "bun-types-no-globals", "esbuild", "rolldown", "rollup", "unloader", "vite", "webpack"] }, "sha512-GrM2uq3DQo3hvLU2FjeYhooJ8BY9N6j1Fbzgx7Pta3VVJevsD3VP4dPjZkZOS0mLvN8w9zzr9OlP+31bSMyuLw=="],
 
-    "unplugin-icons": ["unplugin-icons@24.0.0", "", { "dependencies": { "@antfu/install-pkg": "^1.1.0", "@iconify/utils": "^3.1.7", "local-pkg": "^1.2.1", "obug": "^2.2.1", "unplugin": "^3.3.0" }, "peerDependencies": { "@svgr/core": ">=7.0.0", "@svgx/core": "^1.0.1", "@vue/compiler-sfc": "^3.0.2", "@vue/compiler-vapor": "^3.6.0-rc.5", "svelte": "^3.0.0 || ^4.0.0 || ^5.0.0" }, "optionalPeers": ["@svgr/core", "@svgx/core", "@vue/compiler-sfc", "@vue/compiler-vapor", "svelte"] }, "sha512-wV6c7I0PtiIP8KIU7Z1Ukyc2uzgY9ind3RXNu7j63L9qTWDn7CzLnW9FD57DKbfGpWKQv3qyV2PCtBG8Y5Llcg=="],
+    "unplugin-icons": ["unplugin-icons@24.0.1", "", { "dependencies": { "@antfu/install-pkg": "^1.1.0", "@iconify/utils": "^3.1.7", "local-pkg": "^1.2.1", "obug": "^2.2.1", "unplugin": "^3.3.0" }, "peerDependencies": { "@svgr/core": ">=7.0.0", "@svgx/core": "^1.0.1", "@vue/compiler-sfc": "^3.0.2", "@vue/compiler-vapor": "^3.6.0-rc.5", "svelte": "^3.0.0 || ^4.0.0 || ^5.0.0" }, "optionalPeers": ["@svgr/core", "@svgx/core", "@vue/compiler-sfc", "@vue/compiler-vapor", "svelte"] }, "sha512-ytmJ1odUqKQ0ED2EdwfQ+wTRsKrqZZczrHbMTZnu+0pD6+2Qwea5R2vGVnsiDEbCYARu9wsKoppgSNoK3Dg2SQ=="],
 
     "update-browserslist-db": ["update-browserslist-db@1.4.0", "", { "dependencies": { "escalade": "^3.2.0", "picocolors": "^1.1.1" }, "peerDependencies": { "browserslist": ">= 4.21.0" }, "bin": { "update-browserslist-db": "cli.js" } }, "sha512-WPJuOnjI9FWDct4fB+ej4Mz8opLaw5CDcZ2t44tFZ0vIQVYWzBhWR3mkixuUj/A7+vY4V9+ApOZ2YYLwdgq46w=="],
 
