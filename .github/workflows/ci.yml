@@ -16,36 +16,51 @@ concurrency:
 
 jobs:
   check:
+    name: Lint and typecheck
     runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           # fallow audit compares HEAD with HEAD^ (on a pull request, the base branch).
           fetch-depth: 2
-      - uses: zeabur-oss/.github/actions/ci-setup@504fcd8ea660e3472c75ced3b1ecfb45f6618cf0 # main
-      - run: nix develop -c scripts/ci/check.sh
+      - name: Set up Nix
+        uses: zeabur-oss/.github/actions/ci-setup@504fcd8ea660e3472c75ced3b1ecfb45f6618cf0 # main
+      - name: Check release dependencies
+        if: github.head_ref == 'release/next' || github.event_name == 'merge_group'
+        uses: zeabur-oss/.github/actions/release-check@89908012fba446e41eaf03cc7307ba319e2af913 # main
+      - name: Lint and typecheck
+        run: nix develop -c scripts/ci/check.sh
 
   test:
+    name: Component tests
     runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: zeabur-oss/.github/actions/ci-setup@504fcd8ea660e3472c75ced3b1ecfb45f6618cf0 # main
-      - run: nix develop -c scripts/ci/test.sh
+      - name: Set up Nix
+        uses: zeabur-oss/.github/actions/ci-setup@504fcd8ea660e3472c75ced3b1ecfb45f6618cf0 # main
+      - name: Run tests
+        uses: zeabur-oss/.github/actions/ci-test@89908012fba446e41eaf03cc7307ba319e2af913 # main
 
   storybook:
+    name: Build Storybook
     runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: zeabur-oss/.github/actions/ci-setup@504fcd8ea660e3472c75ced3b1ecfb45f6618cf0 # main
-      - run: nix develop -c scripts/ci/storybook.sh
+      - name: Set up Nix
+        uses: zeabur-oss/.github/actions/ci-setup@504fcd8ea660e3472c75ced3b1ecfb45f6618cf0 # main
+      - name: Build Storybook
+        run: nix develop -c scripts/ci/storybook.sh
 
   # The check rulesets require.
   ok:
@@ -54,6 +69,10 @@ jobs:
     needs: [check, test, storybook]
     runs-on: ubuntu-slim
     timeout-minutes: 5
+    permissions:
+      actions: read
     steps:
-      - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
-        run: exit 1
+      - name: Report failed jobs
+        uses: zeabur-oss/.github/actions/ci-result@89908012fba446e41eaf03cc7307ba319e2af913 # main
+        with:
+          results: ${{ toJSON(needs) }}
