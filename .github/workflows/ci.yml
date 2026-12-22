@@ -27,10 +27,10 @@ jobs:
           # fallow audit compares HEAD with HEAD^ (on a pull request, the base branch).
           fetch-depth: 2
       - name: Set up Nix
-        uses: zeabur-oss/.github/actions/ci-setup@504fcd8ea660e3472c75ced3b1ecfb45f6618cf0 # main
+        uses: zeabur-oss/.github/actions/ci-setup@04f6352ae505034516bbe14e08f1727367a897ec # main
       - name: Check release dependencies
         if: github.head_ref == 'release/next' || github.event_name == 'merge_group'
-        uses: zeabur-oss/.github/actions/release-check@89908012fba446e41eaf03cc7307ba319e2af913 # main
+        uses: zeabur-oss/.github/actions/release-check@04f6352ae505034516bbe14e08f1727367a897ec # main
       - name: Lint and typecheck
         run: nix develop -c scripts/ci/check.sh
 
@@ -44,9 +44,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Set up Nix
-        uses: zeabur-oss/.github/actions/ci-setup@504fcd8ea660e3472c75ced3b1ecfb45f6618cf0 # main
+        uses: zeabur-oss/.github/actions/ci-setup@04f6352ae505034516bbe14e08f1727367a897ec # main
       - name: Run tests
-        uses: zeabur-oss/.github/actions/ci-test@89908012fba446e41eaf03cc7307ba319e2af913 # main
+        uses: zeabur-oss/.github/actions/ci-test@04f6352ae505034516bbe14e08f1727367a897ec # main
 
   storybook:
     name: Build Storybook
@@ -58,7 +58,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Set up Nix
-        uses: zeabur-oss/.github/actions/ci-setup@504fcd8ea660e3472c75ced3b1ecfb45f6618cf0 # main
+        uses: zeabur-oss/.github/actions/ci-setup@04f6352ae505034516bbe14e08f1727367a897ec # main
       - name: Build Storybook
         run: nix develop -c scripts/ci/storybook.sh
 
@@ -73,6 +73,6 @@ jobs:
       actions: read
     steps:
       - name: Report failed jobs
-        uses: zeabur-oss/.github/actions/ci-result@89908012fba446e41eaf03cc7307ba319e2af913 # main
+        uses: zeabur-oss/.github/actions/ci-result@04f6352ae505034516bbe14e08f1727367a897ec # main
         with:
           results: ${{ toJSON(needs) }}
