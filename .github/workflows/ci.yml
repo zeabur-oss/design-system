@@ -16,36 +16,48 @@ concurrency:
 
 jobs:
   check:
+    name: Lint and typecheck
     runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           # fallow audit compares HEAD with HEAD^ (on a pull request, the base branch).
           fetch-depth: 2
-      - uses: zeabur-oss/.github/actions/ci-setup@504fcd8ea660e3472c75ced3b1ecfb45f6618cf0 # main
-      - run: nix develop -c scripts/ci/check.sh
+      - name: Set up Nix
+        uses: zeabur-oss/.github/actions/ci-setup@504fcd8ea660e3472c75ced3b1ecfb45f6618cf0 # main
+      - name: Lint and typecheck
+        run: nix develop -c scripts/ci/check.sh
 
   test:
+    name: Component tests
     runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: zeabur-oss/.github/actions/ci-setup@504fcd8ea660e3472c75ced3b1ecfb45f6618cf0 # main
-      - run: nix develop -c scripts/ci/test.sh
+      - name: Set up Nix
+        uses: zeabur-oss/.github/actions/ci-setup@504fcd8ea660e3472c75ced3b1ecfb45f6618cf0 # main
+      - name: Run tests
+        run: nix develop -c scripts/ci/test.sh
 
   storybook:
+    name: Build Storybook
     runs-on: ubuntu-26.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: zeabur-oss/.github/actions/ci-setup@504fcd8ea660e3472c75ced3b1ecfb45f6618cf0 # main
-      - run: nix develop -c scripts/ci/storybook.sh
+      - name: Set up Nix
+        uses: zeabur-oss/.github/actions/ci-setup@504fcd8ea660e3472c75ced3b1ecfb45f6618cf0 # main
+      - name: Build Storybook
+        run: nix develop -c scripts/ci/storybook.sh
 
   release-dependencies:
     uses: zeabur-oss/.github/.github/workflows/release-check.yml@6ca074e8b4c52c23895d5b0d8bbe03c35539c0a2 # main
