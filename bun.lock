@@ -19,7 +19,7 @@
         "@types/react": "19.3.3",
         "@types/react-dom": "19.3.0",
         "@vitejs/plugin-react": "6.3.1",
-        "@zeabur-oss/release": "github:zeabur-oss/.github#89908012fba446e41eaf03cc7307ba319e2af913",
+        "@zeabur-oss/release": "github:zeabur-oss/.github#04f6352ae505034516bbe14e08f1727367a897ec",
         "class-variance-authority": "0.7.1",
         "cn": "0.5.2",
         "oxfmt": "0.82.0",
@@ -603,7 +603,7 @@
 
     "@vitejs/plugin-react": ["@vitejs/plugin-react@6.3.1", "", { "dependencies": { "@rolldown/pluginutils": "^1.1.1" }, "peerDependencies": { "@rolldown/plugin-babel": "^0.1.7 || ^0.2.0 || ^0.3.0", "babel-plugin-react-compiler": "^1.0.0", "oxc-transform-react": ">=0.152.0 <0.157.0", "vite": "^8.0.0" }, "optionalPeers": ["@rolldown/plugin-babel", "babel-plugin-react-compiler", "oxc-transform-react"] }, "sha512-kYc/mQZ8hnpFXNJXdrbm6kUbLya+V+Q5o3V2j06tR+4lVSyY9Pgx0eBw+eYTVseNUiMY2hr/3PM/EHVOYNKuHw=="],
 
-    "@zeabur-oss/release": ["@zeabur-oss/release@github:zeabur-oss/.github#8990801", { "bin": { "zeabur-oss-release": "./release/cli.ts", "zeabur-oss-unsafe-report": "./checks/unsafe-report.ts", "zeabur-oss-levels": "./checks/levels.ts" } }, "zeabur-oss-.github-8990801", "sha512-3hdzjlTO4qaYQWNIm14yTbAv9Dv46w2n9hY9zYYANoHj9UdKxOH0prFPDuYpVB8b/X6nl7OgoqhSSIlH3O1vTA=="],
+    "@zeabur-oss/release": ["@zeabur-oss/release@github:zeabur-oss/.github#04f6352", { "bin": { "zeabur-oss-release": "./release/cli.ts", "zeabur-oss-unsafe-report": "./checks/unsafe-report.ts", "zeabur-oss-levels": "./checks/levels.ts" } }, "zeabur-oss-.github-04f6352", "sha512-EY4VbD07IlZ6vnTElFNaJQNO2HMWFRwPpV1IUjH3v59eD1xYWLwYzNQUNaYE9Xg+qmGoPaj7Hj89vjVADoEFdw=="],
 
     "@zeabur/covers": ["@zeabur/covers@workspace:covers"],
 
