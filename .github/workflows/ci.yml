@@ -28,6 +28,9 @@ jobs:
           fetch-depth: 2
       - name: Set up Nix
         uses: zeabur-oss/.github/actions/ci-setup@504fcd8ea660e3472c75ced3b1ecfb45f6618cf0 # main
+      - name: Check release dependencies
+        if: github.head_ref == 'release/next' || github.event_name == 'merge_group'
+        uses: zeabur-oss/.github/actions/release-check@89908012fba446e41eaf03cc7307ba319e2af913 # main
       - name: Lint and typecheck
         run: nix develop -c scripts/ci/check.sh
 
@@ -43,7 +46,7 @@ jobs:
       - name: Set up Nix
         uses: zeabur-oss/.github/actions/ci-setup@504fcd8ea660e3472c75ced3b1ecfb45f6618cf0 # main
       - name: Run tests
-        run: nix develop -c scripts/ci/test.sh
+        uses: zeabur-oss/.github/actions/ci-test@89908012fba446e41eaf03cc7307ba319e2af913 # main
 
   storybook:
     name: Build Storybook
@@ -59,16 +62,17 @@ jobs:
       - name: Build Storybook
         run: nix develop -c scripts/ci/storybook.sh
 
-  release-dependencies:
-    uses: zeabur-oss/.github/.github/workflows/release-check.yml@6ca074e8b4c52c23895d5b0d8bbe03c35539c0a2 # main
-
   # The check rulesets require.
   ok:
     name: ci / ok
     if: always()
-    needs: [release-dependencies, check, test, storybook]
+    needs: [check, test, storybook]
     runs-on: ubuntu-slim
     timeout-minutes: 5
+    permissions:
+      actions: read
     steps:
-      - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
-        run: exit 1
+      - name: Report failed jobs
+        uses: zeabur-oss/.github/actions/ci-result@89908012fba446e41eaf03cc7307ba319e2af913 # main
+        with:
+          results: ${{ toJSON(needs) }}
