@@ -47,11 +47,14 @@ jobs:
       - uses: zeabur-oss/.github/actions/ci-setup@504fcd8ea660e3472c75ced3b1ecfb45f6618cf0 # main
       - run: nix develop -c scripts/ci/storybook.sh
 
+  release-dependencies:
+    uses: zeabur-oss/.github/.github/workflows/release-check.yml@442e671a54e634544f1608c93ad1ed62f72e3ff6 # main
+
   # The check rulesets require.
   ok:
     name: ci / ok
     if: always()
-    needs: [check, test, storybook]
+    needs: [release-dependencies, check, test, storybook]
     runs-on: ubuntu-slim
     timeout-minutes: 5
     steps:

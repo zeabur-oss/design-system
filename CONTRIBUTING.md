@@ -114,9 +114,10 @@ Choose the level by the effect on apps: `major` when an app has to change (`mino
 its title has `!`; label the pull request `changelog: none` when its title is `feat`, `fix` or
 `perf` and apps see no difference. The Changeset check enforces this.
 
-A maintainer releases by running the Release pull request workflow, with `prerelease: rc` for a
-release candidate: knope turns the change files into the next `CHANGELOG.md` section and the
-version in `package.json`, and zeabur-oss-bot opens `chore(release): vX.Y.Z`. Merging it makes the
+The bot updates `release/next` from changesets on main. Review its dependency table and
+wait for the required checks. Edit the source changesets on main to change the notes.
+Run **Release pull request** manually for a version override or `prerelease: rc`.
+Merging it makes the
 bot tag the merge commit, and the tag publishes the package to npm (`next` for a pre-release).
 
 ## Vendored files
