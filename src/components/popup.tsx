@@ -11,6 +11,7 @@ import {
   type ReactElement,
   type ReactNode,
 } from "react"
+import { flushSync } from "react-dom"
 
 export type Parts = typeof import("./popup-parts")
 
@@ -61,22 +62,20 @@ const pathOf = (element: Element) => {
   return path
 }
 
-// Swapping in Base UI's triggers replaces the focused element; refocus its replacement.
+// Swapping in Base UI's triggers replaces the focused element; refocus its replacement. Both happen
+// in one task, so no key press comes between them.
 function keepFocus(notify: () => void) {
   const active = document.activeElement
   const focused = active && active !== document.body ? active : undefined
   const path = focused && pathOf(focused)
-  notify()
+  flushSync(notify)
   if (!focused || !path) return
-  // After React has rendered the change, which it does in a microtask.
-  setTimeout(() => {
-    if (focused.isConnected || document.activeElement !== document.body) return
-    const element = path.reduce<Element | undefined>(
-      (at, index) => (at ? childrenOf(at)[index] : undefined),
-      document.documentElement,
-    )
-    if (element instanceof HTMLElement) element.focus({ preventScroll: true })
-  })
+  if (focused.isConnected || document.activeElement !== document.body) return
+  const element = path.reduce<Element | undefined>(
+    (at, index) => (at ? childrenOf(at)[index] : undefined),
+    document.documentElement,
+  )
+  if (element instanceof HTMLElement) element.focus({ preventScroll: true })
 }
 
 const inBrowser = typeof document !== "undefined"
