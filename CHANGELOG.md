@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. Versions follow [Semantic Versioning](https://semver.org/); each section comes from the change files in `.changeset/` (CONTRIBUTING.md, "Changelog and releases").
 
+## 0.1.7 (2026-12-24)
+
+### Fixes
+
+#### A key press right after the page loads reaches the focused menu or popover trigger
+
+The trigger lost its focus for a moment when the popups' code arrived. A key pressed in that moment did nothing.
+
 ## 0.1.6 (2026-11-21)
 
 ### Features
