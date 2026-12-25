@@ -66,6 +66,7 @@ function DockResizer({
       aria-valuenow={value}
       aria-valuemin={min}
       aria-valuemax={max}
+      // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a separator that keys move is a widget
       tabIndex={0}
       onPointerDown={(event) => {
         if (event.button !== 0) return
