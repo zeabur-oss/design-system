@@ -3,7 +3,7 @@ import { describe, test, expect } from "bun:test"
 import { createElement as h, type ReactElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 
-import { Dialog, DialogContent, DialogTitle } from "./dialog"
+import { Dialog, DialogTitle } from "./dialog"
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "./menu"
 import { Popover, PopoverContent, PopoverTrigger } from "./popover"
 import { loader, pendingTriggerProps, popups, type TriggerKeyPress } from "./popup"
@@ -101,9 +101,16 @@ describe("popups before their code arrives", () => {
     expect(asked).toStrictEqual([true, true, true])
   })
 
-  test("an open popup asks for its code, and shows nothing until it is there", async () => {
+  test("a dialog does not wait for the popups' code", () => {
+    // The server renders no portal, so the title stands outside DialogContent.
+    const markup = renderToStaticMarkup(h(Dialog, { open: true }, h(DialogTitle, null, "Review")))
+    expect(markup).toContain("Review</h2>")
+    expect(popups.get()).toBe(undefined)
+  })
+
+  test("an open popover shows nothing until its code is there", async () => {
     const markup = renderToStaticMarkup(
-      h(Dialog, { open: true }, h(DialogContent, null, h(DialogTitle, null, "Find"))),
+      h(Popover, { open: true }, h(PopoverContent, null, "English")),
     )
     expect(markup).toBe("")
     const parts = await popups.load()

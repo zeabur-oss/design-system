@@ -2,6 +2,10 @@ import { expect, test } from "bun:test"
 import { readFileSync } from "node:fs"
 import { resolve } from "node:path"
 
+import { createElement as h } from "react"
+import { renderToStaticMarkup } from "react-dom/server"
+
+import { SummaryCardFact } from "./components/summary-card"
 import { group } from "./test-support"
 
 const tokens = readFileSync(resolve(import.meta.dirname, "tokens.css"), "utf8")
@@ -79,4 +83,14 @@ test("fail-strong text on each secondary-destructive stop is 4.5:1 or more", () 
     expect(ratio(light, onLight)).toBeGreaterThanOrEqual(4.5)
     expect(ratio(dark, onDark)).toBeGreaterThanOrEqual(4.5)
   }
+})
+
+test("a summary card's labels are 4.5:1 or more on the card", () => {
+  const markup = renderToStaticMarkup(h(SummaryCardFact, { label: "Server", children: "a" }))
+  const label = /<dt class="[^"]*\btext-(main|secondary|tertiary)\b/.exec(markup)
+  if (!label) throw new Error("the label has no text colour")
+  const [light, dark] = rgb(`text-${group(label)}`)
+  const [onLight, onDark] = rgb("surface")
+  expect(ratio(light, onLight)).toBeGreaterThanOrEqual(4.5)
+  expect(ratio(dark, onDark)).toBeGreaterThanOrEqual(4.5)
 })

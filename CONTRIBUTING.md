@@ -78,9 +78,9 @@ an app repeats becomes a variant or size here, not a className in the app.
 - **Names are an interface**: apps that import them use the same component,
   prop, variant, token and utility names (`src/compat.test.ts` lists them). Add; do not rename or
   remove without a major change that says so.
-- Menus, popovers, tooltips and dialogs go through `src/components/popup.tsx`, which loads their
-  Base UI code after the first page; do not import `@base-ui/react/{menu,popover,tooltip,dialog}`
-  directly elsewhere.
+- Menus, popovers and tooltips go through `src/components/popup.tsx`, which loads their Base UI
+  code after the first page; do not import `@base-ui/react/{menu,popover,tooltip}` directly
+  elsewhere. `dialog.tsx` imports its own, since apps open dialogs without a trigger.
 - **Comments** say only what the code cannot: a non-obvious constraint, a browser or library quirk
   and its cause, a workaround. No design rationale, history, measurements or restated code; prefer
   a better name. A decision users need goes in the README, briefly.
