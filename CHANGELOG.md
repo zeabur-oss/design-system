@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here. Versions follow [Semantic Versioning](https://semver.org/); each section comes from the change files in `.changeset/` (CONTRIBUTING.md, "Changelog and releases").
 
+## 0.1.8 (2026-12-25)
+
+### Features
+
+#### `SplitButton` offers other ways to do the same thing
+
+The button runs the usual action. The arrow beside it opens a menu with the other ways, and an item runs as soon as it is chosen. The first item always repeats the button.
+
+`MenuItem` takes a `description`, one line under the item that says what it does. A primary button that opens a menu now keeps its hover look while the menu is open.
+
 ## 0.1.7 (2026-12-24)
 
 ### Fixes
