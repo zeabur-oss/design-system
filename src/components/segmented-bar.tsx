@@ -15,16 +15,18 @@ function getUsageColor(value: number, warning = 0.7, severe = 0.85) {
 type BarPart = { value: number; color: string }
 
 /** Stacked parts as cell ranges: boundaries follow the running total so slices never drift
- * apart, and a part above zero always has at least one cell. */
+ * apart, and a part above zero has at least one cell while there are cells enough. */
 function partRanges(parts: readonly BarPart[], segments: number) {
   const ranges: { start: number; end: number; color: string }[] = []
   let total = 0
   let cursor = 0
-  for (const part of parts) {
-    total += Math.max(0, part.value)
-    let end = Math.min(segments, Math.round(total * segments))
-    if (end <= cursor && part.value > 0) end = Math.min(segments, cursor + 1)
-    if (end > cursor) ranges.push({ start: cursor, end, color: part.color })
+  const shown = parts.filter((part) => part.value > 0)
+  for (const [index, part] of shown.entries()) {
+    total += part.value
+    const after = shown.length > segments ? 0 : shown.length - index - 1
+    const end = Math.min(segments - after, Math.max(cursor + 1, Math.round(total * segments)))
+    if (end <= cursor) continue
+    ranges.push({ start: cursor, end, color: part.color })
     cursor = end
   }
   return ranges

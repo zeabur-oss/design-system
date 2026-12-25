@@ -1,7 +1,7 @@
 import { cva } from "class-variance-authority"
 
 export const inputVariants = cva(
-  "w-full min-w-0 rounded-md border border-input bg-transparent text-main transition-input duration-150 outline-none placeholder:text-tertiary focus:border-ring focus:ring-1 focus:ring-ring/20 disabled:cursor-not-allowed disabled:bg-v2-surface-active disabled:text-secondary read-only:cursor-default read-only:bg-v2-surface-active read-only:text-secondary read-only:focus:border-input read-only:focus:ring-0 aria-invalid:border-destructive aria-invalid:focus:ring-destructive/20 file:inline-flex file:h-6 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-main",
+  "w-full min-w-0 rounded-md border border-input bg-transparent text-main transition-input duration-150 outline-none placeholder:text-tertiary focus:border-ring focus:ring-1 focus:ring-ring/20 disabled:cursor-not-allowed disabled:bg-v2-surface-active disabled:text-secondary read-only:cursor-default read-only:bg-v2-surface-active read-only:text-secondary aria-invalid:border-destructive aria-invalid:focus:ring-destructive/20 file:inline-flex file:h-6 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-main",
   {
     variants: {
       size: {

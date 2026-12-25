@@ -117,7 +117,7 @@ function SummaryCardFact({
       data-slot="summary-card-fact"
       className={cn("flex min-w-0 items-center gap-x-4", className)}
     >
-      <dt className="w-fact-label shrink-0 font-medium text-tertiary">{label}</dt>
+      <dt className="w-fact-label shrink-0 font-medium text-secondary">{label}</dt>
       <dd className="flex min-w-0 flex-1 items-center gap-1.5 text-main [&>svg]:size-3.5 [&>svg]:shrink-0 [&>svg]:text-secondary">
         {children}
       </dd>

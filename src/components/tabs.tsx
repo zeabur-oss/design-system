@@ -12,7 +12,7 @@ function Tabs({
   return (
     <TabsPrimitive.Root
       data-slot="tabs"
-      data-orientation={orientation}
+      orientation={orientation}
       data-variant={variant}
       className={cn(
         "group/tabs flex gap-3 data-horizontal:flex-col data-[variant=page]:gap-0",

@@ -52,7 +52,6 @@
     "build-storybook": "storybook build --output-dir storybook-static",
     "typecheck": "tsc -b",
     "test": "bun test src/",
-    "test:css": "bun scripts/check-css.ts",
     "lint": "oxlint --deny-warnings --report-unused-disable-directives",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",

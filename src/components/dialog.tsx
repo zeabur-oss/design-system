@@ -1,4 +1,4 @@
-import type { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
+import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 import type { VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 import XIcon from "~icons/ph/x"
@@ -13,24 +13,12 @@ import {
   dialogHeaderVariants,
   dialogTitleVariants,
 } from "../variants/dialog"
-import { PendingRoot, useLoadedPopups, useOpen, usePopups, type RootProps } from "./popup"
+import type { RootProps } from "./popup"
 
-function Dialog({
-  open,
-  defaultOpen,
-  onOpenChange,
-  ...props
-}: RootProps<DialogPrimitive.Root.Props>) {
-  const state = useOpen(open, defaultOpen, onOpenChange)
-  if (!state.parts) return <PendingRoot setOpen={state.setOpen}>{props.children}</PendingRoot>
-  return (
-    <state.parts.Dialog.Root
-      data-slot="dialog"
-      {...props}
-      open={state.open}
-      onOpenChange={(next) => state.setOpen(next)}
-    />
-  )
+// Not from popup.tsx: an app opens a dialog without a trigger, so code that failed to load would
+// leave nothing on the page to press again.
+function Dialog(props: RootProps<DialogPrimitive.Root.Props>) {
+  return <DialogPrimitive.Root data-slot="dialog" {...props} />
 }
 
 function DialogContent({
@@ -41,18 +29,15 @@ function DialogContent({
   ...props
 }: DialogPrimitive.Popup.Props &
   VariantProps<typeof dialogContentVariants> & { backdropClassName?: string }) {
-  const parts = usePopups()
-  if (!parts) return null
-  const { Dialog: D } = parts
   return (
-    <D.Portal>
-      <D.Backdrop className={cn(dialogBackdropVariants(), backdropClassName)} />
-      <D.Popup
+    <DialogPrimitive.Portal>
+      <DialogPrimitive.Backdrop className={cn(dialogBackdropVariants(), backdropClassName)} />
+      <DialogPrimitive.Popup
         data-slot="dialog-content"
         className={cn(dialogContentVariants({ variant, position, className }))}
         {...props}
       />
-    </D.Portal>
+    </DialogPrimitive.Portal>
   )
 }
 
@@ -81,16 +66,18 @@ function DialogHeader({
 }
 
 function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props) {
-  const { Dialog: D } = useLoadedPopups()
   return (
-    <D.Title data-slot="dialog-title" className={cn(dialogTitleVariants(), className)} {...props} />
+    <DialogPrimitive.Title
+      data-slot="dialog-title"
+      className={cn(dialogTitleVariants(), className)}
+      {...props}
+    />
   )
 }
 
 function DialogDescription({ className, ...props }: DialogPrimitive.Description.Props) {
-  const { Dialog: D } = useLoadedPopups()
   return (
-    <D.Description
+    <DialogPrimitive.Description
       data-slot="dialog-description"
       className={cn(dialogDescriptionVariants(), className)}
       {...props}
@@ -119,16 +106,17 @@ function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 function DialogClose(props: DialogPrimitive.Close.Props) {
-  const { Dialog: D } = useLoadedPopups()
-  return <D.Close {...props} />
+  return <DialogPrimitive.Close {...props} />
 }
 
 function DialogCloseButton({ label = "Close", className }: { label?: string; className?: string }) {
-  const { Dialog: D } = useLoadedPopups()
   return (
-    <D.Close aria-label={label} className={cn(dialogCloseButtonVariants(), className)}>
+    <DialogPrimitive.Close
+      aria-label={label}
+      className={cn(dialogCloseButtonVariants(), className)}
+    >
       <XIcon className="size-4" aria-hidden="true" />
-    </D.Close>
+    </DialogPrimitive.Close>
   )
 }
 
