@@ -61,7 +61,9 @@
   border-bottom: 1px solid transparent;
   background-origin: border-box;
   box-shadow: 0 0 0 1px var(--button-outline);
-  &:hover:not(:disabled) {
+  &:hover:not(:disabled),
+  &[aria-expanded="true"],
+  &[data-popup-open] {
     background-image: linear-gradient(
       to bottom,
       var(--primary-hover-from),

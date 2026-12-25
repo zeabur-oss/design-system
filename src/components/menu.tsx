@@ -1,5 +1,6 @@
 import type { Menu as MenuPrimitive } from "@base-ui/react/menu"
 import { cn } from "cn"
+import { useId, type ReactNode } from "react"
 
 import {
   PendingRoot,
@@ -57,8 +58,18 @@ function MenuContent({
   )
 }
 
-function MenuItem({ className, ...props }: MenuPrimitive.Item.Props) {
+function MenuItem({
+  className,
+  description,
+  children,
+  ...props
+}: MenuPrimitive.Item.Props & {
+  /** One line under the item about what it does. */
+  description?: ReactNode
+}) {
   const { Menu: M } = useLoadedPopups()
+  const id = useId()
+  const described = description != null
   return (
     <M.Item
       data-slot="menu-item"
@@ -66,8 +77,23 @@ function MenuItem({ className, ...props }: MenuPrimitive.Item.Props) {
         "flex w-full cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-2 text-secondary transition-colors outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-v2-surface-hover data-highlighted:text-main [&_svg]:size-4 [&_svg]:shrink-0",
         className,
       )}
+      aria-labelledby={described ? `${id}-label` : undefined}
+      aria-describedby={described ? `${id}-description` : undefined}
       {...props}
-    />
+    >
+      {described ? (
+        <span className="flex min-w-0 flex-col gap-0.5">
+          <span id={`${id}-label`} className="flex items-center gap-2.5 text-main">
+            {children}
+          </span>
+          <span id={`${id}-description`} className="type-meta text-secondary">
+            {description}
+          </span>
+        </span>
+      ) : (
+        children
+      )}
+    </M.Item>
   )
 }
 

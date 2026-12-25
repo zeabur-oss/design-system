@@ -68,6 +68,7 @@ const exports: Record<string, string[]> = {
   skeleton: ["Skeleton", "skeletonVariants"],
   sonner: ["Toaster"],
   spinner: ["Spinner"],
+  "split-button": ["SplitButton"],
   stat: ["Stat", "StatGroup"],
   switch: ["Switch"],
   table: [
