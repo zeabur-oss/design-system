@@ -38,3 +38,7 @@ test("an empty part does not move the next one back over the parts before it", (
     ["part3", 2, 5],
   ])
 })
+
+test("with more parts than cells, the first ones keep their share", () => {
+  expect(cells([0.9, 0.05, 0.05], 2)).toEqual([["part0", 0, 2]])
+})

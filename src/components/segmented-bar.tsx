@@ -23,7 +23,7 @@ function partRanges(parts: readonly BarPart[], segments: number) {
   const shown = parts.filter((part) => part.value > 0)
   for (const [index, part] of shown.entries()) {
     total += part.value
-    const after = shown.length - index - 1
+    const after = shown.length > segments ? 0 : shown.length - index - 1
     const end = Math.min(segments - after, Math.max(cursor + 1, Math.round(total * segments)))
     if (end <= cursor) continue
     ranges.push({ start: cursor, end, color: part.color })
