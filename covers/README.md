@@ -20,7 +20,8 @@ before committing. `nix develop` supplies Chromium and the Chinese font.
 `--repos` (default: the directory that holds this checkout) is where the files in `sources` are.
 Keep those checkouts on `main`, or quotes of strings changed since will fail.
 
-Covers: `zeabur`, `zeatend`, `catalog`, `builder`, `identity`, `design-system`.
+Covers: `zeatend`, `catalog`, `builder`, `identity`, `design-system`. Zeabur OSS makes its own cover in
+its repository (`scripts/shots/cover.ts`).
 
 ## Rules
 
@@ -39,8 +40,7 @@ Covers: `zeabur`, `zeatend`, `catalog`, `builder`, `identity`, `design-system`.
 - **Words.** By `zeabur/docs/wording.md` and the `zeabur-writing` skill. Claim only what the
   repository does. No Enterprise, no SaaS.
 - **Slab.** One flow from what the reader has to what they get, in the product's own controls
-  and states: the three ways to deploy in Zeabur OSS end in "Running", Identity's sign-in page shows its
-  sign-in buttons. No sentence on the slab.
+  and states: Identity's sign-in page shows its sign-in buttons. No sentence on the slab.
 - **Controls.** A control (`control()`) shows a label of the product's UI, quoted from its
   catalogue with `quote()`; render.ts refuses a control without one. Something that is not a
   control, such as "Linux server", is a `thing()`. A control may carry a Phosphor icon that says what it
