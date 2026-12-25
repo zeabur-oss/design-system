@@ -3,6 +3,8 @@ import PlusIcon from "~icons/ph/plus"
 import TrashIcon from "~icons/ph/trash"
 
 import { Button } from "../src/components/button"
+import { MenuItem, MenuSeparator } from "../src/components/menu"
+import { SplitButton } from "../src/components/split-button"
 import { buttonVariantStyles } from "../src/variants/button"
 
 const variants = Object.keys(buttonVariantStyles) as (keyof typeof buttonVariantStyles)[]
@@ -107,5 +109,55 @@ export const RowActions: Story = {
         </span>
       </li>
     </ul>
+  ),
+}
+
+const waysToSave = (
+  <>
+    <MenuItem description="For a file with a password or a key. It is kept too.">
+      Save as a secret
+    </MenuItem>
+    <MenuSeparator />
+    <MenuItem description="Takes effect now. A restart brings back the original content.">
+      Change only this replica
+    </MenuItem>
+  </>
+)
+
+// Choosing an item runs it. The button never takes over the item chosen last.
+export const Split: Story = {
+  render: () => (
+    <div className="flex flex-col items-start gap-6">
+      {(["default", "secondary"] as const).map((variant) => (
+        <div key={variant} className="flex flex-wrap items-center gap-4">
+          {sizes.map((size) => (
+            <SplitButton
+              key={size}
+              variant={variant}
+              size={size}
+              label="Save and keep"
+              description="The service uses this version after a restart too."
+              menuLabel="More ways to save"
+              onClick={() => {}}
+            >
+              {waysToSave}
+            </SplitButton>
+          ))}
+        </div>
+      ))}
+      <div className="flex flex-wrap items-center gap-4">
+        <SplitButton label="Saving" menuLabel="More ways to save" onClick={() => {}} loading>
+          {waysToSave}
+        </SplitButton>
+        <SplitButton
+          label="Save and keep"
+          menuLabel="More ways to save"
+          onClick={() => {}}
+          disabled
+        >
+          {waysToSave}
+        </SplitButton>
+      </div>
+    </div>
   ),
 }
