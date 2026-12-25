@@ -1,0 +1,47 @@
+---
+title: Interface checklist
+description: What to check on a new or changed page before you ask for a review.
+---
+
+Go through this list before you ask for a review. Check the page in a browser with realistic data, including the longest names and the most rows you expect.
+
+## The page as a whole
+
+- Someone who opens the page for the first time can say what it is for and what to do next.
+- What is wrong comes first, with one next step.
+- Each piece of information is in one place. Other pages link to it.
+- The words are the ones people use for their task. A technical term appears only where they need it.
+
+## Layout
+
+- Sections that show data have a gray header, and sections with settings have a plain title. See [Sections and titles](../patterns/sections.mdx).
+- Creating something with a form of its own opens a page, editing one item opens a side panel, and a dialog only confirms or asks for a name. See [Creating and editing](../patterns/create-and-edit.mdx).
+- Edges line up: titles, cards, buttons and columns.
+
+## Actions
+
+- Each view has at most one primary button.
+- A button says what it does, such as **Restart** or **Delete database**, not **OK**.
+- Red is only for deleting something or cutting off access.
+- People don't see actions their role doesn't allow. A disabled button has its reason next to it. See [Unavailable actions](../patterns/unavailable-actions.mdx).
+
+## States
+
+Look at the page in each of these states:
+
+- Loading.
+- Empty. A page with nothing on it says what will appear there and how to add the first one. An empty section takes one line.
+- Failed to load. The page says it couldn't load the data. It never looks empty.
+- View only.
+- With one problem, and with several at once.
+
+Yellow is for something a person can act on now. A fact that needs no action has no color.
+
+## Every screen and every person
+
+- The page works at 390, 640, 860, 1024 and 1440 px wide, in both light and dark mode.
+- No text overflows or gets cut off in any language the product supports.
+- Everything works with the keyboard alone, and focus is always visible.
+- Buttons with only an icon have a name for screen readers.
+- Color is never the only sign of a status. A word says it too.
+- `bun run lint` passes. It checks colors, sizes and motion.

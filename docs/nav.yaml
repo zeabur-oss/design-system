@@ -1,0 +1,8 @@
+# The pages oss.zeabur.com publishes, in this order. index.mdx is always published. A group's pages
+# are files in docs/<group>/, named without .mdx; the group id is part of each page's URL.
+- group: start
+  label: Start here
+  pages: [checklist]
+- group: patterns
+  label: Patterns
+  pages: [unavailable-actions, sections, create-and-edit]

@@ -1,0 +1,10 @@
+- group: start
+  label: 從這裡開始
+  pages:
+    checklist: 介面檢查清單
+- group: patterns
+  label: 常見情境
+  pages:
+    unavailable-actions: 無法使用的操作
+    sections: 區塊與標題
+    create-and-edit: 建立與編輯

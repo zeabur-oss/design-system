@@ -1,0 +1,10 @@
+- group: start
+  label: 从这里开始
+  pages:
+    checklist: 界面检查清单
+- group: patterns
+  label: 常见场景
+  pages:
+    unavailable-actions: 无法使用的操作
+    sections: 区块与标题
+    create-and-edit: 新建与编辑
