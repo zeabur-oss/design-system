@@ -107,7 +107,7 @@ buttonVariants({ variant: "default", size: "lg" })
 
 ## 参与开发
 
-Token 家族、lint 规则和动效的规则写在 [docs/tokens-and-rules.md](docs/tokens-and-rules.md)（英文）。另见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+Token 家族、lint 规则和动效的规则写在 [docs/internal/tokens-and-rules.md](docs/internal/tokens-and-rules.md)（英文）。另见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 商标
 

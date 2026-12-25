@@ -1,0 +1,37 @@
+---
+title: Unavailable actions
+description: When to leave an action out, when to disable it, and how to say why.
+---
+
+An action can be unavailable for different reasons. What to show depends on whether the person looking at the page can do anything about it.
+
+| Why it's unavailable                  | What to show                                                               |
+| ------------------------------------- | -------------------------------------------------------------------------- |
+| Their role doesn't allow it           | Leave the action out. One line at the top of the page says why.            |
+| It isn't possible right now           | Keep the action, disabled, with the reason next to it.                     |
+| Another tool manages this item        | Keep the action, disabled. Name the tool and say where to make the change. |
+| It never applies to this kind of item | Leave the action out, without a message.                                   |
+
+## Their role doesn't allow it
+
+Leave out every button the person can't use, and show settings as text instead of locked fields. At the top of the page, one line says what they can't do here and who can help.
+
+![A database's settings for someone who can only view them. The line at the top says they don't have permission to change databases, and each setting is plain text](../images/guide/role.avif)
+
+- Say it once per page, not next to every setting.
+- Name the person to ask, such as a project admin.
+- If they can't view the page's content either, show that message in place of the content. Don't show an empty page: it looks as if there is no data.
+
+Leaving a button out is not access control. The server still has to refuse the request.
+
+## It isn't possible right now
+
+Keep the button where people expect it, so they know the action exists. Say what they are waiting for, or what to do first.
+
+- Write the reason next to the button. A tooltip alone doesn't work on a touch screen, and a disabled button can't receive keyboard focus.
+- Say what makes it available again: "Available when the backup finishes".
+- When the wait is over, enable the button without a reload.
+
+## Another tool manages this item
+
+If someone installed a service with Helm or Argo CD, a change made here would be overwritten later. Disable the action, name the tool, and say where to make the change, such as the Git repository. If the whole page is managed this way, say so once at the top.

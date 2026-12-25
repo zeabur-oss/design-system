@@ -129,7 +129,7 @@ Write `brand-logo h-5` for the logo and `type-label` for a section label.
 ## Contributing
 
 The token families, the lint rules and the motion rules are in
-[docs/tokens-and-rules.md](docs/tokens-and-rules.md). See also [CONTRIBUTING.md](CONTRIBUTING.md).
+[docs/internal/tokens-and-rules.md](docs/internal/tokens-and-rules.md). See also [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Trademarks
 

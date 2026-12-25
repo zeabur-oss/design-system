@@ -1,0 +1,36 @@
+---
+title: Sections and titles
+description: Use a gray header for sections that show data and a plain title for sections with settings.
+---
+
+The style of a section's title tells people what the section is for before they read it. Something to read has a gray header. Something to change has a plain title.
+
+## Sections that show data
+
+Use a gray header, joined to its content, for lists, tables, charts and details.
+
+![Two sections of a database's Connection tab, each with a gray header: the services that use the database, and its connection details](../images/guide/data.avif)
+
+- The title names what is in the section, such as "Connection details".
+- An action in the header applies to the whole section, such as adding a row or changing the time range. An action for one row belongs in that row.
+- An empty section keeps its header and says so in one line.
+
+## Sections with settings
+
+Use a plain title above a white card. Each setting is a row, with its name and a short explanation on the left and the control on the right.
+
+![A settings section with a plain title and rows for the display name, the creation date and deleting the database](../images/guide/settings.avif)
+
+- Group settings by what people want to do, not by how the system stores them.
+- Show all of a page's settings on one scrolling page. Don't hide some behind a "More" link just because the page is long.
+- Put deletion last.
+
+## On every page
+
+- Don't put a bordered section inside another one. Use a line between rows instead.
+- A page may have both kinds. Each section uses the style that matches its content.
+- The first card on a page can go without a title when the page title already describes it.
+
+## In code
+
+Data sections use `Container`, and `variant="list"` when they hold rows. Settings sections use `SectionHeader` above a `Card`.

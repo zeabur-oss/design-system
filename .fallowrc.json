@@ -9,7 +9,7 @@
   "ignoreDependencies": ["@svgr/plugin-jsx", "@iconify-json/ph", "~icons"],
   // popup.tsx loads this module whole through its loader.
   "ignoreExports": [{ "file": "src/components/popup-parts.ts", "exports": ["*"] }],
-  "ignorePatterns": ["storybook-static/**"],
+  "ignorePatterns": ["storybook-static/**", "docs/**"],
   "duplicates": { "ignore": ["vendor/**"] },
   "health": { "ignore": ["vendor/**"] },
   // Components import components and variants; variants import nothing; stories import components and variants.
