@@ -23,7 +23,7 @@ function ComboboxInput({
       )}
     >
       <ComboboxPrimitive.Input
-        className="h-full min-w-0 flex-1 rounded-md bg-transparent ps-3 pe-1.5 text-base text-main outline-none placeholder:text-tertiary sm:text-sm"
+        className="h-full min-w-0 flex-1 rounded-md bg-transparent ps-3 pe-1.5 text-base field-text text-main outline-none placeholder:text-tertiary sm:text-sm"
         {...props}
       />
       <ComboboxPrimitive.Clear tabIndex={0} aria-label={clearLabel} className="field-action">

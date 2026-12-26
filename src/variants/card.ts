@@ -12,10 +12,10 @@ export const cardControlsVariants = cva("ms-auto flex min-w-0 flex-wrap items-ce
 export const cardBodyVariants = cva("min-w-0 p-3 sm:p-4")
 export const cardFooterVariants = cva("flex flex-wrap items-center gap-2 px-3 py-3 sm:px-4")
 export const cardRowVariants = cva(
-  "flex min-h-14 min-w-0 flex-wrap items-center gap-x-6 gap-y-3 px-3 py-2.5 type-body wrap-anywhere sm:flex-nowrap sm:px-4",
+  "flex min-h-14 min-w-0 items-center gap-x-6 gap-y-2 px-3 py-2.5 type-body wrap-anywhere max-sm:gap-x-4 max-sm:has-[[data-slot=input],textarea,[data-slot=button]~[data-slot=button]:not([data-icon-only])]:flex-wrap sm:px-4",
 )
 export const cardRowLabelVariants = cva("font-medium text-main")
 export const cardRowDescriptionVariants = cva("mt-0.5 type-meta text-secondary")
 export const cardRowControlVariants = cva(
-  "ms-auto min-w-0 max-w-full empty:hidden max-sm:has-[[data-slot=input],[data-slot=select-trigger],textarea]:w-full",
+  "ms-auto min-w-0 max-w-full shrink-0 empty:hidden max-sm:has-[[data-slot=input],textarea,[data-slot=button]~[data-slot=button]:not([data-icon-only])]:w-full max-sm:[&:has([data-slot=button]~[data-slot=button]:not([data-icon-only]))_[data-slot=button]:not([data-icon-only])]:flex-1",
 )

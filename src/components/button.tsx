@@ -22,6 +22,7 @@ function Button({
   return (
     <ButtonPrimitive
       data-slot="button"
+      data-icon-only={icon || undefined}
       className={cn(buttonVariants({ variant, icon, className }), loading && "cursor-wait")}
       disabled={disabled || loading}
       aria-busy={loading || undefined}

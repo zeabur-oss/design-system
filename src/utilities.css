@@ -582,3 +582,10 @@ html:active-view-transition-type(page) {
     }
   }
 }
+
+/* iOS zooms into a field with a font size below 16px. This draws 16px text at the size of body text. */
+@utility field-text {
+  @media (width < 40rem) {
+    font-size-adjust: 0.44;
+  }
+}
