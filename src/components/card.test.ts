@@ -78,5 +78,5 @@ test("a sticky header stays inside the table's only scroll owner", () => {
     h(Card, null, h(Table, { scrollClassName: "max-h-64" }, h(TableHeader, { sticky: true }))),
   )
   expect(html.match(/overflow-(?:[xy]-)?auto/g)).toHaveLength(1)
-  expect(html).toMatch(/max-h-64.*<table .*<thead [^>]*bg-plane[^>]*sticky/)
+  expect(html).toMatch(/max-h-64.*<table .*<thead [^>]*bg-card[^>]*sticky/)
 })
