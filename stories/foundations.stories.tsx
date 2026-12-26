@@ -21,7 +21,7 @@ type Story = StoryObj<typeof meta>
 function Swatch({ className, name }: { className: string; name: string }) {
   return (
     <div className="flex flex-col gap-1">
-      <div className={`h-10 w-24 rounded-md border border-v2-border ${className}`} />
+      <div className={`h-10 w-24 rounded-md border border-border ${className}`} />
       <span className="type-mono text-secondary">{name}</span>
     </div>
   )
@@ -62,7 +62,7 @@ function PaletteSwatch({ name }: { name: string }) {
   return (
     <div className="flex flex-col gap-1">
       <div
-        className="h-10 w-24 rounded-md border border-v2-border bg-(--swatch)"
+        className="h-10 w-24 rounded-md border border-border bg-(--swatch)"
         style={{ "--swatch": `var(--color-${name})` } as React.CSSProperties}
       />
       <span className="type-mono text-secondary">{name}</span>
@@ -88,20 +88,20 @@ export const Surfaces: Story = {
   render: () => (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap gap-4">
-        <Swatch className="bg-surface-page" name="surface-page" />
-        <Swatch className="bg-surface-frame" name="surface-frame" />
+        <Swatch className="bg-background" name="surface-page" />
+        <Swatch className="bg-plane" name="surface-frame" />
         <Swatch className="bg-card" name="card" />
         <Swatch className="bg-chrome" name="chrome" />
-        <Swatch className="bg-v2-surface-hover" name="v2-surface-hover" />
-        <Swatch className="bg-v2-surface-active" name="v2-surface-active" />
+        <Swatch className="bg-muted" name="v2-surface-hover" />
+        <Swatch className="bg-selected" name="v2-surface-active" />
         <Swatch className="bg-v2-border" name="v2-border" />
-        <Swatch className="bg-v2-separator" name="v2-separator" />
+        <Swatch className="bg-rule" name="v2-separator" />
       </div>
-      <div className="flex flex-col gap-1 rounded-xl border border-v2-border bg-card p-5">
+      <div className="flex flex-col gap-1 rounded-lg border border-border bg-card p-5">
         <p className="text-main">text-main: what is read first</p>
         <p className="text-secondary">text-secondary: descriptions, idle navigation</p>
         <p className="text-tertiary">text-tertiary: placeholders, hints, section labels</p>
-        <p className="mt-2 border-t border-main pt-2 text-secondary">border-main above</p>
+        <p className="mt-2 border-t border-rule pt-2 text-secondary">border-main above</p>
       </div>
     </div>
   ),
@@ -175,7 +175,7 @@ function MotionDemo() {
         250, `-medium` 350. With reduced motion only opacity and colour change.
       </p>
       <div className="flex items-center gap-4">
-        <Button variant="secondary" size="sm" onClick={() => setStep((n) => n + 1)}>
+        <Button variant="secondary" onClick={() => setStep((n) => n + 1)}>
           Change
         </Button>
         <span className="font-medium text-main">
@@ -196,17 +196,17 @@ function MotionDemo() {
           </p>
         </CollapsibleContent>
       </Collapsible>
-      <div className="group h-10 w-80 rounded-md border border-v2-border bg-surface-frame p-1">
-        <div className="slide h-full w-1/3 rounded border border-v2-border bg-card group-hover:translate-x-2/1" />
+      <div className="group h-10 w-80 rounded-md border border-border bg-plane p-1">
+        <div className="slide h-full w-1/3 rounded border border-border bg-card group-hover:translate-x-2/1" />
       </div>
       <div className="flex flex-col items-start gap-3">
-        <Button variant="secondary" size="sm" onClick={() => setShown((s) => !s)}>
+        <Button variant="secondary" onClick={() => setShown((s) => !s)}>
           {shown ? "Hide" : "Show"}
         </Button>
         {presence.mounted ? (
           <div
             {...presence.props}
-            className="rounded-lg border border-v2-border bg-card p-4 dialog-motion"
+            className="rounded-lg border border-border bg-card p-4 dialog-motion"
           >
             usePresence keeps this mounted until its exit ends.
           </div>

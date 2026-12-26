@@ -12,7 +12,7 @@ export const alertVariants = cva(
         destructive: toneNotice.fail,
         warn: toneNotice.warn,
         problem:
-          "gap-y-1.5 rounded-xl border-danger/30 bg-card px-4 py-3 text-card-foreground *:data-[slot=alert-description]:text-main *:[svg]:text-danger",
+          "gap-y-1.5 rounded-lg border-danger/30 bg-card px-4 py-3 text-card-foreground *:data-[slot=alert-description]:text-main *:[svg]:text-danger",
       },
     },
     defaultVariants: {

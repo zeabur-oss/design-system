@@ -6,11 +6,11 @@ export const splitButtonVariants = cva(
   {
     variants: {
       size: {
-        xs: "*:data-[slot=menu-trigger]:w-control-xs pointer-coarse:*:data-[slot=menu-trigger]:after:-inset-y-2.5",
-        sm: "*:data-[slot=menu-trigger]:w-control-sm pointer-coarse:*:data-[slot=menu-trigger]:after:-inset-y-2",
+        xs: "*:data-[slot=menu-trigger]:w-control pointer-coarse:*:data-[slot=menu-trigger]:after:-inset-y-2.5",
+        sm: "*:data-[slot=menu-trigger]:w-control pointer-coarse:*:data-[slot=menu-trigger]:after:-inset-y-2",
         default:
-          "*:data-[slot=menu-trigger]:w-control-sm pointer-coarse:*:data-[slot=menu-trigger]:after:-inset-y-1.5",
-        lg: "*:data-[slot=menu-trigger]:w-control-md pointer-coarse:*:data-[slot=menu-trigger]:after:-inset-y-1",
+          "*:data-[slot=menu-trigger]:w-control pointer-coarse:*:data-[slot=menu-trigger]:after:-inset-y-1.5",
+        lg: "*:data-[slot=menu-trigger]:w-control pointer-coarse:*:data-[slot=menu-trigger]:after:-inset-y-1",
       },
     },
     defaultVariants: { size: "default" },

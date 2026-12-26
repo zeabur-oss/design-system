@@ -171,7 +171,7 @@
   --accent: var(--v2-surface-hover);
   --accent-foreground: var(--text-main);
   --destructive: light-dark(rgb(var(--zOrangered-500)), rgb(var(--zOrangered-400)));
-  --border: var(--v2-border);
+  --border: light-dark(rgb(var(--zGray-150)), rgb(var(--zGray-800)));
   /* At least 3:1 against the card and the page in both themes (WCAG 1.4.11). */
   --input: rgb(var(--zGray-500));
   --ring: var(--violet-accent);
@@ -317,6 +317,10 @@
   --text-heading: 1rem;
   --text-heading--line-height: 1.5rem;
   --text-heading--font-weight: 600;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.25rem;
   --text-body: 0.8125rem;
   --text-body--line-height: 1.25rem;
   --text-meta: 0.75rem;
@@ -375,10 +379,7 @@
   --shadow-tile: 0 2px 6px -2px rgb(99 0 255 / 0.5), 0 1px 2px rgb(164 105 255 / 0.25);
   --drop-shadow-tile-icon: 0 0 4px rgb(0 0 0 / 0.25);
 
-  --spacing-control-xs: 1.75rem;
-  --spacing-control-sm: 2rem;
-  --spacing-control-md: 2.25rem;
-  --spacing-control-lg: 2.5rem;
+  --spacing-control: 2rem;
   --spacing-tree-indent: calc(1rem - 2px);
   --spacing-fact-label: 7rem;
   --spacing-illustration-inset: 16%;

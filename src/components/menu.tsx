@@ -48,7 +48,7 @@ function MenuContent({
         <M.Popup
           data-slot="menu-content"
           className={cn(
-            "min-w-56 overflow-hidden rounded-md border border-v2-border bg-popover p-1 text-sm text-popover-foreground shadow-lg outline-none popup-motion",
+            "min-w-56 overflow-hidden rounded-md border border-border bg-popover p-1 text-sm text-popover-foreground shadow-lg outline-none popup-motion",
             className,
           )}
           {...props}
@@ -74,7 +74,7 @@ function MenuItem({
     <M.Item
       data-slot="menu-item"
       className={cn(
-        "flex w-full cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-2 text-secondary transition-colors outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-v2-surface-hover data-highlighted:text-main [&_svg]:size-4 [&_svg]:shrink-0",
+        "flex w-full cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-2 text-secondary transition-colors outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-hover data-highlighted:text-main [&_svg]:size-4 [&_svg]:shrink-0",
         className,
       )}
       aria-labelledby={described ? `${id}-label` : undefined}

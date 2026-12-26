@@ -1,7 +1,7 @@
 import { cva } from "class-variance-authority"
 
 export const cardVariants = cva(
-  "group/card flex flex-col gap-4 overflow-hidden rounded-xl border border-v2-border bg-card py-4 text-card-foreground card-padding has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:gap-3 data-[size=sm]:py-3 data-[size=sm]:has-data-[slot=card-footer]:pb-0 data-[variant=list]:gap-0 data-[variant=list]:divide-y data-[variant=list]:divide-v2-border data-[variant=list]:py-0 *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl",
+  "group/card flex flex-col gap-4 overflow-hidden rounded-lg border border-border bg-card py-4 text-card-foreground card-padding has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:gap-3 data-[size=sm]:py-3 data-[size=sm]:has-data-[slot=card-footer]:pb-0 data-[variant=list]:gap-0 data-[variant=list]:divide-y data-[variant=list]:divide-rule data-[variant=list]:py-0 *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl",
 )
 
 export const cardHeaderVariants = cva(
@@ -21,5 +21,5 @@ export const cardActionVariants = cva(
 export const cardContentVariants = cva("px-(--card-px) group-data-[variant=list]/card:px-0")
 
 export const cardFooterVariants = cva(
-  "flex items-center gap-2 border-t border-v2-border bg-v2-surface-hover px-(--card-px) py-3",
+  "flex items-center gap-2 border-t border-rule bg-muted px-(--card-px) py-3",
 )

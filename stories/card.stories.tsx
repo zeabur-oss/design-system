@@ -56,21 +56,19 @@ export const Cards: Story = {
           <CardTitle>Domains</CardTitle>
           <CardDescription>Where people reach this service.</CardDescription>
           <CardAction>
-            <Button size="sm" variant="secondary">
-              Add domain
-            </Button>
+            <Button variant="secondary">Add domain</Button>
           </CardAction>
         </CardHeader>
         <CardContent>app.zeabur.app</CardContent>
         <CardFooter>
-          <Button size="sm">Save</Button>
+          <Button>Save</Button>
         </CardFooter>
       </Card>
       <div>
         <SectionLabel>Time & region</SectionLabel>
         <Card variant="list">
           <CardRow label="Region" description="Where the service runs.">
-            <Badge variant="secondary">Tokyo</Badge>
+            <Badge>Tokyo</Badge>
           </CardRow>
           <CardRow label="Sleep when idle" description="Stop after ten minutes without traffic.">
             <Switch defaultChecked aria-label="Sleep when idle" />
@@ -92,7 +90,7 @@ export const Cards: Story = {
             <CaretDownIcon aria-hidden="true" />
           </CollapsibleTrigger>
           <CollapsibleContent>
-            <div className="border-t border-v2-border px-5 py-4 text-secondary">
+            <div className="border-t border-rule px-5 py-4 text-secondary">
               Health checks, start command, resources.
             </div>
           </CollapsibleContent>
@@ -112,10 +110,10 @@ export const Containers: Story = {
         <p className="type-figure">512 MiB</p>
       </Container>
       <Container title="Domains" variant="list">
-        <a href="#app" className="px-4 py-3 text-sm font-medium hover:bg-v2-surface-hover">
+        <a href="#app" className="px-4 py-3 text-sm font-medium hover:bg-hover">
           app.example.com
         </a>
-        <a href="#www" className="px-4 py-3 text-sm font-medium hover:bg-v2-surface-hover">
+        <a href="#www" className="px-4 py-3 text-sm font-medium hover:bg-hover">
           www.example.com
         </a>
       </Container>
@@ -173,9 +171,7 @@ export const Summary: Story = {
             <SummaryCardFact label="Server">k3d-demo</SummaryCardFact>
           </SummaryCardFacts>
           <SummaryCardActions>
-            <Button variant="secondary" size="sm">
-              Restart
-            </Button>
+            <Button variant="secondary">Restart</Button>
           </SummaryCardActions>
         </SummaryCardMain>
         <SummaryCardAside>
@@ -183,7 +179,7 @@ export const Summary: Story = {
         </SummaryCardAside>
       </SummaryCard>
       <Container title="Connect" variant="list">
-        <dl className="flex flex-col divide-y divide-main text-xs">
+        <dl className="flex flex-col divide-y divide-rule text-xs">
           {[
             ["Host", "web.demo.svc"],
             ["Port", "8080"],

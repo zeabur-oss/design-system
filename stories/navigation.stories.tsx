@@ -106,7 +106,7 @@ function Nav() {
         <SidebarSection
           title="Workspace"
           action={
-            <Button variant="muted" size="icon-xs" aria-label="Add">
+            <Button variant="ghost" icon aria-label="Add">
               <PlusIcon aria-hidden="true" />
             </Button>
           }
@@ -141,7 +141,7 @@ export const Frame: Story = {
           <PanelHeader>
             <Button
               variant="ghost"
-              size="icon-sm"
+              icon
               aria-label="Toggle the sidebar"
               onClick={() => setCollapsed(!collapsed)}
             >
@@ -211,8 +211,8 @@ function DockFrame() {
                   ))}
                 </DockTabList>
                 <Button
-                  variant="muted"
-                  size="icon-xs"
+                  variant="ghost"
+                  icon
                   aria-label="Hide terminals"
                   onClick={() => setOpen(false)}
                 >
@@ -248,15 +248,15 @@ export const DockStory: Story = {
 /** On a narrow screen the actions take their own line and wrap inside the column. */
 export const HeaderActionsWrap: Story = {
   render: () => (
-    <div className="w-89.5 rounded-xl border border-main bg-card p-4">
+    <div className="w-89.5 rounded-lg border border-border bg-card p-4">
       <PageHeader
         title="shop"
         actions={
           <>
-            <span className="type-meta text-muted-foreground">Updated 3 min ago</span>
-            <Button variant="outline">3 suggestions</Button>
-            <Button variant="outline">Map</Button>
-            <Button variant="outline">List</Button>
+            <span className="type-meta text-secondary">Updated 3 min ago</span>
+            <Button variant="secondary">3 suggestions</Button>
+            <Button variant="secondary">Map</Button>
+            <Button variant="secondary">List</Button>
           </>
         }
       />
@@ -309,9 +309,11 @@ export const Pages: Story = {
             <PageColumn width="content" gap="md">
               <PageHeader
                 title={current.name}
-                actions={<Button variant="outline">Restart</Button>}
+                actions={<Button variant="secondary">Restart</Button>}
               />
-              <p className="rounded-xl border border-main bg-card p-4 type-body">{current.text}</p>
+              <p className="rounded-lg border border-border bg-card p-4 type-body">
+                {current.text}
+              </p>
             </PageColumn>
           </div>
         </FramePanel>
@@ -398,9 +400,7 @@ export const Toggles: Story = {
       </ToggleGroup>
       <div className="flex gap-2">
         <Toggle aria-label="Wrap lines">Wrap</Toggle>
-        <Toggle defaultPressed size="sm">
-          Follow
-        </Toggle>
+        <Toggle defaultPressed>Follow</Toggle>
       </div>
       <div className="flex items-center gap-2">
         <Avatar name="Zeabur" />

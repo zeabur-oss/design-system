@@ -49,7 +49,7 @@ function RadioOption({
     <RadioPrimitive.Root
       data-slot="radio-option"
       className={cn(
-        "group/radio flex w-full cursor-pointer items-start gap-3 rounded-md border border-v2-border px-3 py-2.5 text-left transition-colors hover:bg-v2-surface-hover data-checked:border-primary data-checked:bg-primary/5 data-disabled:cursor-not-allowed data-disabled:opacity-50",
+        "group/radio flex w-full cursor-pointer items-start gap-3 rounded-md border border-border px-3 py-2.5 text-left transition-colors hover:bg-hover data-checked:border-primary data-checked:bg-primary/5 data-disabled:cursor-not-allowed data-disabled:opacity-50",
         className,
       )}
       {...props}

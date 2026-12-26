@@ -6,11 +6,11 @@ export const toggleVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-transparent text-secondary hover:bg-v2-surface-hover hover:text-main aria-pressed:bg-v2-surface-active aria-pressed:text-main",
+          "bg-transparent text-secondary hover:bg-hover hover:text-main aria-pressed:bg-selected aria-pressed:text-main",
         outline:
-          "border border-v2-border bg-transparent text-main hover:bg-v2-surface-hover aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-on-primary aria-pressed:hover:bg-primary-hover",
+          "border border-border bg-transparent text-main hover:bg-hover aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-on-primary aria-pressed:hover:bg-primary-hover",
         segmented:
-          "rounded border border-transparent bg-transparent text-secondary hover:text-main aria-pressed:border-v2-border aria-pressed:bg-surface-raised aria-pressed:text-main aria-pressed:shadow-segmented",
+          "rounded border border-transparent bg-transparent text-secondary hover:text-main aria-pressed:border-border aria-pressed:bg-surface-raised aria-pressed:text-main aria-pressed:shadow-segmented",
       },
       size: {
         default:
@@ -24,13 +24,13 @@ export const toggleVariants = cva(
       {
         variant: ["default", "outline"],
         size: "default",
-        className: "h-control-md min-w-control-md",
+        className: "h-control min-w-control",
       },
-      { variant: ["default", "outline"], size: "sm", className: "h-control-xs min-w-control-xs" },
-      { variant: ["default", "outline"], size: "lg", className: "h-control-lg min-w-control-lg" },
-      { variant: "segmented", size: "default", className: "h-control-sm min-w-control-sm" },
+      { variant: ["default", "outline"], size: "sm", className: "h-control min-w-control" },
+      { variant: ["default", "outline"], size: "lg", className: "h-control min-w-control" },
+      { variant: "segmented", size: "default", className: "h-control min-w-control" },
       { variant: "segmented", size: "sm", className: "h-6 min-w-6" },
-      { variant: "segmented", size: "lg", className: "h-control-md min-w-control-md" },
+      { variant: "segmented", size: "lg", className: "h-control min-w-control" },
     ],
     defaultVariants: {
       variant: "default",

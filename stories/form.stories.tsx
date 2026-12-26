@@ -54,8 +54,8 @@ export const Fields: Story = {
           <Textarea mono placeholder="npm start" />
         </Field>
         <div className="flex flex-col gap-2">
-          <Input size="sm" placeholder="Small" />
-          <Input size="lg" placeholder="Large" />
+          <Input placeholder="Small" />
+          <Input placeholder="Large" />
           <Input readOnly value="Read only" />
           <Input disabled value="Disabled" />
           <Input tone="success" readOnly value="example.com · ready" />
@@ -67,13 +67,7 @@ export const Fields: Story = {
           <FieldLabel>Region</FieldLabel>
           <Select items={regions} value={region} onValueChange={setRegion} />
         </Field>
-        <Select
-          size="sm"
-          items={regions}
-          value={region}
-          onValueChange={setRegion}
-          aria-label="Region"
-        />
+        <Select items={regions} value={region} onValueChange={setRegion} aria-label="Region" />
         <CopyInput value="zeabur deploy --project my-project" />
       </div>
     )
@@ -126,7 +120,7 @@ export const Choices: Story = {
           <Switch /> Off
         </Label>
         <Label>
-          <Switch size="sm" defaultChecked /> Small
+          <Switch defaultChecked /> Small
         </Label>
         <Label>
           <Switch disabled /> Disabled

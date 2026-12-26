@@ -67,7 +67,7 @@ function Select<Value extends string>({
           <SelectPrimitive.Popup
             data-slot="select-content"
             translate={translate}
-            className="max-h-(--available-height) min-w-(--anchor-width) overflow-y-auto rounded-lg border border-v2-border bg-popover p-1 text-sm text-popover-foreground shadow-md outline-none popup-motion"
+            className="max-h-(--available-height) min-w-(--anchor-width) overflow-y-auto rounded-lg border border-border bg-popover p-1 text-sm text-popover-foreground shadow-md outline-none popup-motion"
           >
             <SelectPrimitive.List className="flex flex-col gap-0.5">
               {items.map((item) => (

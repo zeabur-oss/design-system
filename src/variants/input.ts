@@ -1,13 +1,13 @@
 import { cva } from "class-variance-authority"
 
 export const inputVariants = cva(
-  "w-full min-w-0 rounded-md border border-input bg-transparent text-main transition-input duration-150 outline-none placeholder:text-tertiary focus:border-ring focus:ring-1 focus:ring-ring/20 disabled:cursor-not-allowed disabled:bg-v2-surface-active disabled:text-secondary read-only:cursor-default read-only:bg-v2-surface-active read-only:text-secondary aria-invalid:border-destructive aria-invalid:focus:ring-destructive/20 file:inline-flex file:h-6 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-main",
+  "w-full min-w-0 rounded-md border border-input bg-transparent text-main transition-input duration-150 outline-none placeholder:text-tertiary focus:border-ring focus:ring-1 focus:ring-ring/20 disabled:cursor-not-allowed disabled:bg-muted disabled:text-secondary read-only:cursor-default read-only:bg-muted read-only:text-secondary aria-invalid:border-destructive aria-invalid:focus:ring-destructive/20 file:inline-flex file:h-6 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-main",
   {
     variants: {
       size: {
-        default: "h-control-md px-3 py-1.5 text-base sm:text-sm",
-        sm: "h-control-xs px-2 py-0.5 text-xs",
-        lg: "h-control-lg px-3 py-2 text-base sm:text-sm",
+        default: "h-control px-3 py-1.5 text-base sm:text-sm",
+        sm: "h-control px-2 py-0.5 text-xs",
+        lg: "h-control px-3 py-2 text-base sm:text-sm",
       },
       mono: { true: "type-mono", false: "" },
       endSlot: { true: "pr-10", false: "" },

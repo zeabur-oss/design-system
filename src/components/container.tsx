@@ -22,7 +22,7 @@ function Container({
     <section
       data-slot="container"
       data-variant={variant}
-      className={cn("overflow-hidden rounded-lg border border-main bg-surface-frame", className)}
+      className={cn("overflow-hidden rounded-lg border border-border bg-plane", className)}
       {...props}
     >
       <div
@@ -37,8 +37,8 @@ function Container({
       <div
         data-slot="container-content"
         className={cn(
-          "rounded-t-lg border-t border-main bg-card",
-          variant === "list" ? "flex flex-col divide-y divide-main" : "p-4",
+          "rounded-t-lg border-t border-rule bg-card",
+          variant === "list" ? "flex flex-col divide-y divide-rule" : "p-4",
           contentClassName,
         )}
       >

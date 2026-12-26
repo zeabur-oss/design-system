@@ -17,7 +17,7 @@ function ComboboxInput({
       data-slot="combobox-input"
       data-size={size}
       className={cn(
-        "group/combobox relative flex w-full items-center rounded-md border border-input bg-transparent transition-field duration-150 focus-within:border-ring focus-within:ring-1 focus-within:ring-ring/20 data-disabled:cursor-not-allowed data-disabled:opacity-50 data-[size=default]:h-control-md data-[size=sm]:h-control-xs",
+        "group/combobox relative flex w-full items-center rounded-md border border-input bg-transparent transition-field duration-150 focus-within:border-ring focus-within:ring-1 focus-within:ring-ring/20 data-disabled:cursor-not-allowed data-disabled:opacity-50 data-[size=default]:h-control data-[size=sm]:h-control",
         className,
       )}
     >
@@ -28,7 +28,7 @@ function ComboboxInput({
       <ComboboxPrimitive.Trigger
         aria-hidden="true"
         tabIndex={-1}
-        className="absolute right-1 flex size-control-xs items-center justify-center rounded text-secondary"
+        className="absolute right-1 flex size-control items-center justify-center rounded text-secondary"
       >
         <CaretDownIcon className="size-3.5" />
       </ComboboxPrimitive.Trigger>
@@ -43,7 +43,7 @@ function ComboboxContent({ className, children, ...props }: ComboboxPrimitive.Po
         <ComboboxPrimitive.Popup
           data-slot="combobox-content"
           className={cn(
-            "max-h-listbox w-(--anchor-width) overflow-y-auto rounded-lg border border-v2-border bg-popover p-1 text-sm text-popover-foreground shadow-md outline-none popup-motion",
+            "max-h-listbox w-(--anchor-width) overflow-y-auto rounded-lg border border-border bg-popover p-1 text-sm text-popover-foreground shadow-md outline-none popup-motion",
             className,
           )}
           {...props}
@@ -70,7 +70,7 @@ function ComboboxItem({ className, children, ...props }: ComboboxPrimitive.Item.
     <ComboboxPrimitive.Item
       data-slot="combobox-item"
       className={cn(
-        "flex cursor-pointer items-center gap-2 rounded px-2 py-1.5 text-main transition-colors outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-v2-surface-hover data-selected:bg-v2-surface-active",
+        "flex cursor-pointer items-center gap-2 rounded px-2 py-1.5 text-main transition-colors outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-hover data-selected:bg-selected",
         className,
       )}
       {...props}

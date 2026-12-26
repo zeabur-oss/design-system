@@ -254,7 +254,7 @@ function Footer({ cancel, secondary, action, confirmation }: ConfirmFooterProps)
       <DialogFooter className="flex-wrap">
         {secondary && (
           <div className="mr-auto">
-            <Button variant="ghost" size="sm" onClick={secondary.onClick}>
+            <Button variant="ghost" onClick={secondary.onClick}>
               {secondary.label}
             </Button>
           </div>
@@ -262,13 +262,12 @@ function Footer({ cancel, secondary, action, confirmation }: ConfirmFooterProps)
         <div className="flex flex-wrap justify-end gap-2">
           <DialogClose
             data-confirm-focus={confirmation ? undefined : ""}
-            render={<Button variant="ghost" size="sm" />}
+            render={<Button variant="ghost" />}
           >
             {cancel}
           </DialogClose>
           {action && (
             <Button
-              size="sm"
               variant={action.variant}
               disabled={
                 action.disabled ||

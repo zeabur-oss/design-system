@@ -117,7 +117,7 @@ const colours = [
   "chrome",
   "subtle",
   "border-strong",
-  "border-popover",
+  "border-border",
   "rule",
   "plane",
   "surface",

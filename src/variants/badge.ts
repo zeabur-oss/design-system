@@ -4,9 +4,9 @@ import { toneChip } from "./tone"
 
 export const badgeVariantStyles = {
   default: "bg-primary text-primary-foreground [a]:hover:bg-primary/85",
-  secondary: "bg-surface-frame text-secondary [a]:hover:text-main",
-  outline: "border-v2-border text-secondary [a]:hover:bg-v2-surface-hover",
-  ghost: "text-secondary hover:bg-v2-surface-hover hover:text-main",
+  secondary: "bg-plane text-secondary [a]:hover:text-main",
+  outline: "border-border text-secondary [a]:hover:bg-hover",
+  ghost: "text-secondary hover:bg-hover hover:text-main",
   link: "text-brand underline-offset-4 hover:underline",
   ok: toneChip.ok,
   progress: toneChip.progress,

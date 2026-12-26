@@ -7,7 +7,7 @@ function TableContainer({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="table-frame"
-      className={cn("w-full overflow-hidden rounded-lg border border-main bg-card", className)}
+      className={cn("w-full overflow-hidden rounded-lg border border-border bg-card", className)}
       {...props}
     />
   )
@@ -34,7 +34,7 @@ function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
   return (
     <thead
       data-slot="table-header"
-      className={cn("border-b border-main [&_tr]:hover:bg-transparent", className)}
+      className={cn("border-b border-rule [&_tr]:hover:bg-transparent", className)}
       {...props}
     />
   )
@@ -42,7 +42,7 @@ function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
 
 function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
   return (
-    <tbody data-slot="table-body" className={cn("divide-y divide-main", className)} {...props} />
+    <tbody data-slot="table-body" className={cn("divide-y divide-rule", className)} {...props} />
   )
 }
 
@@ -50,7 +50,7 @@ function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
   return (
     <tfoot
       data-slot="table-footer"
-      className={cn("border-t border-main bg-table-head font-medium", className)}
+      className={cn("border-t border-rule bg-plane font-medium", className)}
       {...props}
     />
   )
@@ -61,7 +61,7 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
     <tr
       data-slot="table-row"
       className={cn(
-        "transition-colors hover:bg-table-row-hover has-aria-expanded:bg-table-row-hover data-[state=selected]:bg-v2-surface-active",
+        "transition-colors hover:bg-hover has-aria-expanded:bg-hover data-[state=selected]:bg-selected",
         className,
       )}
       {...props}

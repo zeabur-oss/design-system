@@ -6,7 +6,7 @@ export const textareaVariants = cva(
     variants: {
       size: {
         default: "px-3 py-2 text-base sm:text-sm",
-        sm: "min-h-control-xs px-2 py-1 text-xs",
+        sm: "min-h-control px-2 py-1 text-xs",
       },
       mono: { true: "type-mono", false: "" },
     },

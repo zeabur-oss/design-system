@@ -29,7 +29,7 @@ function CopyInput({
         type="button"
         onClick={() => void copy()}
         aria-label={copyLabel}
-        className="absolute top-1/2 right-1 inline-flex size-control-xs -translate-y-1/2 items-center justify-center rounded text-secondary transition-colors hover:bg-v2-surface-hover hover:text-main"
+        className="absolute top-1/2 right-1 inline-flex size-control -translate-y-1/2 items-center justify-center rounded text-secondary transition-colors hover:bg-hover hover:text-main"
       >
         {copied ? (
           <CheckIcon className="size-4 text-ok" aria-hidden="true" />

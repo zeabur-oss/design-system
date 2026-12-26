@@ -24,7 +24,7 @@ function IconBox({
         "relative inline-flex shrink-0 items-center justify-center bg-linear-to-b from-(--from) to-(--to) shadow-icon-box",
         size === "sm" && "size-8 rounded-md [&_svg]:size-5",
         size === "md" && "size-10 rounded-lg [&_svg]:size-6",
-        size === "lg" && "size-12 rounded-xl [&_svg]:size-7",
+        size === "lg" && "size-12 rounded-lg [&_svg]:size-7",
         className,
       )}
     >

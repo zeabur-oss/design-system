@@ -7,7 +7,7 @@ function StatGroup({ className, ...props }: React.ComponentProps<"dl">) {
     <dl
       data-slot="stat-group"
       className={cn(
-        "grid grid-cols-stats gap-px overflow-hidden rounded-xl border border-v2-border bg-v2-border",
+        "grid grid-cols-stats gap-px overflow-hidden rounded-lg border border-border bg-v2-border",
         className,
       )}
       {...props}

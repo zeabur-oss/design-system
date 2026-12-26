@@ -72,7 +72,7 @@ function PopoverContent({
         <P.Popup
           data-slot="popover-content"
           className={cn(
-            "z-popup w-72 overflow-hidden rounded-md border border-v2-border bg-popover p-1 text-sm text-popover-foreground shadow-lg outline-none popup-motion",
+            "z-popup w-72 overflow-hidden rounded-md border border-border bg-popover p-1 text-sm text-popover-foreground shadow-lg outline-none popup-motion",
             className,
           )}
           {...props}

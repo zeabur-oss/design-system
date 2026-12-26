@@ -72,8 +72,8 @@ export const DialogStory: Story = {
             </DialogHeader>
             <DialogBody>Type the service's name to confirm.</DialogBody>
             <DialogFooter>
-              <DialogClose render={<Button variant="secondary" size="sm" />}>Cancel</DialogClose>
-              <Button variant="destructive" size="sm" onClick={() => setOpen(false)}>
+              <DialogClose render={<Button variant="secondary" />}>Cancel</DialogClose>
+              <Button variant="destructive" onClick={() => setOpen(false)}>
                 Delete
               </Button>
             </DialogFooter>
@@ -137,9 +137,7 @@ export const DrawerStory: Story = {
           description="Deployment 42"
           footer={
             <div className="flex justify-end">
-              <Button size="sm" onClick={() => setOpen(false)}>
-                Done
-              </Button>
+              <Button onClick={() => setOpen(false)}>Done</Button>
             </div>
           }
         >
@@ -156,7 +154,7 @@ export const MenuStory: Story = {
   name: "Menu",
   render: () => (
     <Menu>
-      <MenuTrigger render={<Button variant="secondary" size="icon" aria-label="More" />}>
+      <MenuTrigger render={<Button variant="secondary" icon aria-label="More" />}>
         <DotsThreeIcon aria-hidden="true" />
       </MenuTrigger>
       <MenuContent align="start">
@@ -192,7 +190,7 @@ export const PopoverStory: Story = {
           <button
             key={language}
             type="button"
-            className="flex h-8 w-full items-center rounded-md px-2 text-left text-secondary hover:bg-v2-surface-hover hover:text-main"
+            className="flex h-8 w-full items-center rounded-md px-2 text-left text-secondary hover:bg-hover hover:text-main"
           >
             {language}
           </button>
@@ -234,7 +232,7 @@ function useSource(back: string, children: ReactNode, yaml?: string) {
     return {
       reset,
       view: (
-        <pre className="rounded-lg bg-v2-surface-hover p-3 type-mono whitespace-pre-wrap text-main">
+        <pre className="rounded-lg bg-muted p-3 type-mono whitespace-pre-wrap text-main">
           {yaml}
         </pre>
       ),
@@ -346,7 +344,7 @@ export const DeleteDatabase: StoryObj<Language> = {
             label={t.kept}
             detail={saved ? t.done : t.latest}
             control={
-              <Button size="sm" variant="outline" disabled={saved} onClick={() => setSaved(true)}>
+              <Button variant="secondary" disabled={saved} onClick={() => setSaved(true)}>
                 {t.backup}
               </Button>
             }
@@ -479,8 +477,7 @@ export const LongNames: StoryObj<Language> = {
             label={t.deleted}
             control={
               <Button
-                variant="outline"
-                size="sm"
+                variant="secondary"
                 aria-expanded={expanded}
                 onClick={() => setExpanded(!expanded)}
               >
@@ -489,7 +486,7 @@ export const LongNames: StoryObj<Language> = {
             }
             list={
               expanded && (
-                <ul className="divide-y divide-v2-border type-body text-main">
+                <ul className="divide-y divide-rule type-body text-main">
                   <li className="py-2">orders</li>
                   {Array.from({ length: 18 }, (_, i) => (
                     <li key={i} className="py-2">

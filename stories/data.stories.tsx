@@ -107,13 +107,9 @@ export const Terms: Story = {
       <SectionHeader
         title={<Term detail="Service">Private network</Term>}
         description="Other services in this cluster reach api at this address. The internet can't."
-        action={
-          <Button variant="outline" size="sm">
-            Add domain
-          </Button>
-        }
+        action={<Button variant="secondary">Add domain</Button>}
       />
-      <SectionHeader size="sm" title="Domains" count={2} />
+      <SectionHeader title="Domains" count={2} />
       <dl className="grid grid-cols-2 gap-2 type-body">
         <dt className="text-secondary">
           <Term detail="requests.memory">Memory reserved</Term>

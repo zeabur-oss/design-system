@@ -5,8 +5,8 @@ export const selectTriggerVariants = cva(
   {
     variants: {
       size: {
-        default: "h-control-md min-w-30 px-3 text-sm",
-        sm: "h-control-xs px-2 text-xs",
+        default: "h-control min-w-30 px-3 text-sm",
+        sm: "h-control px-2 text-xs",
       },
     },
     defaultVariants: {

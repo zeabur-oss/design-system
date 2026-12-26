@@ -46,7 +46,7 @@ function Illustration({
       data-kind={kind}
       aria-hidden="true"
       className={cn(
-        "aspect-square w-20 rounded-xl border border-v2-border bg-card p-illustration-inset shadow-xs",
+        "aspect-square w-20 rounded-lg border border-border bg-card p-illustration-inset shadow-xs",
         tones[kind],
         className,
       )}

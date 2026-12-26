@@ -51,16 +51,16 @@ export const Sizes: Story = {
               {size}
             </Button>
           ))}
-          <Button variant={variant} size="icon-xs" aria-label="Add">
+          <Button variant={variant} icon aria-label="Add">
             <PlusIcon aria-hidden="true" />
           </Button>
-          <Button variant={variant} size="icon-sm" aria-label="Add">
+          <Button variant={variant} icon aria-label="Add">
             <PlusIcon aria-hidden="true" />
           </Button>
-          <Button variant={variant} size="icon" aria-label="Add">
+          <Button variant={variant} icon aria-label="Add">
             <PlusIcon aria-hidden="true" />
           </Button>
-          <Button variant={variant} size="icon-lg" aria-label="Add">
+          <Button variant={variant} icon aria-label="Add">
             <PlusIcon aria-hidden="true" />
           </Button>
         </div>
@@ -88,24 +88,18 @@ export const States: Story = {
 // Each row takes the quiet variant. The solid one is kept for the final confirm.
 export const RowActions: Story = {
   render: () => (
-    <ul className="flex w-96 flex-col divide-y divide-v2-border rounded-lg border border-v2-border">
+    <ul className="flex w-96 flex-col divide-y divide-rule rounded-lg border border-border">
       {["MacBook Pro", "iPhone"].map((name) => (
         <li key={name} className="flex items-center justify-between gap-3 px-4 py-3">
           <span className="text-sm text-main">{name}</span>
-          <Button variant="secondary-destructive" size="sm">
-            Remove
-          </Button>
+          <Button variant="secondary-destructive">Remove</Button>
         </li>
       ))}
       <li className="flex items-center justify-between gap-3 px-4 py-3">
         <span className="text-sm text-main">YubiKey</span>
         <span className="flex gap-2">
-          <Button variant="secondary" size="sm">
-            Cancel
-          </Button>
-          <Button variant="destructive" size="sm">
-            Remove
-          </Button>
+          <Button variant="secondary">Cancel</Button>
+          <Button variant="destructive">Remove</Button>
         </span>
       </li>
     </ul>

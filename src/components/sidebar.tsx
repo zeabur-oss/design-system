@@ -51,7 +51,7 @@ function SidebarFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sidebar-footer"
-      className={cn("flex shrink-0 flex-col gap-y-1 border-t border-main pt-3", className)}
+      className={cn("flex shrink-0 flex-col gap-y-1 border-t border-rule pt-3", className)}
       {...props}
     />
   )
@@ -68,7 +68,7 @@ function SidebarSeparator({ className, ...props }: React.ComponentProps<"div">) 
     <div
       data-slot="sidebar-separator"
       role="separator"
-      className={cn("mx-2 my-1 border-t border-v2-separator", className)}
+      className={cn("mx-2 my-1 border-t border-rule", className)}
       {...props}
     />
   )
@@ -268,7 +268,7 @@ function SidebarSearch({
       data-slot="sidebar-search"
       className={cn(
         sidebarItemVariants(),
-        "group/search shrink-0 justify-between rounded-md border-main bg-sidebar-search",
+        "group/search shrink-0 justify-between rounded-md border-border bg-sidebar-search",
         className,
       )}
       {...props}
@@ -308,7 +308,7 @@ function SidebarPicker({
       {
         type: render ? undefined : "button",
         className: cn(
-          "group/picker flex w-full min-w-0 shrink-0 items-center gap-2 rounded-md px-2 py-1.5 text-left type-body font-medium transition-colors hover:bg-v2-surface-hover data-popup-open:bg-v2-surface-hover",
+          "group/picker flex w-full min-w-0 shrink-0 items-center gap-2 rounded-md px-2 py-1.5 text-left type-body font-medium transition-colors hover:bg-hover data-popup-open:bg-hover",
           className,
         ),
         children: (

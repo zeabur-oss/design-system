@@ -1,12 +1,12 @@
 import { cva } from "class-variance-authority"
 
 export const emptyVariants = cva(
-  "group/empty flex w-full min-w-0 flex-1 flex-col items-center justify-center gap-4 rounded-xl px-6 py-12 text-center text-balance",
+  "group/empty flex w-full min-w-0 flex-1 flex-col items-center justify-center gap-4 rounded-lg px-6 py-12 text-center text-balance",
   {
     variants: {
       variant: {
         default: "",
-        outline: "border border-dashed border-v2-border",
+        outline: "border border-dashed border-border",
       },
       size: {
         default: "",
@@ -29,7 +29,7 @@ export const emptyMediaVariants = cva(
     variants: {
       variant: {
         default: "bg-transparent",
-        icon: "size-12 rounded-xl bg-linear-to-b from-tile-violet-from to-tile-violet-to text-on-primary shadow-tile [&_svg:not([class*='size-'])]:size-6",
+        icon: "size-12 rounded-lg bg-linear-to-b from-tile-violet-from to-tile-violet-to text-on-primary shadow-tile [&_svg:not([class*='size-'])]:size-6",
         // A plain glyph beside an inline empty state's first line.
         glyph: "h-5 text-tertiary [&_svg:not([class*='size-'])]:size-4",
       },

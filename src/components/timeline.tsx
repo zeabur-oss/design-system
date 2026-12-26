@@ -29,7 +29,7 @@ function TimelineItem({
     <li
       data-slot="timeline-item"
       className={cn(
-        "group/timeline relative flex min-w-0 gap-3 pb-4 last:pb-0 before:absolute before:top-3 before:bottom-0 before:left-0.75 before:border-l before:border-main last:before:hidden",
+        "group/timeline relative flex min-w-0 gap-3 pb-4 last:pb-0 before:absolute before:top-3 before:bottom-0 before:left-0.75 before:border-l before:border-rule last:before:hidden",
         className,
       )}
       {...props}

@@ -41,10 +41,8 @@ export const Badges: Story = {
           {variant}
         </Badge>
       ))}
-      <Badge size="sm">sm</Badge>
-      <Badge size="lg" variant="ok">
-        Running
-      </Badge>
+      <Badge>sm</Badge>
+      <Badge variant="ok">Running</Badge>
     </div>
   ),
 }
@@ -129,7 +127,7 @@ export const EmptyStates: Story = {
           <Button>Create project</Button>
         </EmptyContent>
       </Empty>
-      <Empty variant="outline" size="sm">
+      <Empty variant="outline">
         <EmptyHeader>
           <EmptyMedia variant="icon">
             <CubeIcon aria-hidden="true" />
@@ -138,7 +136,7 @@ export const EmptyStates: Story = {
           <EmptyDescription>Deploy from Git, an image or a template.</EmptyDescription>
         </EmptyHeader>
       </Empty>
-      <Empty variant="outline" size="inline" className="md:col-span-2">
+      <Empty variant="outline" className="md:col-span-2">
         <EmptyMedia variant="glyph">
           <KeyIcon aria-hidden="true" />
         </EmptyMedia>
@@ -149,7 +147,7 @@ export const EmptyStates: Story = {
           </EmptyDescription>
         </EmptyHeader>
         <EmptyContent>
-          <Button variant="outline" size="sm">
+          <Button variant="secondary">
             <PlusIcon aria-hidden="true" data-icon="inline-start" />
             Add variable
           </Button>

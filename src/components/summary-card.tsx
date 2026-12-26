@@ -9,7 +9,7 @@ function SummaryCard({ className, ...props }: React.ComponentProps<"section">) {
     <section
       data-slot="summary-card"
       className={cn(
-        "grid min-w-0 grid-cols-1 gap-5 rounded-lg border border-main bg-card px-4 py-5 text-card-foreground md:gap-8 md:has-data-[slot=summary-card-aside]:grid-cols-2",
+        "grid min-w-0 grid-cols-1 gap-5 rounded-lg border border-border bg-card px-4 py-5 text-card-foreground md:gap-8 md:has-data-[slot=summary-card-aside]:grid-cols-2",
         className,
       )}
       {...props}
@@ -72,7 +72,7 @@ function SummaryCardCount({ className, render, ...props }: useRender.ComponentPr
       {
         type: "button",
         className: cn(
-          "-mx-1 flex items-center gap-1 rounded-md px-1 py-0.5 type-heading font-semibold text-main tabular-nums transition-colors hover:bg-v2-surface-hover aria-expanded:bg-v2-surface-hover [&>svg]:size-4 [&>svg]:text-secondary motion-safe:[&>svg]:transition-transform motion-safe:[&>svg]:duration-fast motion-safe:[&>svg]:ease-emphasized aria-expanded:[&>svg]:rotate-180",
+          "-mx-1 flex items-center gap-1 rounded-md px-1 py-0.5 type-heading font-semibold text-main tabular-nums transition-colors hover:bg-hover aria-expanded:bg-hover [&>svg]:size-4 [&>svg]:text-secondary motion-safe:[&>svg]:transition-transform motion-safe:[&>svg]:duration-fast motion-safe:[&>svg]:ease-emphasized aria-expanded:[&>svg]:rotate-180",
           className,
         ),
       },
@@ -141,7 +141,7 @@ function SummaryCardAside({ className, ...props }: React.ComponentProps<"div">) 
     <div
       data-slot="summary-card-aside"
       className={cn(
-        "hidden min-w-0 flex-col justify-center gap-5 border-l border-main pl-8 md:flex",
+        "hidden min-w-0 flex-col justify-center gap-5 border-l border-rule pl-8 md:flex",
         className,
       )}
       {...props}

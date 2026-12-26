@@ -4,7 +4,7 @@ export const skeletonVariants = cva("bg-track", {
   variants: {
     variant: {
       default: "rounded",
-      card: "rounded-xl",
+      card: "rounded-lg",
     },
     delay: {
       default: "animate-skeleton",
