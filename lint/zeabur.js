@@ -129,28 +129,21 @@ function tagOf(node) {
   return tag.property?.name ?? tag.name ?? ""
 }
 
+// The parts of an expression that can become the attribute's text.
+const parts = {
+  JSXExpressionContainer: (node) => [node.expression],
+  TemplateLiteral: (node) => [...node.quasis, ...node.expressions],
+  CallExpression: (node) => node.arguments,
+  ConditionalExpression: (node) => [node.consequent, node.alternate],
+  LogicalExpression: (node) => [node.right],
+  ArrayExpression: (node) => node.elements,
+  ObjectExpression: (node) => node.properties.map((property) => property.key),
+}
+
 function strings(node) {
-  if (!node) return []
-  switch (node.type) {
-    case "Literal":
-      return typeof node.value === "string" ? [node.value] : []
-    case "JSXExpressionContainer":
-      return strings(node.expression)
-    case "TemplateLiteral":
-      return [...node.quasis.map((part) => part.value.raw), ...node.expressions.flatMap(strings)]
-    case "CallExpression":
-      return node.arguments.flatMap(strings)
-    case "ConditionalExpression":
-      return [...strings(node.consequent), ...strings(node.alternate)]
-    case "LogicalExpression":
-      return strings(node.right)
-    case "ArrayExpression":
-      return node.elements.flatMap(strings)
-    case "ObjectExpression":
-      return node.properties.flatMap((prop) => strings(prop.key))
-    default:
-      return []
-  }
+  if (node?.type === "Literal") return typeof node.value === "string" ? [node.value] : []
+  if (node?.type === "TemplateElement") return [node.value.raw]
+  return parts[node?.type]?.(node).flatMap(strings) ?? []
 }
 
 function classes(node) {
