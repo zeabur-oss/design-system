@@ -34,6 +34,16 @@ const exports: Record<string, string[]> = {
     "CollapsibleContent",
     "collapsibleTriggerVariants",
   ],
+  "confirm-dialog": [
+    "ConfirmContent",
+    "ConfirmHeader",
+    "ConfirmRow",
+    "ConfirmChoices",
+    "ConfirmChoice",
+    "ConfirmName",
+    "ConfirmFooter",
+    "ConfirmChanges",
+  ],
   dialog: ["Dialog", "DialogContent", "DialogTitle", "DialogClose"],
   empty: [
     "Empty",

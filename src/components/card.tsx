@@ -88,7 +88,7 @@ function CardRow({
           <div className="mt-0.5 type-body text-secondary">{description}</div>
         )}
       </div>
-      <div className="shrink-0">{children}</div>
+      <div className="shrink-0 empty:hidden">{children}</div>
     </div>
   )
 }
