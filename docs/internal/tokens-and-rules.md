@@ -59,7 +59,6 @@ only `src/tokens.css` names them.
   `TableCell` a colour and `type-mono`. A treatment a page needs becomes a variant here.
 - **`shadcn/no-raw-colors`**: no Tailwind palette colour (`bg-red-500`) and no colour the theme
   does not declare.
-- **`zeabur/no-retired-names`** flags removed tokens, button variants and size props.
 - **`zeabur/no-own-control-height`** flags local control heights. Use the shared control or `h-control` on a native input.
 - **`zeabur/no-own-frame`** flags a full border and large corners on a plain wrapper. Use `Card`.
 - **`zeabur/no-palette-classes`** (`lint/zeabur.js`): no palette colour of Zeabur's either
@@ -86,7 +85,7 @@ only `src/tokens.css` names them.
 
 Apps run the same rules on their code (the Zeabur OSS app's `.oxlintrc.json` uses this setup with
 `componentImports: ["^@zeabur-oss/design-system/components/"]`). The package exports the `zeabur/*`
-rules as `@zeabur-oss/design-system/lint` for an app's `jsPlugins`. Set each rule to `error` as in [the control rules](../../lint/zeabur.json).
+rules as `@zeabur-oss/design-system/lint` for an app's `jsPlugins`. Set each rule to `error`, as [`.oxlintrc.json`](../../.oxlintrc.json) does here.
 
 ## Motion
 
