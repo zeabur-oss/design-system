@@ -9,6 +9,7 @@ function Input({
   className,
   type,
   mono,
+  startSlot,
   endSlot,
   ...props
 }: Omit<React.ComponentProps<"input">, "size"> & VariantProps<typeof inputVariants>) {
@@ -16,7 +17,7 @@ function Input({
     <InputPrimitive
       type={type}
       data-slot="input"
-      className={cn(inputVariants({ mono, endSlot }), className)}
+      className={cn(inputVariants({ mono, startSlot, endSlot }), className)}
       {...props}
       spellCheck={mono ? false : props.spellCheck}
       translate={mono ? "no" : props.translate}

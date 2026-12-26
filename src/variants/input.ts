@@ -5,6 +5,7 @@ export const inputVariants = cva(
   {
     variants: {
       mono: { true: "font-mono" },
+      startSlot: { true: "ps-9" },
       endSlot: { true: "pe-10" },
     },
   },

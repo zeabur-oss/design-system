@@ -13,5 +13,5 @@ export const listRowDescriptionVariants = cva(
 )
 export const listRowMetaVariants = cva("ms-auto min-w-0 type-meta text-secondary")
 export const listRowActionsVariants = cva(
-  "relative flex min-w-0 flex-wrap items-center gap-1.5 max-sm:has-[>:not([data-icon-only])~:not([data-icon-only])]:w-full max-sm:[&:has(>:not([data-icon-only])~:not([data-icon-only]))>:not([data-icon-only])]:flex-1",
+  "relative flex min-w-0 flex-wrap items-center gap-1.5 max-sm:has-[>:not([data-icon-only],svg)~:not([data-icon-only],svg)]:w-full max-sm:[&:has(>:not([data-icon-only],svg)~:not([data-icon-only],svg))>:not([data-icon-only],svg)]:flex-1",
 )

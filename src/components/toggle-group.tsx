@@ -29,11 +29,15 @@ function ToggleGroup<Value extends string>({
   )
 }
 
-function ToggleGroupItem({ className, ...props }: TogglePrimitive.Props) {
+function ToggleGroupItem({
+  className,
+  icon,
+  ...props
+}: TogglePrimitive.Props & { icon?: boolean }) {
   return (
     <TogglePrimitive
       data-slot="toggle-group-item"
-      className={cn(toggleGroupItemVariants(), className)}
+      className={cn(toggleGroupItemVariants({ icon }), className)}
       {...props}
     />
   )

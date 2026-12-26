@@ -8,7 +8,10 @@ export const toggleVariants = cva([
   "h-control rounded-md text-secondary hover:bg-hover hover:text-main aria-pressed:bg-selected aria-pressed:text-main",
 ])
 
-export const toggleGroupItemVariants = cva([
-  base,
-  "segment-height shrink-0 rounded border border-transparent text-secondary hover:text-main focus:z-raised aria-pressed:border-border aria-pressed:bg-surface-raised aria-pressed:text-main aria-pressed:shadow-segmented",
-])
+export const toggleGroupItemVariants = cva(
+  [
+    base,
+    "segment-height shrink-0 rounded border border-transparent text-secondary hover:text-main focus:z-raised aria-pressed:border-border aria-pressed:bg-surface-raised aria-pressed:text-main aria-pressed:shadow-segmented",
+  ],
+  { variants: { icon: { true: "px-0" } } },
+)
