@@ -30,7 +30,7 @@ function FrameSidebar({
       data-slot="frame-sidebar"
       data-collapsed={collapsed ? "" : undefined}
       className={cn(
-        "hidden w-sidebar shrink-0 overflow-clip border-e border-rule bg-chrome data-collapsed:w-0 data-collapsed:border-e-0 md:block motion-safe:transition-width motion-safe:duration-fast motion-safe:ease-emphasized",
+        "hidden w-sidebar shrink-0 overflow-clip border-e border-border bg-chrome data-collapsed:w-0 data-collapsed:border-e-0 md:block motion-safe:transition-width motion-safe:duration-fast motion-safe:ease-emphasized",
         className,
       )}
     >
