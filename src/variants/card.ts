@@ -12,10 +12,10 @@ export const cardControlsVariants = cva("ms-auto flex min-w-0 flex-wrap items-ce
 export const cardBodyVariants = cva("min-w-0 p-3 sm:p-4")
 export const cardFooterVariants = cva("flex flex-wrap items-center gap-2 px-3 py-3 sm:px-4")
 export const cardRowVariants = cva(
-  "flex min-w-0 flex-wrap items-center gap-x-6 gap-y-3 p-3 type-body wrap-anywhere sm:flex-nowrap sm:p-4",
+  "flex min-h-14 min-w-0 flex-wrap items-center gap-x-6 gap-y-3 px-3 py-2.5 type-body wrap-anywhere sm:flex-nowrap sm:px-4",
 )
 export const cardRowLabelVariants = cva("font-medium text-main")
-export const cardRowDescriptionVariants = cva("mt-0.5 text-secondary")
+export const cardRowDescriptionVariants = cva("mt-0.5 type-meta text-secondary")
 export const cardRowControlVariants = cva(
   "ms-auto min-w-0 max-w-full empty:hidden max-sm:has-[[data-slot=input],[data-slot=select-trigger],textarea]:w-full",
 )
