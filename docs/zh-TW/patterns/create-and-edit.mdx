@@ -50,8 +50,8 @@ description: 什麼時候用頁面、側邊面板、對話框，或直接在頁�
 
 需要確認操作時，在 `Dialog` 裡放入 `components/confirm-dialog` 的 `ConfirmContent`。先用 `ConfirmHeader` 寫標題，底下用一句話說明影響最大的事。
 
-- 在同一個 `div` 裡依序放入 `ConfirmRow`，說明會刪除什麼、誰會受影響、會保留什麼。遇到風險才加上 `tone="warn"`。查不到備份時就寫「無法確認備份」。
+- 在同一個 `div` 裡依序放入 `ConfirmRow`，說明會刪除什麼、誰會受影響、會保留什麼。可以展開的清單傳給該列的 `list`，會直接顯示在那一列下方。遇到風險才加上 `tone="warn"`。查不到備份時就寫「無法確認備份」。
 - 在 `ConfirmChoices` 裡為每個選項放一個 `ConfirmChoice`，第二行說明勾選後的影響。上方的摘要也要算進勾選的項目。
 - 變更設定時，用 `ConfirmChanges` 列出修改前後的值。機密資料只要標上 `secret: true` 並提供翻譯好的 `hiddenLabel`，兩個值都省略。
 - 把 `ConfirmFooter` 傳給 `footer`。開啟時焦點在「取消」。如果會永久失去資料，加上 `confirmation={{ name, prompt }}`，用 `prompt` 把可以點選的名稱放進提示裡。焦點會移到輸入框，名稱完全相符才能繼續。
-- 會刪除資料或中斷存取的操作加上 `variant: "destructive"`。成功後才關閉對話框。失敗時留在原處說明原因。
+- 會刪除資料或中斷存取的操作加上 `variant: "destructive"`。成功後才關閉對話框。失敗時留在原處說明原因。如果叢集拒絕，只要寫出原因：省略 `description` 和 `action`，並把 `cancel` 設成「關閉」。

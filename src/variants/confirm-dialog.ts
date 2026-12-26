@@ -1,7 +1,7 @@
 import { cva } from "class-variance-authority"
 
 export const confirmRowVariants = cva(
-  "flex items-start gap-3 border-v2-border py-3 type-body wrap-anywhere text-main first:pt-0 last:pb-0 not-first:border-t",
+  "flex flex-wrap items-start gap-3 border-v2-border py-3 type-body wrap-anywhere text-main first:pt-0 last:pb-0 not-first:border-t",
 )
 
 export const confirmLabelVariants = cva(

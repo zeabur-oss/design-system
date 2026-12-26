@@ -226,6 +226,45 @@ const confirmation = {
   argTypes: { language: { control: "select", options: Object.keys(copy) } },
 } satisfies StoryObj<Language>
 
+/** The dialog's own content, or the YAML behind it. */
+function useSource(back: string, children: ReactNode, yaml?: string) {
+  const [source, setSource] = useState(false)
+  const reset = () => setSource(false)
+  if (source)
+    return {
+      reset,
+      view: (
+        <pre className="rounded-lg bg-v2-surface-hover p-3 type-mono whitespace-pre-wrap text-main">
+          {yaml}
+        </pre>
+      ),
+      secondary: {
+        label: (
+          <>
+            <CaretLeftIcon aria-hidden="true" />
+            {back}
+          </>
+        ),
+        onClick: reset,
+      },
+    }
+  return {
+    reset,
+    view: children,
+    secondary: yaml
+      ? {
+          label: (
+            <>
+              <CodeIcon aria-hidden="true" />
+              YAML
+            </>
+          ),
+          onClick: () => setSource(true),
+        }
+      : undefined,
+  }
+}
+
 function Example({
   language,
   title,
@@ -237,7 +276,7 @@ function Example({
   children,
 }: Language & {
   title: string
-  description: string
+  description?: string
   action?: string
   variant?: "destructive"
   confirm?: React.ComponentProps<typeof ConfirmFooter>["confirmation"]
@@ -246,36 +285,13 @@ function Example({
 }) {
   const t = copy[language]
   const [open, setOpen] = useState(true)
-  const [source, setSource] = useState(false)
-  const view = source
-    ? {
-        content: (
-          <pre className="rounded-lg bg-v2-surface-hover p-3 type-mono whitespace-pre-wrap text-main">
-            {yaml}
-          </pre>
-        ),
-        label: (
-          <>
-            <CaretLeftIcon aria-hidden="true" />
-            {t.back}
-          </>
-        ),
-      }
-    : {
-        content: children,
-        label: (
-          <>
-            <CodeIcon aria-hidden="true" />
-            YAML
-          </>
-        ),
-      }
+  const { view, secondary, reset } = useSource(t.back, children, yaml)
   return (
     <>
       <div hidden={open}>
         <Button
           onClick={() => {
-            setSource(false)
+            reset()
             setOpen(true)
           }}
         >
@@ -286,11 +302,9 @@ function Example({
         <ConfirmContent
           footer={
             <ConfirmFooter
-              cancel={t.cancel}
+              cancel={action ? t.cancel : t.close}
               confirmation={confirm}
-              secondary={
-                yaml ? { label: view.label, onClick: () => setSource(!source) } : undefined
-              }
+              secondary={secondary}
               action={
                 action ? { label: action, variant, onClick: () => setOpen(false) } : undefined
               }
@@ -298,7 +312,7 @@ function Example({
           }
         >
           <ConfirmHeader closeLabel={t.close} title={title} description={description} />
-          {view.content}
+          {view}
         </ConfirmContent>
       </Dialog>
     </>
@@ -433,7 +447,7 @@ export const RefusedDeletion: StoryObj<Language> = {
   render: ({ language }) => {
     const t = copy[language]
     return (
-      <Example language={language} title={t.service} description={t.stop} yaml="service: web">
+      <Example language={language} title={t.service} yaml="service: web">
         <Alert role="alert">
           <WarningIcon aria-hidden="true" />
           <AlertTitle>{t.refused}</AlertTitle>
@@ -473,6 +487,18 @@ export const LongNames: StoryObj<Language> = {
                 {expanded ? t.hide : t.show}
               </Button>
             }
+            list={
+              expanded && (
+                <ul className="divide-y divide-v2-border type-body text-main">
+                  <li className="py-2">orders</li>
+                  {Array.from({ length: 18 }, (_, i) => (
+                    <li key={i} className="py-2">
+                      customer-uploads-production-backgroundworker{i + 1}
+                    </li>
+                  ))}
+                </ul>
+              )
+            }
           >
             {t.services}
           </ConfirmRow>
@@ -480,16 +506,6 @@ export const LongNames: StoryObj<Language> = {
             {t.check}
           </ConfirmRow>
         </div>
-        {expanded && (
-          <ul className="divide-y divide-v2-border type-body text-main">
-            <li className="py-2">orders</li>
-            {Array.from({ length: 18 }, (_, i) => (
-              <li key={i} className="py-2">
-                customer-uploads-production-backgroundworker{i + 1}
-              </li>
-            ))}
-          </ul>
-        )}
       </Example>
     )
   },

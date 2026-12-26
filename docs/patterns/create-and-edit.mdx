@@ -50,8 +50,8 @@ Use `Drawer` for a side panel, and set `dismissible={false}` once there is unsav
 
 For a confirmation, put `ConfirmContent` from `components/confirm-dialog` inside `Dialog`. Start with `ConfirmHeader` and one sentence about the most serious consequence.
 
-- Group `ConfirmRow` elements in a `div` in reading order. Say what goes, who is affected and what stays. Use `tone="warn"` only for a risk. If you can't check a backup, say that.
+- Group `ConfirmRow` elements in a `div` in reading order. Say what goes, who is affected and what stays. Pass a list that a row opens as its `list`, so it opens under that row. Use `tone="warn"` only for a risk. If you can't check a backup, say that.
 - Put each `ConfirmChoice` in `ConfirmChoices`. Explain the choice on the second line. Include checked items in the summary.
 - For settings, pass the old and new values to `ConfirmChanges`. For a secret, pass `secret: true` and a translated `hiddenLabel`. Leave both values out.
 - Pass `ConfirmFooter` as the `footer`. Focus starts on Cancel. For a permanent loss, pass `confirmation={{ name, prompt }}`. The prompt places the clickable name in the sentence. The field takes focus and the action waits for an exact match.
-- Mark a destructive action with `variant: "destructive"`. Close the dialog only on success. If the action fails, keep it open and explain what happened.
+- Mark a destructive action with `variant: "destructive"`. Close the dialog only on success. If the action fails, keep it open and explain what happened. If it is refused, give only the reason: leave out `description` and `action`, and set `cancel` to **Close**.

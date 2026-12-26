@@ -47,13 +47,13 @@ function ConfirmHeader({
   closeLabel,
 }: {
   title: ReactNode
-  description: ReactNode
+  description?: ReactNode
   closeLabel: string
 }) {
   return (
     <DialogHeader variant="confirm" closeLabel={closeLabel}>
       <DialogTitle>{title}</DialogTitle>
-      <DialogDescription>{description}</DialogDescription>
+      {description != null && <DialogDescription>{description}</DialogDescription>}
     </DialogHeader>
   )
 }
@@ -65,12 +65,14 @@ function ConfirmRow({
   children,
   detail,
   control,
+  list,
 }: {
   icon: ReactNode
   label: ReactNode
   children: ReactNode
   detail?: ReactNode
   control?: ReactNode
+  list?: ReactNode
 } & VariantProps<typeof confirmLabelVariants>) {
   return (
     <div data-slot="confirm-row" className={confirmRowVariants()}>
@@ -85,6 +87,7 @@ function ConfirmRow({
         </div>
         {control != null && <div>{control}</div>}
       </div>
+      {list && <div className="w-full">{list}</div>}
     </div>
   )
 }
