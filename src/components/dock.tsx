@@ -115,7 +115,7 @@ function DockHeader({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="dock-header"
       className={cn(
-        "flex h-control shrink-0 items-center gap-1 border-b border-rule pr-2 pl-1.5",
+        "flex shrink-0 items-center gap-1 border-b border-rule py-1 pe-2 ps-1.5",
         className,
       )}
       {...props}
@@ -156,8 +156,8 @@ function DockTab({
     >
       <TabsPrimitive.Tab
         className={cn(
-          "flex h-full max-w-60 min-w-0 items-center gap-1.5 pr-1.5 pl-2.5 type-body [&_svg]:size-3.5 [&_svg]:shrink-0",
-          !onClose && "pr-2.5",
+          "flex h-full max-w-60 min-w-0 items-center gap-1.5 pe-1.5 ps-3 type-body [&_svg]:size-4 [&_svg]:shrink-0",
+          !onClose && "pe-3",
           className,
         )}
         aria-keyshortcuts={onClose ? "Delete" : undefined}
@@ -178,9 +178,9 @@ function DockTab({
           tabIndex={-1}
           aria-label={closeLabel}
           onClick={onClose}
-          className="mr-1 flex size-6 shrink-0 items-center justify-center rounded text-tertiary transition-colors duration-150 hover:bg-selected hover:text-main"
+          className="flex size-control shrink-0 items-center justify-center rounded-md text-secondary transition-colors duration-150 hover:bg-hover hover:text-main"
         >
-          <XIcon aria-hidden="true" className="size-3" />
+          <XIcon aria-hidden="true" className="size-4" />
         </button>
       ) : null}
     </div>
@@ -206,7 +206,7 @@ function DockBar({ className, ...props }: React.ComponentProps<"button">) {
       type="button"
       data-slot="dock-bar"
       className={cn(
-        "flex h-8 w-full shrink-0 items-center gap-2 border-t border-rule bg-chrome px-3 text-left type-meta text-secondary transition-colors duration-150 hover:text-main focus-visible:text-main [&_svg]:size-3.5 [&_svg]:shrink-0",
+        "flex h-control w-full shrink-0 items-center gap-2 border-t border-rule bg-chrome px-3 text-left type-meta text-secondary transition-colors duration-150 hover:text-main focus-visible:text-main [&_svg]:size-4 [&_svg]:shrink-0",
         className,
       )}
       {...props}

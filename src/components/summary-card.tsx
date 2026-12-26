@@ -141,7 +141,7 @@ function SummaryCardAside({ className, ...props }: React.ComponentProps<"div">) 
     <div
       data-slot="summary-card-aside"
       className={cn(
-        "hidden min-w-0 flex-col justify-center gap-5 border-l border-rule pl-8 md:flex",
+        "hidden min-w-0 flex-col justify-center gap-5 border-s border-rule ps-8 md:flex",
         className,
       )}
       {...props}

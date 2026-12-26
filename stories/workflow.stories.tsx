@@ -19,19 +19,15 @@ type Story = StoryObj<typeof meta>
 export const ContextChips: Story = {
   render: () => (
     <div className="flex w-60 flex-col gap-3">
+      <ContextChip avatar={<Avatar name="prod" />} place="prod-tokyo" identity="ada@example.com" />
       <ContextChip
-        avatar={<Avatar size="xs" name="prod" />}
-        place="prod-tokyo"
-        identity="ada@example.com"
-      />
-      <ContextChip
-        avatar={<Avatar size="xs" name="prod" />}
+        avatar={<Avatar name="prod" />}
         place="prod-tokyo"
         identity="ada@example.com"
         elevated="Admin until 14:20"
       />
       <ContextChip
-        avatar={<Avatar size="xs" name="ada" />}
+        avatar={<Avatar name="ada" />}
         place="a-very-long-cluster-context-name-that-truncates"
         identity="ada.lovelace.with.a.long.address@example.com"
         elevated="Admin until 14:20"

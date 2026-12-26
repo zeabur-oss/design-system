@@ -3,12 +3,19 @@ import PlusIcon from "~icons/ph/plus"
 import TrashIcon from "~icons/ph/trash"
 
 import { Button } from "../src/components/button"
-import { MenuItem, MenuSeparator } from "../src/components/menu"
+import { Card, CardRow } from "../src/components/card"
+import {
+  Menu,
+  MenuTrigger,
+  MenuContent,
+  MenuItem,
+  MenuCheckboxItem,
+  MenuSeparator,
+} from "../src/components/menu"
 import { SplitButton } from "../src/components/split-button"
 import { buttonVariantStyles } from "../src/variants/button"
 
 const variants = Object.keys(buttonVariantStyles) as (keyof typeof buttonVariantStyles)[]
-const sizes = ["xs", "sm", "default", "lg"] as const
 
 const meta = {
   title: "Components/Button",
@@ -16,10 +23,6 @@ const meta = {
   args: { children: "Deploy" },
   argTypes: {
     variant: { control: "select", options: variants },
-    size: {
-      control: "select",
-      options: [...sizes, "icon", "icon-xs", "icon-sm", "icon-lg"],
-    },
   },
 } satisfies Meta<typeof Button>
 
@@ -40,31 +43,19 @@ export const Variants: Story = {
   ),
 }
 
-export const Sizes: Story = {
-  render: (args) => (
-    <div className="flex flex-col gap-3">
-      {(["default", "secondary"] as const).map((variant) => (
-        <div key={variant} className="flex flex-wrap items-center gap-2">
-          {sizes.map((size) => (
-            <Button key={size} {...args} variant={variant} size={size}>
-              <PlusIcon data-icon="inline-start" aria-hidden="true" />
-              {size}
-            </Button>
-          ))}
-          <Button variant={variant} icon aria-label="Add">
-            <PlusIcon aria-hidden="true" />
-          </Button>
-          <Button variant={variant} icon aria-label="Add">
-            <PlusIcon aria-hidden="true" />
-          </Button>
-          <Button variant={variant} icon aria-label="Add">
-            <PlusIcon aria-hidden="true" />
-          </Button>
-          <Button variant={variant} icon aria-label="Add">
-            <PlusIcon aria-hidden="true" />
-          </Button>
-        </div>
-      ))}
+export const Icons: Story = {
+  render: () => (
+    <div className="flex flex-wrap gap-2">
+      <Button>
+        <PlusIcon aria-hidden="true" />
+        Add
+      </Button>
+      <Button variant="secondary" icon aria-label="Add">
+        <PlusIcon aria-hidden="true" />
+      </Button>
+      <Button variant="ghost" icon aria-label="Adding" loading>
+        <PlusIcon aria-hidden="true" />
+      </Button>
     </div>
   ),
 }
@@ -88,21 +79,37 @@ export const States: Story = {
 // Each row takes the quiet variant. The solid one is kept for the final confirm.
 export const RowActions: Story = {
   render: () => (
-    <ul className="flex w-96 flex-col divide-y divide-rule rounded-lg border border-border">
+    <Card className="w-96">
       {["MacBook Pro", "iPhone"].map((name) => (
-        <li key={name} className="flex items-center justify-between gap-3 px-4 py-3">
-          <span className="text-sm text-main">{name}</span>
+        <CardRow key={name} label={name}>
           <Button variant="secondary-destructive">Remove</Button>
-        </li>
+        </CardRow>
       ))}
-      <li className="flex items-center justify-between gap-3 px-4 py-3">
-        <span className="text-sm text-main">YubiKey</span>
-        <span className="flex gap-2">
-          <Button variant="secondary">Cancel</Button>
-          <Button variant="destructive">Remove</Button>
-        </span>
-      </li>
-    </ul>
+      <CardRow label="YubiKey">
+        <Button variant="secondary">Cancel</Button>
+        <Button variant="destructive">Remove</Button>
+      </CardRow>
+    </Card>
+  ),
+}
+
+export const Actions: Story = {
+  render: () => (
+    <Menu>
+      <MenuTrigger render={<Button variant="secondary" />}>Options</MenuTrigger>
+      <MenuContent>
+        <MenuCheckboxItem defaultChecked shortcut="⌘L">
+          Show logs
+        </MenuCheckboxItem>
+        <MenuItem disabled description="Requires write access">
+          Rename
+        </MenuItem>
+        <MenuSeparator />
+        <MenuItem tone="destructive" shortcut="⌘⌫">
+          Remove
+        </MenuItem>
+      </MenuContent>
+    </Menu>
   ),
 }
 
@@ -124,19 +131,15 @@ export const Split: Story = {
     <div className="flex flex-col items-start gap-6">
       {(["default", "secondary"] as const).map((variant) => (
         <div key={variant} className="flex flex-wrap items-center gap-4">
-          {sizes.map((size) => (
-            <SplitButton
-              key={size}
-              variant={variant}
-              size={size}
-              label="Save and keep"
-              description="The service uses this version after a restart too."
-              menuLabel="More ways to save"
-              onClick={() => {}}
-            >
-              {waysToSave}
-            </SplitButton>
-          ))}
+          <SplitButton
+            variant={variant}
+            label="Save and keep"
+            description="The service uses this version after a restart too."
+            menuLabel="More ways to save"
+            onClick={() => {}}
+          >
+            {waysToSave}
+          </SplitButton>
         </div>
       ))}
       <div className="flex flex-wrap items-center gap-4">

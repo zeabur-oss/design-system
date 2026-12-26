@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
 import { useState } from "react"
-import CaretRightIcon from "~icons/ph/caret-right"
 
 import { Logo, Mark } from "../src/components/brand"
+import { Card, CardBody } from "../src/components/card"
 import { Button } from "../src/components/button"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../src/components/collapsible"
 import { usePresence } from "../src/components/presence"
@@ -88,21 +88,24 @@ export const Surfaces: Story = {
   render: () => (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap gap-4">
-        <Swatch className="bg-background" name="surface-page" />
-        <Swatch className="bg-plane" name="surface-frame" />
+        <Swatch className="bg-background" name="background" />
+        <Swatch className="bg-plane" name="plane" />
         <Swatch className="bg-card" name="card" />
         <Swatch className="bg-chrome" name="chrome" />
-        <Swatch className="bg-muted" name="v2-surface-hover" />
-        <Swatch className="bg-selected" name="v2-surface-active" />
-        <Swatch className="bg-v2-border" name="v2-border" />
-        <Swatch className="bg-rule" name="v2-separator" />
+        <Swatch className="bg-muted" name="muted" />
+        <Swatch className="bg-hover" name="hover" />
+        <Swatch className="bg-selected" name="selected" />
+        <Swatch className="bg-border" name="border" />
+        <Swatch className="bg-rule" name="rule" />
       </div>
-      <div className="flex flex-col gap-1 rounded-lg border border-border bg-card p-5">
-        <p className="text-main">text-main: what is read first</p>
-        <p className="text-secondary">text-secondary: descriptions, idle navigation</p>
-        <p className="text-tertiary">text-tertiary: placeholders, hints, section labels</p>
-        <p className="mt-2 border-t border-rule pt-2 text-secondary">border-main above</p>
-      </div>
+      <Card>
+        <CardBody>
+          <p className="text-main">text-main: what is read first</p>
+          <p className="text-secondary">text-secondary: descriptions, idle navigation</p>
+          <p className="text-tertiary">text-tertiary: placeholders, hints, section labels</p>
+          <p className="mt-2 border-t border-rule pt-2 text-secondary">rule above</p>
+        </CardBody>
+      </Card>
     </div>
   ),
 }
@@ -186,10 +189,7 @@ function MotionDemo() {
         </span>
       </div>
       <Collapsible>
-        <CollapsibleTrigger variant="disclosure">
-          <CaretRightIcon aria-hidden="true" />
-          Build log
-        </CollapsibleTrigger>
+        <CollapsibleTrigger variant="disclosure">Build log</CollapsibleTrigger>
         <CollapsibleContent>
           <p className="pt-2 text-secondary">
             Opens and closes in 250ms; the chevron turns with it.
@@ -204,11 +204,10 @@ function MotionDemo() {
           {shown ? "Hide" : "Show"}
         </Button>
         {presence.mounted ? (
-          <div
-            {...presence.props}
-            className="rounded-lg border border-border bg-card p-4 dialog-motion"
-          >
-            usePresence keeps this mounted until its exit ends.
+          <div {...presence.props} className="dialog-motion">
+            <Card>
+              <CardBody>usePresence keeps this mounted until its exit ends.</CardBody>
+            </Card>
           </div>
         ) : null}
       </div>

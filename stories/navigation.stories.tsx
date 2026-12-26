@@ -19,6 +19,7 @@ import CaretUpIcon from "~icons/ph/caret-up"
 import TerminalWindowIcon from "~icons/ph/terminal-window"
 
 import { Avatar } from "../src/components/avatar"
+import { Card, CardBody } from "../src/components/card"
 import { Badge } from "../src/components/badge"
 import {
   Dock,
@@ -70,7 +71,7 @@ function Nav() {
       <SidebarHeader>
         <Logo className="h-5" />
       </SidebarHeader>
-      <SidebarPicker avatar={<Avatar size="xs" name="Acme" />} label="Acme" />
+      <SidebarPicker avatar={<Avatar name="Acme" />} label="Acme" />
       <SidebarSearch label="Search" shortcut="⌘K" />
       <SidebarContent>
         <SidebarGroup>
@@ -119,10 +120,7 @@ function Nav() {
       </SidebarContent>
       <SidebarCopyPill label="Project ID" value="project-6644a1b2c3d4e5f6" />
       <SidebarFooter>
-        <SidebarPicker
-          avatar={<Avatar size="xs" shape="circle" name="Ada" />}
-          label="Ada Lovelace"
-        />
+        <SidebarPicker avatar={<Avatar shape="circle" name="Ada" />} label="Ada Lovelace" />
       </SidebarFooter>
     </Sidebar>
   )
@@ -155,10 +153,10 @@ export const Frame: Story = {
               <IconBox>
                 <CubeIcon />
               </IconBox>
-              <IconBox size="sm" tone="orangered">
+              <IconBox tone="orangered">
                 <SparkleIcon />
               </IconBox>
-              <IconBox size="lg" tone="green">
+              <IconBox tone="green">
                 <GlobeIcon />
               </IconBox>
             </div>
@@ -248,7 +246,7 @@ export const DockStory: Story = {
 /** On a narrow screen the actions take their own line and wrap inside the column. */
 export const HeaderActionsWrap: Story = {
   render: () => (
-    <div className="w-89.5 rounded-lg border border-border bg-card p-4">
+    <div className="w-89.5">
       <PageHeader
         title="shop"
         actions={
@@ -306,14 +304,14 @@ export const Pages: Story = {
         </FrameSidebar>
         <FramePanel>
           <div ref={ref} className="overflow-y-auto py-8 page-transition">
-            <PageColumn width="content" gap="md">
+            <PageColumn width="content">
               <PageHeader
                 title={current.name}
                 actions={<Button variant="secondary">Restart</Button>}
               />
-              <p className="rounded-lg border border-border bg-card p-4 type-body">
-                {current.text}
-              </p>
+              <Card>
+                <CardBody>{current.text}</CardBody>
+              </Card>
             </PageColumn>
           </div>
         </FramePanel>
@@ -326,42 +324,40 @@ export const TabsStory: Story = {
   name: "Tabs",
   render: () => (
     <div className="flex flex-col gap-8">
-      <Tabs defaultValue="overview">
-        <TabsList>
+      <Tabs variant="page" defaultValue="overview">
+        <TabsList ruled aria-label="Project">
           <TabsTrigger value="overview">Overview</TabsTrigger>
           <TabsTrigger value="deployments">Deployments</TabsTrigger>
           <TabsTrigger value="logs">Logs</TabsTrigger>
           <TabsTrigger value="settings">Settings</TabsTrigger>
         </TabsList>
         <TabsContent value="overview">
-          <p className="text-secondary">
-            The segmented switcher: the pill slides to the chosen tab.
-          </p>
+          <p className="text-secondary">The underline follows the active page.</p>
         </TabsContent>
       </Tabs>
       <Tabs defaultValue="variables" className="w-full max-w-240">
-        <TabsList className="w-full">
-          <TabsTrigger value="overview" className="flex-1">
+        <TabsList aria-label="Service">
+          <TabsTrigger value="overview">
             <SquaresFourIcon aria-hidden="true" />
             Overview
           </TabsTrigger>
-          <TabsTrigger value="variables" className="flex-1">
+          <TabsTrigger value="variables">
             <KeyIcon aria-hidden="true" />
             Variables
           </TabsTrigger>
-          <TabsTrigger value="networking" className="flex-1">
+          <TabsTrigger value="networking">
             <GlobeIcon aria-hidden="true" />
             Networking
           </TabsTrigger>
-          <TabsTrigger value="settings" className="flex-1">
+          <TabsTrigger value="settings">
             <GearIcon aria-hidden="true" />
             Settings
           </TabsTrigger>
         </TabsList>
         <TabsContent value="variables">
           <p className="text-secondary">
-            A service's tabs fill the row; on a phone they tighten, and what still does not fit
-            scrolls inside the track with its far edge faded.
+            On a phone the tabs move closer together. The rest scrolls inside the track with its far
+            edge faded.
           </p>
         </TabsContent>
       </Tabs>
@@ -388,12 +384,12 @@ export const TabsStory: Story = {
 export const Toggles: Story = {
   render: () => (
     <div className="flex flex-col gap-4">
-      <ToggleGroup variant="segmented" defaultValue={["1h"]}>
+      <ToggleGroup aria-label="Time range" defaultValue={["1h"]}>
         <ToggleGroupItem value="1h">1h</ToggleGroupItem>
         <ToggleGroupItem value="24h">24h</ToggleGroupItem>
         <ToggleGroupItem value="7d">7d</ToggleGroupItem>
       </ToggleGroup>
-      <ToggleGroup variant="outline" defaultValue={["git"]}>
+      <ToggleGroup aria-label="Source" className="max-w-40" defaultValue={["git"]}>
         <ToggleGroupItem value="git">Git</ToggleGroupItem>
         <ToggleGroupItem value="image">Image</ToggleGroupItem>
         <ToggleGroupItem value="template">Template</ToggleGroupItem>
@@ -404,8 +400,8 @@ export const Toggles: Story = {
       </div>
       <div className="flex items-center gap-2">
         <Avatar name="Zeabur" />
-        <Avatar size="sm" name="ab" shape="circle" />
-        <Avatar size="lg" src="/missing.png" name="Broken" />
+        <Avatar name="ab" shape="circle" />
+        <Avatar src="/missing.png" name="Broken" />
       </div>
     </div>
   ),

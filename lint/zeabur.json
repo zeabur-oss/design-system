@@ -1,0 +1,9 @@
+{
+  "jsPlugins": ["./zeabur.js"],
+  "rules": {
+    "no-unused-vars": ["error", { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_" }],
+    "zeabur/no-retired-names": "error",
+    "zeabur/no-own-control-height": "error",
+    "zeabur/no-own-frame": "error"
+  }
+}

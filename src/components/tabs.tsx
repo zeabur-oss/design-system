@@ -6,18 +6,15 @@ import { tabsListVariants } from "../variants/tabs"
 function Tabs({
   className,
   orientation = "horizontal",
-  variant = "default",
+  variant = "page",
   ...props
-}: TabsPrimitive.Root.Props & { variant?: "default" | "page" }) {
+}: TabsPrimitive.Root.Props & { variant?: "page" }) {
   return (
     <TabsPrimitive.Root
       data-slot="tabs"
       orientation={orientation}
       data-variant={variant}
-      className={cn(
-        "group/tabs flex gap-3 data-horizontal:flex-col data-[variant=page]:gap-0",
-        className,
-      )}
+      className={cn("group/tabs flex data-horizontal:flex-col", className)}
       {...props}
     />
   )
@@ -25,9 +22,14 @@ function Tabs({
 
 // Base UI measures the active tab into `--active-tab-*` and hides the indicator until it has.
 const tabsIndicator =
-  "slide pointer-events-none absolute top-0 left-0 z-0 h-(--active-tab-height) w-(--active-tab-width) translate-x-(--active-tab-left) translate-y-(--active-tab-top) rounded border border-border bg-surface-raised shadow-segmented tabs-vertical:hidden"
+  "slide pointer-events-none absolute bottom-0 left-0 z-0 h-0.5 w-(--active-tab-width) translate-x-(--active-tab-left) bg-brand forced-colors:bg-current tabs-vertical:hidden"
 
-function TabsList({ className, children, ...props }: TabsPrimitive.List.Props) {
+function TabsList({
+  className,
+  children,
+  ruled,
+  ...props
+}: TabsPrimitive.List.Props & { ruled?: boolean }) {
   const list = useRef<HTMLDivElement>(null)
   // A row that scrolls keeps its chosen tab in view, also when the page opens on a later one.
   useLayoutEffect(() => {
@@ -39,7 +41,7 @@ function TabsList({ className, children, ...props }: TabsPrimitive.List.Props) {
     if (start < 0) row.scrollLeft += start
     else if (end > row.clientWidth) row.scrollLeft += end - row.clientWidth
   })
-  return (
+  const tabs = (
     <TabsPrimitive.List
       ref={list}
       data-slot="tabs-list"
@@ -50,6 +52,7 @@ function TabsList({ className, children, ...props }: TabsPrimitive.List.Props) {
       {children}
     </TabsPrimitive.List>
   )
+  return ruled ? <div className="border-b border-border">{tabs}</div> : tabs
 }
 
 function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
@@ -57,8 +60,8 @@ function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
     <TabsPrimitive.Tab
       data-slot="tabs-trigger"
       className={cn(
-        "relative z-raised inline-flex h-control shrink-0 items-center justify-center gap-1.5 rounded px-3 text-sm max-sm:px-2 font-medium whitespace-nowrap text-secondary transition-colors duration-150 hover:text-main disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-active:text-main has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-        "tabs-vertical:box-border tabs-vertical:w-full tabs-vertical:justify-start tabs-vertical:gap-2 tabs-vertical:rounded-lg tabs-vertical:border tabs-vertical:border-transparent tabs-vertical:px-2 tabs-vertical:type-body tabs-vertical:[&_svg:not([class*='size-'])]:size-3.5 tabs-vertical:data-active:rounded-md tabs-vertical:data-active:nav-active",
+        "relative z-raised inline-flex h-full shrink-0 items-center justify-center gap-1.5 rounded-sm text-sm font-medium whitespace-nowrap text-secondary transition-colors duration-150 hover:text-main disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-active:text-main [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "tabs-vertical:h-control tabs-vertical:box-border tabs-vertical:w-full tabs-vertical:justify-start tabs-vertical:gap-2 tabs-vertical:rounded-lg tabs-vertical:border tabs-vertical:border-transparent tabs-vertical:px-2 tabs-vertical:type-body tabs-vertical:data-active:rounded-md tabs-vertical:data-active:nav-active",
         className,
       )}
       {...props}

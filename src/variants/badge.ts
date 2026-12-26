@@ -3,33 +3,16 @@ import { cva } from "class-variance-authority"
 import { toneChip } from "./tone"
 
 export const badgeVariantStyles = {
-  default: "bg-primary text-primary-foreground [a]:hover:bg-primary/85",
-  secondary: "bg-plane text-secondary [a]:hover:text-main",
-  outline: "border-border text-secondary [a]:hover:bg-hover",
-  ghost: "text-secondary hover:bg-hover hover:text-main",
-  link: "text-brand underline-offset-4 hover:underline",
-  ok: toneChip.ok,
-  progress: toneChip.progress,
-  warn: toneChip.warn,
-  fail: toneChip.fail,
-  idle: toneChip.idle,
+  neutral: "bg-muted text-secondary",
+  ...toneChip,
 }
 
 export const badgeVariants = cva(
-  "group/badge inline-flex h-5 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded border border-transparent px-1.5 leading-none font-medium whitespace-nowrap transition-colors has-data-[icon=inline-end]:pr-1 has-data-[icon=inline-start]:pl-1 aria-invalid:border-destructive [&>svg]:pointer-events-none [&>svg]:size-3!",
+  "group/badge inline-flex h-5 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded border border-transparent px-1.5 text-xs font-medium whitespace-nowrap transition-colors has-data-[icon=inline-end]:pr-1 has-data-[icon=inline-start]:pl-1 aria-invalid:border-destructive [&>svg]:pointer-events-none [&>svg]:size-3!",
   {
     variants: {
       variant: badgeVariantStyles,
-      size: {
-        // The size's text is set here only: `cn` does not merge a `type-*` role with `text-xs`.
-        default: "type-nano",
-        sm: "h-4.5 px-1 type-nano",
-        lg: "h-6 gap-1.5 px-2 text-xs",
-      },
     },
-    defaultVariants: {
-      variant: "default",
-      size: "default",
-    },
+    defaultVariants: { variant: "neutral" },
   },
 )

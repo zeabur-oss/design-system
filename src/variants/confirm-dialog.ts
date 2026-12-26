@@ -26,5 +26,5 @@ export const confirmNameVariants = cva(
   "flex shrink-0 flex-col gap-1.5 border-t border-rule px-6 py-4 type-body text-main",
 )
 export const confirmFillVariants = cva(
-  "min-h-6 max-w-full cursor-pointer rounded-sm text-left font-mono font-semibold wrap-anywhere underline decoration-dotted underline-offset-4",
+  "min-h-control max-w-full cursor-pointer rounded-sm text-start font-mono font-semibold wrap-anywhere underline decoration-dotted underline-offset-4",
 )

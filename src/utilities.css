@@ -520,15 +520,13 @@
   border-style: dashed;
 }
 
-@utility card-padding {
-  --card-px: --spacing(5);
-  &[data-size="sm"] {
-    --card-px: --spacing(4);
-  }
+/* The track has 2px of padding and a 1px border on each side. */
+@utility segment-height {
+  min-height: calc(var(--spacing-control) - --spacing(1) - 2px);
 }
 
-@utility toggle-gap {
-  gap: --spacing(var(--gap));
+@utility field-action {
+  @apply inline-flex w-control shrink-0 items-center justify-center self-stretch rounded-md text-secondary transition-colors hover:bg-hover hover:text-main disabled:pointer-events-none;
 }
 
 @custom-variant tabs-vertical (&:is(:where(.group\/tabs):where([data-orientation="vertical"]) *));

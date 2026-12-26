@@ -3,34 +3,34 @@
 import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox"
 import { cn } from "cn"
 import CaretDownIcon from "~icons/ph/caret-down"
+import XIcon from "~icons/ph/x"
 import CheckIcon from "~icons/ph/check"
 
 const Combobox = ComboboxPrimitive.Root
 
 function ComboboxInput({
   className,
-  size = "default",
+  clearLabel = "Clear",
+  openLabel = "Open options",
   ...props
-}: Omit<ComboboxPrimitive.Input.Props, "size"> & { size?: "default" | "sm" }) {
+}: Omit<ComboboxPrimitive.Input.Props, "size"> & { clearLabel?: string; openLabel?: string }) {
   return (
     <ComboboxPrimitive.InputGroup
       data-slot="combobox-input"
-      data-size={size}
       className={cn(
-        "group/combobox relative flex w-full items-center rounded-md border border-input bg-transparent transition-field duration-150 focus-within:border-ring focus-within:ring-1 focus-within:ring-ring/20 data-disabled:cursor-not-allowed data-disabled:opacity-50 data-[size=default]:h-control data-[size=sm]:h-control",
+        "flex h-control w-full items-center rounded-md border border-input bg-transparent transition-field duration-150 focus-within:border-ring focus-within:ring-1 focus-within:ring-ring/20 data-disabled:cursor-not-allowed data-disabled:opacity-50",
         className,
       )}
     >
       <ComboboxPrimitive.Input
-        className="size-full min-w-0 rounded-md bg-transparent pr-8 pl-3 text-base text-main outline-none placeholder:text-tertiary sm:text-sm group-data-[size=sm]/combobox:text-xs"
+        className="h-full min-w-0 flex-1 rounded-md bg-transparent ps-3 pe-1.5 text-base text-main outline-none placeholder:text-tertiary sm:text-sm"
         {...props}
       />
-      <ComboboxPrimitive.Trigger
-        aria-hidden="true"
-        tabIndex={-1}
-        className="absolute right-1 flex size-control items-center justify-center rounded text-secondary"
-      >
-        <CaretDownIcon className="size-3.5" />
+      <ComboboxPrimitive.Clear tabIndex={0} aria-label={clearLabel} className="field-action">
+        <XIcon className="size-4" aria-hidden="true" />
+      </ComboboxPrimitive.Clear>
+      <ComboboxPrimitive.Trigger aria-label={openLabel} className="field-action">
+        <CaretDownIcon className="size-4" aria-hidden="true" />
       </ComboboxPrimitive.Trigger>
     </ComboboxPrimitive.InputGroup>
   )
@@ -70,7 +70,7 @@ function ComboboxItem({ className, children, ...props }: ComboboxPrimitive.Item.
     <ComboboxPrimitive.Item
       data-slot="combobox-item"
       className={cn(
-        "flex cursor-pointer items-center gap-2 rounded px-2 py-1.5 text-main transition-colors outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-hover data-selected:bg-selected",
+        "flex min-h-control cursor-pointer items-center gap-1.5 rounded-md px-3 py-1.5 text-main transition-colors outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-hover data-selected:bg-selected",
         className,
       )}
       {...props}

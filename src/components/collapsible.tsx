@@ -3,7 +3,8 @@
 import { Collapsible as CollapsiblePrimitive } from "@base-ui/react/collapsible"
 import type { VariantProps } from "class-variance-authority"
 import { cn } from "cn"
-import { collapsibleTriggerVariants } from "../variants/collapsible"
+import CaretDownIcon from "~icons/ph/caret-down"
+import { collapsibleCaretVariants, collapsibleTriggerVariants } from "../variants/collapsible"
 
 function Collapsible({ ...props }: CollapsiblePrimitive.Root.Props) {
   return <CollapsiblePrimitive.Root data-slot="collapsible" {...props} />
@@ -11,7 +12,8 @@ function Collapsible({ ...props }: CollapsiblePrimitive.Root.Props) {
 
 function CollapsibleTrigger({
   className,
-  variant = "default",
+  variant,
+  children,
   ...props
 }: CollapsiblePrimitive.Trigger.Props & VariantProps<typeof collapsibleTriggerVariants>) {
   return (
@@ -19,7 +21,10 @@ function CollapsibleTrigger({
       data-slot="collapsible-trigger"
       className={cn(collapsibleTriggerVariants({ variant, className }))}
       {...props}
-    />
+    >
+      <CaretDownIcon aria-hidden="true" className={collapsibleCaretVariants()} />
+      {children}
+    </CollapsiblePrimitive.Trigger>
   )
 }
 

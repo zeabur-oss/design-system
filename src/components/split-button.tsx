@@ -13,7 +13,6 @@ function SplitButton({
   onClick,
   menuLabel,
   variant = "default",
-  size = "default",
   loading = false,
   disabled = false,
   children,
@@ -27,7 +26,6 @@ function SplitButton({
   /** The name of the arrow for screen readers, such as "More ways to save". */
   menuLabel: string
   variant?: "default" | "secondary"
-  size?: "xs" | "sm" | "default" | "lg"
   /** Shows the loading dots and disables the button and the menu. */
   loading?: boolean
   disabled?: boolean
@@ -35,11 +33,10 @@ function SplitButton({
   children: ReactNode
 }) {
   return (
-    <div data-slot="split-button" className={splitButtonVariants({ size })}>
+    <div data-slot="split-button" className={splitButtonVariants()}>
       <Button
         type="button"
         variant={variant}
-        size={size}
         loading={loading}
         disabled={disabled}
         onClick={() => onClick()}
@@ -50,7 +47,7 @@ function SplitButton({
         <MenuTrigger
           aria-label={menuLabel}
           disabled={disabled || loading}
-          render={<Button variant={variant} size={size} />}
+          render={<Button variant={variant} icon />}
         >
           <CaretDownIcon aria-hidden="true" />
         </MenuTrigger>

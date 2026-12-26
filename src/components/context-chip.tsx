@@ -35,7 +35,7 @@ function ContextChip({
         children: (
           <>
             {avatar === undefined ? null : (
-              <span className="flex size-6 shrink-0 items-center justify-center">{avatar}</span>
+              <span className="flex shrink-0 items-center justify-center">{avatar}</span>
             )}
             <span className="flex min-w-0 flex-1 flex-col gap-0.5">
               <span className="truncate type-body font-medium text-main">{place}</span>

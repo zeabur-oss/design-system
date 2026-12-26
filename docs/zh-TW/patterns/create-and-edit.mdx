@@ -48,6 +48,8 @@ description: 什麼時候用頁面、側邊面板、對話框，或直接在頁�
 
 側邊面板用 `Drawer`，有還沒儲存的輸入時設定 `dismissible={false}`。對話框用 `Dialog`。在手機上，`Drawer` 會占滿整個寬度。
 
+套用前要逐項核對變更時，用 `Drawer`。讓使用者回上一步時，原本填的內容還在。把按鈕傳給 `footer`，往下捲時按鈕就會留在面板底部。
+
 需要確認操作時，在 `Dialog` 裡放入 `components/confirm-dialog` 的 `ConfirmContent`。先用 `ConfirmHeader` 寫標題，底下用一句話說明影響最大的事。
 
 - 在同一個 `div` 裡依序放入 `ConfirmRow`，說明會刪除什麼、誰會受影響、會保留什麼。可以展開的清單傳給該列的 `list`，會直接顯示在那一列下方。遇到風險才加上 `tone="warn"`。查不到備份時就寫「無法確認備份」。

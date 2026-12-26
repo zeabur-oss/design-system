@@ -8,20 +8,18 @@ import { inputVariants } from "../variants/input"
 function Input({
   className,
   type,
-  size,
   mono,
   endSlot,
-  tone,
   ...props
 }: Omit<React.ComponentProps<"input">, "size"> & VariantProps<typeof inputVariants>) {
   return (
     <InputPrimitive
       type={type}
       data-slot="input"
-      spellCheck={mono ? false : undefined}
-      translate={mono ? "no" : undefined}
-      className={cn(inputVariants({ size, mono, endSlot, tone }), className)}
+      className={cn(inputVariants({ mono, endSlot }), className)}
       {...props}
+      spellCheck={mono ? false : props.spellCheck}
+      translate={mono ? "no" : props.translate}
     />
   )
 }

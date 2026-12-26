@@ -57,21 +57,10 @@
   --text-main: light-dark(rgb(var(--black)), rgb(var(--white)));
   --text-secondary: light-dark(rgb(var(--zGray-600)), rgb(var(--zGray-300)));
   --text-tertiary: light-dark(rgb(var(--zGray-400)), rgb(var(--zGray-500)));
-  --text-inverse: light-dark(rgb(var(--white)), rgb(var(--zGray-900)));
-  --border-main: light-dark(rgb(var(--zGray-150)), rgb(var(--zGray-800)));
   --surface-page: light-dark(rgb(247, 247, 247), rgb(var(--zGray-950)));
-  --surface-frame: light-dark(rgb(239, 239, 239), rgb(35, 33, 40));
-  --v2-border: light-dark(rgb(236, 235, 238), rgb(45, 43, 50));
-  --v2-separator: light-dark(rgb(240, 239, 242), rgb(40, 38, 45));
-  --v2-surface-hover: light-dark(rgb(246, 245, 248), rgb(35, 33, 40));
-  --v2-surface-active: light-dark(rgb(240, 239, 242), rgb(40, 38, 45));
   --violet-accent: light-dark(rgb(var(--zViolet-500)), rgb(164, 105, 255));
   --success: #22d180;
   --error: #ff4400;
-  --deployment-running: #22d180;
-  --deployment-error: #d44b36;
-  --deployment-progress: #590df5;
-  --deployment-normal: #373737;
   --usage-normal: #6899e6;
   --usage-warning: #f0bd2b;
   --usage-severe: #f09862;
@@ -81,13 +70,7 @@
 
 :root {
   --surface-raised: light-dark(rgb(var(--white)), rgb(var(--zGray-800)));
-  --segmented-track: light-dark(#efefef, rgb(35, 33, 40));
-  --segmented-border: light-dark(#e8e8e8, rgb(45, 43, 50));
   --sidebar-search: light-dark(rgb(255 255 255 / 0.6), rgb(33 32 35 / 0.5));
-  --table-head: light-dark(rgb(var(--zGray-50)), rgb(var(--zGray-800)));
-  --table-row-hover: light-dark(rgb(245 244 245 / 0.6), rgb(var(--zGray-850)));
-  --glass-hover: light-dark(rgb(0 0 0 / 0.04), rgb(255 255 255 / 0.06));
-  --glass-selected: light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.08));
   --glass: light-dark(rgb(255 255 255 / 0.65), rgb(25 24 27 / 0.65));
   --glass-edge: light-dark(rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.06));
   --toast-action: light-dark(rgb(var(--zGray-150)), rgb(var(--zGray-800)));
@@ -111,7 +94,6 @@
   --primary-hover: rgb(var(--zViolet-600));
   --info-strong: light-dark(rgb(var(--zViolet-700)), rgb(var(--zViolet-300)));
   --danger: rgb(var(--zOrangered-500));
-  --danger-hover: rgb(var(--zOrangered-600));
 
   --primary-from: #8340ff;
   --primary-to: #7327ff;
@@ -168,7 +150,7 @@
   --secondary-foreground: var(--text-main);
   --muted: light-dark(rgb(var(--zGray-50)), rgb(var(--zGray-850)));
   --muted-foreground: var(--text-secondary);
-  --accent: var(--v2-surface-hover);
+  --accent: var(--hover);
   --accent-foreground: var(--text-main);
   --destructive: light-dark(rgb(var(--zOrangered-500)), rgb(var(--zOrangered-400)));
   --border: light-dark(rgb(var(--zGray-150)), rgb(var(--zGray-800)));
@@ -186,33 +168,18 @@
   --sidebar-foreground: var(--text-main);
   --sidebar-primary: rgb(var(--zViolet-500));
   --sidebar-primary-foreground: rgb(var(--white));
-  --sidebar-accent: var(--v2-surface-hover);
+  --sidebar-accent: var(--hover);
   --sidebar-accent-foreground: var(--text-main);
-  --sidebar-border: var(--border-main);
+  --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
 }
 
 :root {
   --brand: var(--violet-accent);
-  --brand-foreground: rgb(var(--white));
   /* Not color-mix(): Lightning CSS drops a color-mix() argument from its light-dark() fallback. */
   --brand-soft: light-dark(rgb(99 0 255 / 0.1), rgb(164 105 255 / 0.2));
-  --brand-strong: var(--violet-accent);
 
-  --violet: rgb(var(--zViolet-500));
-  --lavender: #a469ff;
-  --orangered: #ff4400;
-  --peach: #faa994;
-  --mint: #22d180;
-  --lime: var(--lavender);
-  --ink-deep: rgb(var(--zViolet-950));
-  --moss: rgb(var(--zViolet-300));
   --amber: #f0bd2b;
-  --persimmon: var(--orangered);
-  --sky: #5bb1ff;
-  --mosaic-grey-1: light-dark(rgb(var(--zGray-150)), rgb(var(--zGray-800)));
-  --mosaic-grey-2: light-dark(rgb(var(--zGray-200)), rgb(var(--zGray-750)));
-  --mosaic-grey-3: light-dark(rgb(var(--zGray-100)), rgb(var(--zGray-850)));
 
   --ok: #22d180;
   --ok-soft: light-dark(#e3f8ee, #173226);
@@ -231,15 +198,12 @@
   --idle-strong: light-dark(rgb(var(--zGray-600)), rgb(var(--zGray-300)));
 
   --subtle: var(--text-tertiary);
-  --border-strong: light-dark(rgb(var(--zGray-200)), rgb(var(--zGray-700)));
-  --border-popover: var(--v2-border);
-  --rule: var(--v2-separator);
-  --plane: var(--surface-frame);
+  --rule: light-dark(rgb(240, 239, 242), rgb(40, 38, 45));
+  --plane: light-dark(rgb(239, 239, 239), rgb(35, 33, 40));
   --canvas: light-dark(rgb(var(--zGray-50)), rgb(var(--zGray-950)));
   --canvas-dot: light-dark(rgb(0 0 0 / 0.14), rgb(255 255 255 / 0.1));
-  --hover: var(--v2-surface-hover);
-  --selected: var(--v2-surface-active);
-  --press: light-dark(rgb(var(--zGray-100)), rgb(45, 43, 50));
+  --hover: light-dark(rgb(246, 245, 248), rgb(35, 33, 40));
+  --selected: light-dark(rgb(240, 239, 242), rgb(40, 38, 45));
 
   --ease-site: cubic-bezier(0.22, 1, 0.36, 1);
   --shadow-raised: 0 1px 2px light-dark(rgb(0 0 0 / 0.06), rgb(0 0 0 / 0.4));
@@ -258,25 +222,6 @@
 }
 
 :root {
-  --type-title: var(--text-title);
-  --type-title-leading: var(--text-title--line-height);
-  --type-name: var(--text-name);
-  --type-name-leading: var(--text-name--line-height);
-  --type-heading: var(--text-heading);
-  --type-heading-leading: var(--text-heading--line-height);
-  --type-body: var(--text-body);
-  --type-body-leading: var(--text-body--line-height);
-  --type-meta: var(--text-meta);
-  --type-meta-leading: var(--text-meta--line-height);
-  --type-label: var(--text-label);
-  --type-label-leading: var(--text-label--line-height);
-  --type-micro: var(--text-micro);
-  --type-micro-leading: var(--text-micro--line-height);
-  --type-nano: var(--text-nano);
-  --type-nano-leading: var(--text-nano--line-height);
-  --type-figure: var(--text-figure);
-  --type-figure-leading: var(--text-figure--line-height);
-  --type-mono: var(--text-mono);
   --font-stack-sans:
     "Geist", "Geist Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC",
     "PingFang SC", "Microsoft JhengHei", "Microsoft YaHei", "Noto Sans CJK TC", "Noto Sans CJK SC",
@@ -340,7 +285,6 @@
   --text-figure--line-height: 1.75rem;
   --text-figure--font-weight: 500;
   --text-mono: 0.75rem;
-  --text-mono--line-height: 1rem;
 }
 
 @theme {
@@ -358,16 +302,12 @@
   --z-index-popup: 50;
   --z-index-tooltip: 60;
 
-  --transition-property-popup: opacity, scale;
-  --transition-property-sheet: opacity, translate;
-  --transition-property-listbox: opacity, scale, translate;
   --transition-property-field: border-color, box-shadow;
   --transition-property-input: border-color, box-shadow, background-color;
   --transition-property-caret: rotate, opacity;
   --transition-property-rotate: rotate;
   --transition-property-width: width;
   --transition-property-visibility: visibility;
-  --ease-popup: var(--ease-site);
   --animate-skeleton:
     skeleton-in 150ms ease-out 300ms backwards, skeleton-pulse 1.4s ease-in-out 450ms infinite;
   --animate-skeleton-now:
@@ -376,7 +316,6 @@
   --shadow-segmented: 0 1px 2px rgb(0 0 0 / 0.06);
   --shadow-switch-track: inset 0 1px 3px rgb(0 0 0 / 0.35);
   --shadow-switch-thumb: 0 1px 2px rgb(0 0 0 / 0.35);
-  --shadow-tile: 0 2px 6px -2px rgb(99 0 255 / 0.5), 0 1px 2px rgb(164 105 255 / 0.25);
   --drop-shadow-tile-icon: 0 0 4px rgb(0 0 0 / 0.25);
 
   --spacing-control: 2rem;
@@ -384,13 +323,10 @@
   --spacing-fact-label: 7rem;
   --spacing-illustration-inset: 16%;
   --width-sidebar: 14rem;
-  --width-sheet: min(16rem, 88vw);
   --width-dialog: calc(100% - 2rem);
   --max-height-dialog: calc(100svh - 2rem);
   --aspect-logo: 563 / 107;
   --grid-template-columns-icon: auto 1fr;
-  --grid-template-columns-action: 1fr auto;
-  --grid-template-rows-header: auto auto;
   --grid-template-columns-stats: repeat(auto-fit, minmax(11rem, 1fr));
   --grid-template-columns-tree: 3px minmax(0, 1fr);
 }
@@ -444,7 +380,6 @@
 @theme inline {
   --font-sans: var(--font-stack-sans);
   --font-mono: var(--font-stack-mono);
-  --font-heading: var(--font-stack-sans);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -478,50 +413,19 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  --color-zViolet-accent: var(--violet-accent);
-
   --text-color-main: var(--text-main);
   --text-color-secondary: var(--text-secondary);
   --text-color-tertiary: var(--text-tertiary);
-  --text-color-inverse: var(--text-inverse);
-  --border-color-main: var(--border-main);
-  --divide-color-main: var(--border-main);
-  --background-color-surface-page: var(--surface-page);
-  --background-color-surface-frame: var(--surface-frame);
   --color-surface-page: var(--surface-page);
-  --color-surface-frame: var(--surface-frame);
-  --color-v2-border: var(--v2-border);
-  --color-v2-separator: var(--v2-separator);
-  --color-v2-surface-hover: var(--v2-surface-hover);
-  --color-v2-surface-active: var(--v2-surface-active);
   --color-success: var(--success);
   --color-error: var(--error);
-  --color-deployment-running: var(--deployment-running);
-  --color-deployment-error: var(--deployment-error);
-  --color-deployment-progress: var(--deployment-progress);
-  --color-deployment-normal: var(--deployment-normal);
   --color-usage-normal: var(--usage-normal);
   --color-usage-warning: var(--usage-warning);
   --color-usage-severe: var(--usage-severe);
 
   --color-brand: var(--brand);
-  --color-brand-foreground: var(--brand-foreground);
   --color-brand-soft: var(--brand-soft);
-  --color-brand-strong: var(--brand-strong);
-  --color-violet: var(--violet);
-  --color-lavender: var(--lavender);
-  --color-orangered: var(--orangered);
-  --color-peach: var(--peach);
-  --color-mint: var(--mint);
-  --color-lime: var(--lime);
-  --color-ink-deep: var(--ink-deep);
-  --color-moss: var(--moss);
   --color-amber: var(--amber);
-  --color-persimmon: var(--persimmon);
-  --color-sky: var(--sky);
-  --color-mosaic-grey-1: var(--mosaic-grey-1);
-  --color-mosaic-grey-2: var(--mosaic-grey-2);
-  --color-mosaic-grey-3: var(--mosaic-grey-3);
   --color-ok: var(--ok);
   --color-ok-soft: var(--ok-soft);
   --color-ok-strong: var(--ok-strong);
@@ -539,20 +443,12 @@
   --color-idle-strong: var(--idle-strong);
   --color-chrome: var(--chrome);
   --color-subtle: var(--subtle);
-  --color-border-strong: var(--border-strong);
-  --color-border-popover: var(--border-popover);
   --color-rule: var(--rule);
   --color-plane: var(--plane);
-  --color-surface: var(--surface);
-  --color-canvas: var(--canvas);
-  --color-canvas-dot: var(--canvas-dot);
   --color-hover: var(--hover);
   --color-selected: var(--selected);
-  --color-press: var(--press);
 
-  --shadow-2xs: var(--shadow-raised);
   --shadow-xs: var(--shadow-raised);
-  --shadow-sm: var(--shadow-raised);
   --shadow-md: var(--shadow-float);
   --shadow-lg: var(--shadow-float);
   --shadow-xl: var(--shadow-dialog);
@@ -561,13 +457,7 @@
   --ease-emphasized: var(--ease-site);
 
   --color-surface-raised: var(--surface-raised);
-  --color-segmented-track: var(--segmented-track);
-  --color-segmented-border: var(--segmented-border);
   --color-sidebar-search: var(--sidebar-search);
-  --color-table-head: var(--table-head);
-  --color-table-row-hover: var(--table-row-hover);
-  --color-glass-hover: var(--glass-hover);
-  --color-glass-selected: var(--glass-selected);
   --color-toast-action: var(--toast-action);
   --color-overlay: var(--overlay);
   --color-track: var(--track);
@@ -580,7 +470,6 @@
   --color-primary-hover: var(--primary-hover);
   --color-info-strong: var(--info-strong);
   --color-danger: var(--danger);
-  --color-danger-hover: var(--danger-hover);
   --color-switch-track: var(--switch-track);
   --color-switch-track-border: var(--switch-track-border);
   --color-switch-on-from: var(--switch-on-from);
@@ -589,8 +478,6 @@
   --color-switch-thumb-from: var(--switch-thumb-from);
   --color-switch-thumb-to: var(--switch-thumb-to);
   --color-switch-thumb-border: var(--switch-thumb-border);
-  --color-tile-violet-from: var(--tile-violet-from);
-  --color-tile-violet-to: var(--tile-violet-to);
   --color-logo-violet: var(--logo-violet);
   --color-logo-orangered: var(--logo-orangered);
   --color-mark-orangered: var(--mark-orangered);

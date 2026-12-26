@@ -9,10 +9,9 @@ function Avatar({
   name,
   fallbackIcon,
   contain = false,
-  size,
   shape,
   className,
-}: VariantProps<typeof avatarVariants> & {
+}: Omit<VariantProps<typeof avatarVariants>, "size"> & {
   src?: string
   /** The image's alt text, and the initials while there is no image. */
   name?: string
@@ -23,10 +22,7 @@ function Avatar({
 }) {
   const initials = (name || "?").slice(0, 2).toUpperCase()
   return (
-    <AvatarPrimitive.Root
-      data-slot="avatar"
-      className={cn(avatarVariants({ size, shape }), className)}
-    >
+    <AvatarPrimitive.Root data-slot="avatar" className={cn(avatarVariants({ shape }), className)}>
       {src ? (
         <AvatarPrimitive.Image
           src={src}

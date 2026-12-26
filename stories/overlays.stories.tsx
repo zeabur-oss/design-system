@@ -27,6 +27,7 @@ import {
   DialogBody,
   DialogClose,
   DialogContent,
+  CommandDialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
@@ -61,16 +62,16 @@ export const DialogStory: Story = {
     const [open, setOpen] = useState(false)
     return (
       <>
-        <Button variant="destructive" onClick={() => setOpen(true)}>
+        <Button variant="secondary-destructive" onClick={() => setOpen(true)}>
           Delete service
         </Button>
         <Dialog open={open} onOpenChange={setOpen}>
-          <DialogContent variant="compact">
+          <DialogContent>
             <DialogHeader>
               <DialogTitle>Delete this service?</DialogTitle>
               <DialogDescription>Its deployments and volumes go with it.</DialogDescription>
             </DialogHeader>
-            <DialogBody>Type the service's name to confirm.</DialogBody>
+            <DialogBody>You can’t recover the files after deletion.</DialogBody>
             <DialogFooter>
               <DialogClose render={<Button variant="secondary" />}>Cancel</DialogClose>
               <Button variant="destructive" onClick={() => setOpen(false)}>
@@ -84,8 +85,8 @@ export const DialogStory: Story = {
   },
 }
 
-export const TopDialogStory: Story = {
-  name: "Dialog at the top",
+export const CommandPalette: Story = {
+  name: "Command palette",
   render: () => {
     const [open, setOpen] = useState(false)
     const [query, setQuery] = useState("")
@@ -97,7 +98,7 @@ export const TopDialogStory: Story = {
           Search
         </Button>
         <Dialog open={open} onOpenChange={setOpen}>
-          <DialogContent position="top" variant="compact">
+          <CommandDialogContent>
             <DialogTitle className="sr-only">Search</DialogTitle>
             <div className="p-3">
               <Input
@@ -107,14 +108,14 @@ export const TopDialogStory: Story = {
                 onChange={(event) => setQuery(event.target.value)}
               />
             </div>
-            <ul className="px-3 pb-3">
+            <ul className="min-h-0 overflow-y-auto px-3 pb-3">
               {matches.map((item) => (
-                <li key={item} className="flex h-8 items-center px-2 text-secondary">
+                <li key={item} className="flex min-h-control items-center px-3 text-secondary">
                   {item}
                 </li>
               ))}
             </ul>
-          </DialogContent>
+          </CommandDialogContent>
         </Dialog>
       </>
     )
@@ -128,22 +129,32 @@ export const DrawerStory: Story = {
     return (
       <>
         <Button variant="secondary" onClick={() => setOpen(true)}>
-          Show logs
+          Review changes
         </Button>
         <Drawer
           open={open}
           onOpenChange={setOpen}
-          title="Build logs"
-          description="Deployment 42"
+          title="Review changes"
+          description="These changes will restart the service."
           footer={
-            <div className="flex justify-end">
-              <Button onClick={() => setOpen(false)}>Done</Button>
-            </div>
+            <>
+              <Button variant="secondary" onClick={() => setOpen(false)}>
+                Back
+              </Button>
+              <Button onClick={() => setOpen(false)}>Apply changes</Button>
+            </>
           }
         >
-          <pre className="type-mono whitespace-pre-wrap text-secondary">
-            {Array.from({ length: 60 }, (_, i) => `step ${i + 1}: ok`).join("\n")}
-          </pre>
+          <ConfirmChanges
+            beforeLabel="Previous value"
+            afterLabel="New value"
+            changes={Array.from({ length: 18 }, (_, i) => ({
+              name: "WORKER_" + (i + 1) + "_TIMEOUT",
+              label: "Change",
+              before: "30s",
+              after: "60s",
+            }))}
+          />
         </Drawer>
       </>
     )
@@ -163,7 +174,9 @@ export const MenuStory: Story = {
           <GearIcon aria-hidden="true" />
           Settings
         </MenuItem>
-        <MenuItem disabled>Billing</MenuItem>
+        <MenuItem disabled description="Billing is unavailable during the trial.">
+          Billing
+        </MenuItem>
         <MenuSeparator />
         <MenuItem>
           <SignOutIcon aria-hidden="true" />
@@ -178,22 +191,14 @@ export const PopoverStory: Story = {
   name: "Popover",
   render: () => (
     <Popover>
-      <PopoverTrigger
-        variant="ghost"
-        aria-label="Language"
-        className="flex size-8 items-center justify-center"
-      >
+      <PopoverTrigger render={<Button variant="ghost" icon aria-label="Language" />}>
         <TranslateIcon aria-hidden="true" />
       </PopoverTrigger>
       <PopoverContent className="w-48">
         {["English", "繁體中文", "简体中文", "日本語"].map((language) => (
-          <button
-            key={language}
-            type="button"
-            className="flex h-8 w-full items-center rounded-md px-2 text-left text-secondary hover:bg-hover hover:text-main"
-          >
+          <Button variant="ghost" className="w-full justify-start" key={language}>
             {language}
-          </button>
+          </Button>
         ))}
       </PopoverContent>
     </Popover>
@@ -288,6 +293,7 @@ function Example({
     <>
       <div hidden={open}>
         <Button
+          variant={variant ? "secondary-destructive" : "secondary"}
           onClick={() => {
             reset()
             setOpen(true)
@@ -446,7 +452,7 @@ export const RefusedDeletion: StoryObj<Language> = {
     const t = copy[language]
     return (
       <Example language={language} title={t.service} yaml="service: web">
-        <Alert role="alert">
+        <Alert variant="destructive" role="alert">
           <WarningIcon aria-hidden="true" />
           <AlertTitle>{t.refused}</AlertTitle>
           <AlertDescription>{t.reason}</AlertDescription>

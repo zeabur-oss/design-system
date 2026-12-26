@@ -7,8 +7,7 @@ import { badgeVariants } from "../variants/badge"
 
 function Badge({
   className,
-  variant = "default",
-  size = "default",
+  variant = "neutral",
   render,
   ...props
 }: useRender.ComponentProps<"span"> & VariantProps<typeof badgeVariants>) {
@@ -16,7 +15,7 @@ function Badge({
     defaultTagName: "span",
     props: mergeProps<"span">(
       {
-        className: cn(badgeVariants({ variant, size }), className),
+        className: cn(badgeVariants({ variant }), className),
       },
       props,
     ),

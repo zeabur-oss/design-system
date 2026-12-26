@@ -1,7 +1,6 @@
 import { Select as SelectPrimitive } from "@base-ui/react/select"
-import type { VariantProps } from "class-variance-authority"
 import { cn } from "cn"
-import type { ReactNode } from "react"
+import { useId, type ReactNode } from "react"
 import CaretDownIcon from "~icons/ph/caret-down"
 import CheckIcon from "~icons/ph/check"
 import { selectTriggerVariants } from "../variants/select"
@@ -11,21 +10,58 @@ interface SelectItem<Value extends string = string> {
   label: ReactNode
   /** When the label is in another language than the page's (a language's own name). */
   lang?: string
+  description?: ReactNode
+  /** Providing the reason also disables the choice. */
+  disabledReason?: string
+}
+
+type SelectGroup<Value extends string = string> = {
+  heading: ReactNode
+  items: readonly SelectItem<Value>[]
+}
+
+function Choice({ item }: { item: SelectItem }) {
+  const id = useId()
+  const described = item.description != null || item.disabledReason != null
+  return (
+    <SelectPrimitive.Item
+      value={item.value}
+      lang={item.lang}
+      disabled={item.disabledReason != null}
+      aria-labelledby={id}
+      aria-describedby={described ? id + "-description" : undefined}
+      className="flex min-h-control cursor-pointer items-center gap-1.5 rounded-md px-3 py-1.5 outline-none select-none data-disabled:cursor-not-allowed data-disabled:text-secondary data-highlighted:bg-hover data-selected:bg-selected"
+    >
+      <span className="min-w-0 flex-1">
+        <SelectPrimitive.ItemText id={id} className="block truncate">
+          {item.label}
+        </SelectPrimitive.ItemText>
+        {described && (
+          <span id={id + "-description"} className="block type-meta wrap-anywhere text-secondary">
+            {item.description}
+            {item.disabledReason != null && <span className="block">{item.disabledReason}</span>}
+          </span>
+        )}
+      </span>
+      <SelectPrimitive.ItemIndicator className="flex shrink-0 text-main">
+        <CheckIcon className="size-4" aria-hidden="true" />
+      </SelectPrimitive.ItemIndicator>
+    </SelectPrimitive.Item>
+  )
 }
 
 function Select<Value extends string>({
   items,
   value,
   onValueChange,
-  size,
   disabled,
   name,
   id,
   className,
   translate,
   "aria-label": ariaLabel,
-}: VariantProps<typeof selectTriggerVariants> & {
-  items: readonly SelectItem<Value>[]
+}: {
+  items: readonly SelectItem<Value>[] | readonly SelectGroup<Value>[]
   value: Value
   onValueChange?: (value: Value) => void
   disabled?: boolean
@@ -50,11 +86,11 @@ function Select<Value extends string>({
         id={id}
         aria-label={ariaLabel}
         translate={translate}
-        className={cn(selectTriggerVariants({ size }), className)}
+        className={cn(selectTriggerVariants(), className)}
       >
         <SelectPrimitive.Value className="min-w-0 truncate" />
         <SelectPrimitive.Icon className="flex shrink-0 text-secondary">
-          <CaretDownIcon className="size-3.5" aria-hidden="true" />
+          <CaretDownIcon className="size-4" aria-hidden="true" />
         </SelectPrimitive.Icon>
       </SelectPrimitive.Trigger>
       <SelectPrimitive.Portal>
@@ -67,24 +103,23 @@ function Select<Value extends string>({
           <SelectPrimitive.Popup
             data-slot="select-content"
             translate={translate}
-            className="max-h-(--available-height) min-w-(--anchor-width) overflow-y-auto rounded-lg border border-border bg-popover p-1 text-sm text-popover-foreground shadow-md outline-none popup-motion"
+            className="max-h-(--available-height) min-w-(--anchor-width) max-w-(--available-width) overflow-y-auto rounded-lg border border-border bg-popover p-1 text-sm text-popover-foreground shadow-md outline-none popup-motion"
           >
             <SelectPrimitive.List className="flex flex-col gap-0.5">
-              {items.map((item) => (
-                <SelectPrimitive.Item
-                  key={item.value}
-                  value={item.value}
-                  lang={item.lang}
-                  className="flex cursor-pointer items-center gap-2.5 rounded px-2 py-1.5 outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-glass-hover data-selected:bg-glass-selected"
-                >
-                  <SelectPrimitive.ItemText className="min-w-0 flex-1 truncate">
-                    {item.label}
-                  </SelectPrimitive.ItemText>
-                  <SelectPrimitive.ItemIndicator className="flex shrink-0 pl-3 text-main">
-                    <CheckIcon className="size-4" aria-hidden="true" />
-                  </SelectPrimitive.ItemIndicator>
-                </SelectPrimitive.Item>
-              ))}
+              {items.map((item, index) =>
+                "items" in item ? (
+                  <SelectPrimitive.Group key={index}>
+                    <SelectPrimitive.GroupLabel className="px-3 pt-2 pb-1 type-meta wrap-anywhere text-secondary">
+                      {item.heading}
+                    </SelectPrimitive.GroupLabel>
+                    {item.items.map((choice) => (
+                      <Choice key={choice.value} item={choice} />
+                    ))}
+                  </SelectPrimitive.Group>
+                ) : (
+                  <Choice key={item.value} item={item} />
+                ),
+              )}
             </SelectPrimitive.List>
           </SelectPrimitive.Popup>
         </SelectPrimitive.Positioner>
@@ -93,4 +128,4 @@ function Select<Value extends string>({
   )
 }
 
-export { Select, selectTriggerVariants, type SelectItem }
+export { Select, selectTriggerVariants, type SelectItem, type SelectGroup }

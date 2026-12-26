@@ -9,12 +9,14 @@ import {
   ChartTooltipContent,
   type ChartConfig,
 } from "../src/components/chart"
-import { SectionHeader } from "../src/components/section-header"
+import { Section } from "../src/components/section"
+import { Card } from "../src/components/card"
+import { Fact, Facts } from "../src/components/facts"
 import {
   Table,
   TableBody,
   TableCell,
-  TableContainer,
+  TableCaption,
   TableHead,
   TableHeader,
   TableRow,
@@ -38,7 +40,8 @@ const rows = [
 function Rows() {
   return (
     <>
-      <TableHeader>
+      <TableCaption className="sr-only">Domains</TableCaption>
+      <TableHeader sticky>
         <TableRow>
           <TableHead>Domain</TableHead>
           <TableHead>Status</TableHead>
@@ -63,14 +66,11 @@ function Rows() {
 export const Tables: Story = {
   render: () => (
     <div className="flex max-w-3xl flex-col gap-6">
-      <TableContainer>
-        <Table variant="ruled">
+      <Card>
+        <Table scrollClassName="max-h-32">
           <Rows />
         </Table>
-      </TableContainer>
-      <Table>
-        <Rows />
-      </Table>
+      </Card>
     </div>
   ),
 }
@@ -104,22 +104,22 @@ export const Chart: Story = {
 export const Terms: Story = {
   render: () => (
     <div className="flex max-w-xl flex-col gap-6">
-      <SectionHeader
+      <Section
         title={<Term detail="Service">Private network</Term>}
-        description="Other services in this cluster reach api at this address. The internet can't."
+        note="Only services in this cluster can reach this address."
         action={<Button variant="secondary">Add domain</Button>}
-      />
-      <SectionHeader title="Domains" count={2} />
-      <dl className="grid grid-cols-2 gap-2 type-body">
-        <dt className="text-secondary">
-          <Term detail="requests.memory">Memory reserved</Term>
-        </dt>
-        <dd className="font-mono">128Mi</dd>
-        <dt className="text-secondary">
-          Type <TermDetail>ClusterIP</TermDetail>
-        </dt>
-        <dd className="font-mono">10.43.0.12</dd>
-      </dl>
+      >
+        <Card>
+          <Facts>
+            <Fact label={<Term detail="requests.memory">Memory reserved</Term>}>
+              <code>128Mi</code>
+            </Fact>
+            <Fact label={<TermDetail>ClusterIP</TermDetail>}>
+              <code>10.43.0.12</code>
+            </Fact>
+          </Facts>
+        </Card>
+      </Section>
     </div>
   ),
 }

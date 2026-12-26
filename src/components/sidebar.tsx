@@ -98,8 +98,8 @@ function SidebarSection({
       onOpenChange={(next) => onOpenChange?.(next)}
       className={cn("group/section mt-3 flex flex-col first:mt-0", className)}
     >
-      <div className="flex h-6 items-center gap-0.5 pr-1 pl-2">
-        <CollapsiblePrimitive.Trigger className="flex h-6 min-w-0 flex-1 items-center gap-1 text-left type-label hover:text-secondary [&:not([data-panel-open])>svg]:-rotate-90 [&:not([data-panel-open])>svg]:opacity-100">
+      <div className="flex h-control items-center gap-0.5 pr-1 pl-2">
+        <CollapsiblePrimitive.Trigger className="flex h-control min-w-0 flex-1 items-center gap-1 text-left type-label hover:text-secondary [&:not([data-panel-open])>svg]:-rotate-90 [&:not([data-panel-open])>svg]:opacity-100">
           <span className="truncate">{title}</span>
           <CaretDownIcon
             aria-hidden="true"
@@ -314,7 +314,7 @@ function SidebarPicker({
         children: (
           <>
             {avatar === undefined ? null : (
-              <span className="flex size-6 shrink-0 items-center justify-center">{avatar}</span>
+              <span className="flex shrink-0 items-center justify-center">{avatar}</span>
             )}
             <span className="flex min-w-0 flex-1 flex-col">
               <span className="truncate text-secondary group-hover/picker:text-main">{label}</span>
@@ -353,7 +353,7 @@ function SidebarCopyPill({
     <div
       data-slot="sidebar-copy-pill"
       className={cn(
-        "flex min-w-0 shrink-0 items-center gap-x-2 rounded-full bg-muted px-3 py-1",
+        "flex min-w-0 shrink-0 items-center gap-x-1.5 rounded-full bg-muted ps-3",
         className,
       )}
     >
@@ -365,7 +365,7 @@ function SidebarCopyPill({
         type="button"
         onClick={() => void copy()}
         aria-label={copyLabel}
-        className="flex size-6 shrink-0 items-center justify-center text-secondary transition-colors hover:text-main"
+        className="flex size-control shrink-0 items-center justify-center rounded-md text-secondary transition-colors hover:text-main"
       >
         {copied ? (
           <CheckIcon aria-hidden="true" className="size-4 text-ok" />

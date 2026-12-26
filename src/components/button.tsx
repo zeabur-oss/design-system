@@ -9,7 +9,7 @@ import { LoadingDots } from "./spinner"
 function Button({
   className,
   variant = "default",
-  size = "default",
+  icon = false,
   loading = false,
   disabled,
   children,
@@ -22,13 +22,13 @@ function Button({
   return (
     <ButtonPrimitive
       data-slot="button"
-      className={cn(buttonVariants({ variant, size, className }), loading && "cursor-wait")}
+      className={cn(buttonVariants({ variant, icon, className }), loading && "cursor-wait")}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       {...props}
     >
-      {loading ? <LoadingDots size="sm" /> : null}
-      {children}
+      {loading ? <LoadingDots /> : null}
+      {loading && icon ? null : children}
     </ButtonPrimitive>
   )
 }
