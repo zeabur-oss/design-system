@@ -2,6 +2,40 @@
 
 All notable changes to this project are documented here. Versions follow [Semantic Versioning](https://semver.org/); each section comes from the change files in `.changeset/` (CONTRIBUTING.md, "Changelog and releases").
 
+## 0.1.9 (2026-12-26)
+
+### Features
+
+#### Compose confirmation dialogs with `components/confirm-dialog`
+
+Use `ConfirmContent` inside `Dialog` for decisions that need a short explanation, a list of choices or a review of changed values. `ConfirmFooter` keeps the buttons and optional name field in view. The action waits for an exact match.
+
+On small screens, `CardRow` no longer leaves a gap when its control renders nothing.
+
+### Fixes
+
+#### Arrow keys follow the direction of vertical tabs and toggle groups
+
+`Tabs` and `ToggleGroup` with `orientation="vertical"` looked vertical but moved with the left and right keys. The up and down keys move between their items now.
+
+#### A dialog or drawer always opens
+
+`Dialog` and `Drawer` took their Base UI code from the part that loads after the first page. When that load failed, an open dialog stayed invisible and the page said nothing. The code now comes with the component, about 9 KB compressed for a page that already uses `Tooltip`.
+
+#### On a phone, the buttons of `DraftBar` are below its text
+
+Below 640 px, the buttons have a row of their own, aligned to the right. Before, two buttons beside the text could leave it about 75 px on a phone, so the label wrapped and the names of the changes were cut off.
+
+#### A read-only field shows focus, and two small fixes
+
+- A read-only `Input`, such as the one in `CopyInput`, shows the same focus edge as other fields.
+- After a second copy, the check mark stays for the full 1.5 seconds.
+- `SegmentedBar` gives a small part a cell also when the parts before it nearly fill the bar, and an empty part no longer makes the next one cover those before it.
+
+#### The labels in `SummaryCard` are easier to read
+
+`SummaryCardFact` draws its label in `text-secondary`, which has a contrast above 4.5:1 on the card in light and dark.
+
 ## 0.1.8 (2026-12-25)
 
 ### Features
