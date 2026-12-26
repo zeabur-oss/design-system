@@ -9,7 +9,7 @@ Choose by how much people have to fill in, and whether they still need to see th
 | --------------- | ---------------------------------------------------------- | ------------------------------------------ |
 | A page          | Creating something that takes a form, with choices to make | Deploying a service                        |
 | A side panel    | Adding, editing or viewing one item of the current page    | Changing the resources a database reserves |
-| A dialog        | Confirming an action, or asking for a name                 | Restarting a database, naming a project    |
+| A dialog        | Confirming an action, or asking for a name                 | Restarting a service, naming a project     |
 | The page itself | Changing one value                                         | The number of replicas                     |
 
 ## A page
@@ -38,12 +38,20 @@ A panel keeps the list or the settings in view, so people don't lose their place
 
 A dialog stops people from doing anything else, so keep it for a short decision.
 
-![A dialog that asks for confirmation before restarting a database, and says the database will be down while it restarts](../images/guide/dialog.avif)
+![A restart dialog explains that restarting web clears the files in a temporary folder](../images/guide/dialog.avif)
 
-- The title names the action and the item: "Restart pg".
+- The title names the action and the item: "Restart web".
 - The text says what will happen, including whether the service is interrupted.
 - The button repeats the action: **Restart**, not **OK** or **Yes**.
 
 ## In code
 
 Use `Drawer` for a side panel, and set `dismissible={false}` once there is unsaved input. Use `Dialog` for a dialog. On a phone, `Drawer` takes the full width.
+
+For a confirmation, put `ConfirmContent` from `components/confirm-dialog` inside `Dialog`. Start with `ConfirmHeader` and one sentence about the most serious consequence.
+
+- Group `ConfirmRow` elements in a `div` in reading order. Say what goes, who is affected and what stays. Pass a list that a row opens as its `list`, so it opens under that row. Use `tone="warn"` only for a risk. If you can't check a backup, say that.
+- Put each `ConfirmChoice` in `ConfirmChoices`. Explain the choice on the second line. Include checked items in the summary.
+- For settings, pass the old and new values to `ConfirmChanges`. For a secret, pass `secret: true` and a translated `hiddenLabel`. Leave both values out.
+- Pass `ConfirmFooter` as the `footer`. Focus starts on Cancel. For a permanent loss, pass `confirmation={{ name, prompt }}`. The prompt places the clickable name in the sentence. The field takes focus and the action waits for an exact match.
+- Mark a destructive action with `variant: "destructive"`. Close the dialog only on success. If the action fails, keep it open and explain what happened. If it is refused, give only the reason: leave out `description` and `action`, and set `cancel` to **Close**.

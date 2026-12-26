@@ -31,6 +31,7 @@ export const dialogHeaderVariants = cva("flex shrink-0 items-start justify-betwe
   variants: {
     variant: {
       default: "pt-5",
+      confirm: "px-0",
       panel: "border-b border-v2-border py-4",
     },
   },
