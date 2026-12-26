@@ -11,7 +11,7 @@ function Avatar({
   contain = false,
   shape,
   className,
-}: Omit<VariantProps<typeof avatarVariants>, "size"> & {
+}: VariantProps<typeof avatarVariants> & {
   src?: string
   /** The image's alt text, and the initials while there is no image. */
   name?: string

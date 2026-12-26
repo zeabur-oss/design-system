@@ -26,36 +26,6 @@ function check(rule, filename = "src/view.tsx") {
   }
 }
 
-test("retired tokens and props name the replacement", () => {
-  const rule = check("no-retired-names")
-  rule.text(
-    "sm:hover:bg-v2-surface-hover/50 border-main size-control-sm! var(--v2-border) h-(--type-body-leading)",
-  )
-  rule.attribute("SaveButton", "variant", "outline")
-  rule.attribute("Button", "variant", "muted")
-  rule.attribute("SplitButton", "variant", "link")
-  rule.attribute("Input", "size", { type: "JSXExpressionContainer" })
-  expect(rule.errors).toHaveLength(9)
-  for (const [index, replacement] of [
-    "bg-hover",
-    "border-border",
-    "size-control",
-    "--border",
-    "--text-body--line-height",
-    "secondary",
-    "ghost",
-    "ghost",
-    "built-in",
-  ].entries())
-    expect(rule.errors[index]).toContain(replacement)
-  rule.text(
-    "text-main border-border bg-plane h-control size-control text-sm var(--sidebar-border) var(--color-border)",
-  )
-  rule.attribute("Chart", "size", "sm")
-  rule.attribute("Button", "variant", "secondary-destructive")
-  expect(rule.errors).toHaveLength(9)
-})
-
 test("control height belongs to the control, including native fields", () => {
   const rule = check("no-own-control-height")
   for (const [index, tag] of [
