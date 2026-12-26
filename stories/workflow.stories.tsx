@@ -102,6 +102,25 @@ export const DraftBars: Story = {
   ),
 }
 
+/** On a phone, the buttons have a row of their own under the text. */
+export const DraftBarOnPhone: Story = {
+  globals: { viewport: { value: "mobile2" } },
+  render: () => (
+    <DraftBar
+      label="2 changes pending"
+      detail="Scheduled restart, Scale by CPU"
+      actions={
+        <>
+          <Button variant="ghost" size="sm">
+            Discard all
+          </Button>
+          <Button size="sm">Review changes</Button>
+        </>
+      }
+    />
+  ),
+}
+
 export const Timelines: Story = {
   render: () => (
     <Timeline className="max-w-xl">

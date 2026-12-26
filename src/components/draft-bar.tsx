@@ -38,7 +38,9 @@ function DraftBar({
           <span className="text-xs text-warn-strong">{blocked}</span>
         )}
       </div>
-      <div className="flex shrink-0 items-center gap-2">{actions}</div>
+      <div className="flex shrink-0 items-center gap-2 max-sm:w-full max-sm:justify-end">
+        {actions}
+      </div>
     </section>
   )
 }
