@@ -30,15 +30,7 @@ const tones: Record<IllustrationKind, string> = {
   done: "text-ok",
 }
 
-/** `seed` is accepted and ignored, for apps that already pass it. */
-function Illustration({
-  kind,
-  className,
-}: {
-  kind: IllustrationKind
-  seed?: string
-  className?: string
-}) {
+function Illustration({ kind, className }: { kind: IllustrationKind; className?: string }) {
   const rows = pictures[kind]
   return (
     <div
@@ -46,7 +38,7 @@ function Illustration({
       data-kind={kind}
       aria-hidden="true"
       className={cn(
-        "aspect-square w-20 rounded-xl border border-v2-border bg-card p-illustration-inset shadow-xs",
+        "aspect-square w-20 rounded-lg border border-border bg-card p-illustration-inset shadow-xs",
         tones[kind],
         className,
       )}

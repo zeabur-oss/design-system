@@ -121,10 +121,10 @@ call them and write the classes into the templates:
 ```ts
 import { buttonVariants } from "@zeabur-oss/design-system/variants/button"
 
-buttonVariants({ variant: "default", size: "lg" })
+buttonVariants({ variant: "secondary", icon: true })
 ```
 
-Write `brand-logo h-5` for the logo and `type-label` for a section label.
+Use `brand-logo h-5` for the logo. Use `Section` for a text heading and `Card` for the frame. Give a card a title only to distinguish it from its peers or to hold its own controls. See [Sections and titles](docs/patterns/sections.mdx).
 
 ## Contributing
 

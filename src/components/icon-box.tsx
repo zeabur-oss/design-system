@@ -1,30 +1,40 @@
 import { cn } from "cn"
 
 function IconBox({
-  tone = "violet",
-  from = `var(--tile-${tone}-from)`,
-  to = `var(--tile-${tone}-to)`,
-  size = "md",
+  tone = "neutral",
   className,
   children,
 }: {
-  tone?: "violet" | "orangered" | "green"
-  from?: string
-  to?: string
-  size?: "sm" | "md" | "lg"
+  tone?: "neutral" | "violet" | "orangered" | "green"
   className?: string
   children: React.ReactNode
 }) {
+  if (tone === "neutral")
+    return (
+      <span
+        data-slot="icon-box"
+        aria-hidden="true"
+        className={cn(
+          "inline-flex size-10 shrink-0 items-center justify-center rounded-lg border border-border bg-card type-body font-medium text-main [&_svg]:size-5 [&_svg]:text-secondary",
+          className,
+        )}
+      >
+        {children}
+      </span>
+    )
   return (
     <span
       data-slot="icon-box"
       aria-hidden="true"
-      style={{ "--from": from, "--to": to } as React.CSSProperties}
+      style={
+        {
+          "--from": `var(--tile-${tone}-from)`,
+          "--to": `var(--tile-${tone}-to)`,
+        } as React.CSSProperties
+      }
       className={cn(
         "relative inline-flex shrink-0 items-center justify-center bg-linear-to-b from-(--from) to-(--to) shadow-icon-box",
-        size === "sm" && "size-8 rounded-md [&_svg]:size-5",
-        size === "md" && "size-10 rounded-lg [&_svg]:size-6",
-        size === "lg" && "size-12 rounded-xl [&_svg]:size-7",
+        "size-10 rounded-lg [&_svg]:size-6",
         className,
       )}
     >

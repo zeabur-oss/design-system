@@ -1,36 +1,25 @@
 ---
 title: Sections and titles
-description: Use a gray header for sections that show data and a plain title for sections with settings.
+description: Give each part of the page one title. Use a grey bar to name a card or hold its controls.
 ---
 
-The style of a section's title tells people what the section is for before they read it. Something to read has a gray header. Something to change has a plain title.
+## Start with a text heading
 
-## Sections that show data
+Use `Section` for each part of a page. A table of domains and a group of settings both start with a plain heading. Give sections at the same level the same kind of title.
 
-Use a gray header, joined to its content, for lists, tables, charts and details.
+Put a count beside the title and a short note below it when they help. Place an action for the whole section on the right. For example, **Add domain** belongs beside **Domains**. **Remove** belongs in the row for that domain.
 
-![Two sections of a database's Connection tab, each with a gray header: the services that use the database, and its connection details](../images/guide/data.avif)
+`Section` has no frame. It can hold a card, several cards or just a sentence. Keep the heading when the list is empty and use `EmptyLine` to say what's missing. `PageColumn` leaves 24 px between sections.
 
-- The title names what is in the section, such as "Connection details".
-- An action in the header applies to the whole section, such as adding a row or changing the time range. An action for one row belongs in that row.
-- An empty section keeps its header and says so in one line.
+## When to name a card
 
-## Sections with settings
+Give `Card` a `title` when it names one of several things or when the bar holds controls for that card alone. For example, under **Files**, give each card the file name and a **Copy** button. The grey bar is 40 px high and fits a 32 px control.
 
-Use a plain title above a white card. Each setting is a row, with its name and a short explanation on the left and the control on the right.
+If **Domains** already names the section, leave the card below it untitled. An unnamed card has no bar. If the page title already names the only thing on the page, you can start with the card.
 
-![A settings section with a plain title and rows for the display name, the creation date and deleting the database](../images/guide/settings.avif)
+## Inside a card
 
-- Group settings by what people want to do, not by how the system stores them.
-- Show all of a page's settings on one scrolling page. Don't hide some behind a "More" link just because the page is long.
-- Put deletion last.
-
-## On every page
-
-- Don't put a bordered section inside another one. Use a line between rows instead.
-- A page may have both kinds. Each section uses the style that matches its content.
-- The first card on a page can go without a title when the page title already describes it.
-
-## In code
-
-Data sections use `Container`, and `variant="list"` when they hold rows. Settings sections use `SectionHeader` above a `Card`.
+- Put settings in `CardRow`. Explain the setting under its label and put the control on the right. Group settings by task and put deletion last. On a phone, one button, a switch or a `Select` stays on the right. A field, or two or more buttons, move below the label and fill the row.
+- Use `Facts` and `Fact` for one item's properties. Use `ListRow` for separate items and `Table` to compare columns.
+- Place rows, lists and tables directly inside `Card`. It draws the lines between rows. Use `CardBody` once for free content.
+- Keep a single frame. A long group of settings can scroll with the page.

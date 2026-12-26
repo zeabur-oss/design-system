@@ -26,7 +26,7 @@ function utilityOf(token) {
 }
 
 const MOVING =
-  /^(?:transition(?:-(?:all|transform|translate|scale|rotate|width|height|caret|popup|sheet|listbox))?|animate-(?:spin|bounce|ping))$/
+  /^(?:transition(?:-(?:all|transform|translate|scale|rotate|width|height|caret))?|animate-(?:spin|bounce|ping))$/
 
 function unguardedMotionClasses(text) {
   return text.split(/\s+/).filter((token) => {
@@ -121,9 +121,92 @@ const noCvaOutsideVariants = {
   },
 }
 
+const controls =
+  /^(?:.*Button|Input|CopyInput|Textarea|Select|SelectTrigger|Combobox|ComboboxInput|Toggle|ToggleGroup|ToggleGroupItem|Switch|Checkbox|RadioGroup|Radio|RadioOption|Badge|Tabs|TabsList|TabsTrigger|MenuTrigger|PopoverTrigger|Avatar|Meter|MeterStack|LoadingDots|Spinner|PageHeader)$/
+
+function tagOf(node) {
+  const tag = node.parent.name
+  return tag.property?.name ?? tag.name ?? ""
+}
+
+// The parts of an expression that can become the attribute's text.
+const parts = {
+  JSXExpressionContainer: (node) => [node.expression],
+  TemplateLiteral: (node) => [...node.quasis, ...node.expressions],
+  CallExpression: (node) => node.arguments,
+  ConditionalExpression: (node) => [node.consequent, node.alternate],
+  LogicalExpression: (node) => [node.right],
+  ArrayExpression: (node) => node.elements,
+  ObjectExpression: (node) => node.properties.map((property) => property.key),
+}
+
+function strings(node) {
+  if (node?.type === "Literal") return typeof node.value === "string" ? [node.value] : []
+  if (node?.type === "TemplateElement") return [node.value.raw]
+  return parts[node?.type]?.(node).flatMap(strings) ?? []
+}
+
+function classes(node) {
+  return strings(node.value)
+    .flatMap((text) => text.split(/\s+/))
+    .map(utilityOf)
+}
+
+const noOwnControlHeight = {
+  meta: { type: "problem", docs: { description: "Use the shared control height." } },
+  create(context) {
+    return {
+      JSXAttribute(node) {
+        if (node.name.name !== "className") return
+        const tag = tagOf(node)
+        if (!controls.test(tag) && !["button", "input", "select", "textarea"].includes(tag)) return
+        const height = classes(node).find((name) =>
+          /^(?:h|min-h|size)-(?:[789]|10|\[.+\]|\(.+\))$/.test(name),
+        )
+        if (height)
+          context.report({
+            node,
+            message:
+              "Remove " +
+              height +
+              " from " +
+              tag +
+              ". Use the component's own height or h-control for native controls.",
+          })
+      },
+    }
+  },
+}
+
+const noOwnFrame = {
+  meta: { type: "problem", docs: { description: "Use Card for a frame." } },
+  create(context) {
+    if (
+      /(?:^|[\\/])src[\\/]components[\\/](?:card|summary-card|draft-bar|illustration)\.tsx$/.test(
+        context.filename,
+      )
+    )
+      return {}
+    return {
+      JSXAttribute(node) {
+        if (node.name.name !== "className" || !["div", "section", "ul", "li"].includes(tagOf(node)))
+          return
+        const names = classes(node)
+        if (
+          names.includes("border") &&
+          names.some((name) => /^rounded-(?:lg|(?:\d+)?xl|full)$/.test(name))
+        )
+          context.report({ node, message: "Use Card for a rounded frame with a border." })
+      },
+    }
+  },
+}
+
 export default {
   meta: { name: "zeabur" },
   rules: {
+    "no-own-control-height": noOwnControlHeight,
+    "no-own-frame": noOwnFrame,
     "no-palette-classes": noPaletteClasses,
     "no-unguarded-motion": noUnguardedMotion,
     "no-cva-outside-variants": noCvaOutsideVariants,

@@ -22,6 +22,6 @@ export default {
       "Zeabur Design System：做出和 Zeabur 一样的界面，亮色暗色都对。四个 token 的亮色与暗色。",
   },
   slab: (lang) =>
-    swatches(heads[lang], ["--surface-page", "--text-main", "--violet-accent", "--border-main"]),
+    swatches(heads[lang], ["--surface-page", "--text-main", "--violet-accent", "--border"]),
   sources: ["design-system/src/tokens.css"],
 } satisfies Cover

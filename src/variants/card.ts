@@ -1,25 +1,21 @@
 import { cva } from "class-variance-authority"
 
 export const cardVariants = cva(
-  "group/card flex flex-col gap-4 overflow-hidden rounded-xl border border-v2-border bg-card py-4 text-card-foreground card-padding has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:gap-3 data-[size=sm]:py-3 data-[size=sm]:has-data-[slot=card-footer]:pb-0 data-[variant=list]:gap-0 data-[variant=list]:divide-y data-[variant=list]:divide-v2-border data-[variant=list]:py-0 *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl",
+  "min-w-0 divide-y divide-rule overflow-clip rounded-lg border border-border bg-card text-card-foreground [&>ul]:divide-y [&>ul]:divide-rule [&>ol]:divide-y [&>ol]:divide-rule",
 )
-
-export const cardHeaderVariants = cva(
-  "group/card-header @container/card-header grid auto-rows-min items-start gap-0.5 px-(--card-px) group-data-[variant=list]/card:py-3.5 has-data-[slot=card-action]:grid-cols-action has-data-[slot=card-description]:grid-rows-header [.border-b]:pb-4",
+export const cardBarVariants = cva(
+  "flex min-h-10 flex-wrap items-center gap-x-2 gap-y-1 bg-plane px-3 sm:px-4",
 )
-
-export const cardTitleVariants = cva(
-  "text-sm leading-5 font-medium text-main group-data-[size=sm]/card:type-body",
+export const cardNameVariants = cva("min-w-0 type-body font-medium wrap-anywhere text-main")
+export const cardCountVariants = cva("type-meta text-tertiary tabular-nums")
+export const cardControlsVariants = cva("ms-auto flex min-w-0 flex-wrap items-center gap-1.5")
+export const cardBodyVariants = cva("min-w-0 p-3 sm:p-4")
+export const cardFooterVariants = cva("flex flex-wrap items-center gap-2 px-3 py-3 sm:px-4")
+export const cardRowVariants = cva(
+  "flex min-h-14 min-w-0 items-center gap-x-6 gap-y-2 px-3 py-2.5 type-body wrap-anywhere max-sm:gap-x-4 max-sm:has-[[data-slot=input],[data-slot=combobox-input],textarea,[data-slot=button]~[data-slot=button]:not([data-icon-only])]:flex-wrap sm:px-4",
 )
-
-export const cardDescriptionVariants = cva("type-body text-secondary")
-
-export const cardActionVariants = cva(
-  "col-start-2 row-span-2 row-start-1 self-start justify-self-end",
-)
-
-export const cardContentVariants = cva("px-(--card-px) group-data-[variant=list]/card:px-0")
-
-export const cardFooterVariants = cva(
-  "flex items-center gap-2 border-t border-v2-border bg-v2-surface-hover px-(--card-px) py-3",
+export const cardRowLabelVariants = cva("font-medium text-main")
+export const cardRowDescriptionVariants = cva("mt-0.5 type-meta text-secondary")
+export const cardRowControlVariants = cva(
+  "ms-auto min-w-0 max-w-full shrink-0 empty:hidden max-sm:has-[[data-slot=input],[data-slot=combobox-input],textarea,[data-slot=button]~[data-slot=button]:not([data-icon-only])]:w-full max-sm:[&:has([data-slot=button]~[data-slot=button]:not([data-icon-only]))_[data-slot=button]:not([data-icon-only])]:flex-1",
 )

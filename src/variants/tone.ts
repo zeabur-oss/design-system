@@ -21,7 +21,7 @@ export const toneChip = {
 
 /** A notice's border, fill, text and icon. */
 export const toneNotice = {
-  neutral: "border-v2-border bg-v2-surface-hover text-main",
+  neutral: "border-border bg-muted text-main",
   info: "border-primary/20 bg-primary/6 text-info-strong *:data-[slot=alert-description]:text-current *:[svg]:text-brand",
   warn: "border-amber/40 bg-amber/8 text-warn-strong *:data-[slot=alert-description]:text-current *:[svg]:text-warn",
   fail: "border-danger/30 bg-danger/6 text-fail-strong *:data-[slot=alert-description]:text-current *:[svg]:text-danger",

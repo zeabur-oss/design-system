@@ -59,6 +59,17 @@ function ratio(a: Rgb, b: Rgb) {
   return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05)
 }
 
+test("the shared edge uses the approved grey in both themes", () => {
+  expect(rgb("border")).toEqual([
+    [221, 220, 224],
+    [50, 47, 55],
+  ])
+  const [light, dark] = rgb("surface")
+  const [edgeLight, edgeDark] = rgb("border")
+  expect(luminance(edgeLight)).toBeLessThan(luminance(light))
+  expect(luminance(edgeDark)).toBeGreaterThan(luminance(dark))
+})
+
 const white: Rgb = [255, 255, 255]
 
 test("white text on each destructive stop is 4.5:1 or more", () => {

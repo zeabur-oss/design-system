@@ -54,25 +54,30 @@ export const Fields: Story = {
           <Textarea mono placeholder="npm start" />
         </Field>
         <div className="flex flex-col gap-2">
-          <Input size="sm" placeholder="Small" />
-          <Input size="lg" placeholder="Large" />
-          <Input readOnly value="Read only" />
-          <Input disabled value="Disabled" />
-          <Input tone="success" readOnly value="example.com · ready" />
-          <Input tone="warn" readOnly value="example.com · pending" />
-          <Input tone="error" readOnly value="example.com · failed" />
-          <Input tone="info" readOnly value="example.com · verifying" />
+          <Input readOnly aria-label="Project" value="Read only" />
         </div>
         <Field>
           <FieldLabel>Region</FieldLabel>
           <Select items={regions} value={region} onValueChange={setRegion} />
         </Field>
         <Select
-          size="sm"
-          items={regions}
+          items={[
+            { heading: "Available", items: regions },
+            {
+              heading: "Earlier locations",
+              items: [
+                {
+                  value: "osaka",
+                  label: "Osaka",
+                  description: "Backup from 3 December",
+                  disabledReason: "Restore is unavailable in this location.",
+                },
+              ],
+            },
+          ]}
           value={region}
           onValueChange={setRegion}
-          aria-label="Region"
+          aria-label="Backup location"
         />
         <CopyInput value="zeabur deploy --project my-project" />
       </div>
@@ -124,9 +129,6 @@ export const Choices: Story = {
         </Label>
         <Label>
           <Switch /> Off
-        </Label>
-        <Label>
-          <Switch size="sm" defaultChecked /> Small
         </Label>
         <Label>
           <Switch disabled /> Disabled

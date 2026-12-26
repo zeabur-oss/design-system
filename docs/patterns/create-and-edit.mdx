@@ -48,6 +48,8 @@ A dialog stops people from doing anything else, so keep it for a short decision.
 
 Use `Drawer` for a side panel, and set `dismissible={false}` once there is unsaved input. Use `Dialog` for a dialog. On a phone, `Drawer` takes the full width.
 
+Use a `Drawer` to review changes before applying them. Keep the draft mounted when people go back to edit it. Pass the review buttons as `footer` so they stay visible as the body scrolls.
+
 For a confirmation, put `ConfirmContent` from `components/confirm-dialog` inside `Dialog`. Start with `ConfirmHeader` and one sentence about the most serious consequence.
 
 - Group `ConfirmRow` elements in a `div` in reading order. Say what goes, who is affected and what stays. Pass a list that a row opens as its `list`, so it opens under that row. Use `tone="warn"` only for a risk. If you can't check a backup, say that.

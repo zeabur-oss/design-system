@@ -23,7 +23,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
       toastOptions={{
         classNames: {
           toast:
-            "rounded-lg! border-v2-border! shadow-lg! px-4! py-3! gap-2.5! type-body! items-start! font-sans! duration-medium! ease-emphasized! data-[removed=true]:duration-quick!",
+            "rounded-lg! border-border! shadow-lg! px-4! py-3! gap-2.5! type-body! items-start! font-sans! duration-medium! ease-emphasized! data-[removed=true]:duration-quick!",
           title: "font-medium! leading-5!",
           description: "text-secondary! leading-5!",
           icon: "mt-0.5! size-4! ms-0! me-0!",
@@ -35,8 +35,8 @@ const Toaster = ({ ...props }: ToasterProps) => {
         {
           "--normal-bg": "var(--popover)",
           "--normal-text": "var(--popover-foreground)",
-          "--normal-border": "var(--border-popover)",
-          "--border-radius": "8px",
+          "--normal-border": "var(--border)",
+          "--border-radius": "var(--radius-lg)",
         } as React.CSSProperties
       }
       {...props}

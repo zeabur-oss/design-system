@@ -11,7 +11,7 @@ function Dock({ className, ...props }: React.ComponentProps<"section">) {
     <section
       data-slot="dock"
       className={cn(
-        "relative flex h-(--dock-height) shrink-0 flex-col border-t border-main bg-card text-main sheet-motion-bottom max-sm:fixed max-sm:inset-0 max-sm:z-popup max-sm:h-auto max-sm:border-t-0",
+        "relative flex h-(--dock-height) shrink-0 flex-col border-t border-rule bg-card text-main sheet-motion-bottom max-sm:fixed max-sm:inset-0 max-sm:z-popup max-sm:h-auto max-sm:border-t-0",
         className,
       )}
       {...props}
@@ -115,7 +115,7 @@ function DockHeader({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="dock-header"
       className={cn(
-        "flex h-control-lg shrink-0 items-center gap-1 border-b border-v2-border pr-2 pl-1.5",
+        "flex shrink-0 items-center gap-1 border-b border-rule py-1 pe-2 ps-1.5",
         className,
       )}
       {...props}
@@ -152,12 +152,12 @@ function DockTab({
   return (
     <div
       data-slot="dock-tab"
-      className="group/dock-tab flex h-control-sm shrink-0 items-center rounded-md text-secondary transition-colors duration-150 hover:bg-v2-surface-hover hover:text-main has-data-active:bg-v2-surface-active has-data-active:text-main"
+      className="group/dock-tab flex h-control shrink-0 items-center rounded-md text-secondary transition-colors duration-150 hover:bg-hover hover:text-main has-data-active:bg-selected has-data-active:text-main"
     >
       <TabsPrimitive.Tab
         className={cn(
-          "flex h-full max-w-60 min-w-0 items-center gap-1.5 pr-1.5 pl-2.5 type-body [&_svg]:size-3.5 [&_svg]:shrink-0",
-          !onClose && "pr-2.5",
+          "flex h-full max-w-60 min-w-0 items-center gap-1.5 pe-1.5 ps-3 type-body [&_svg]:size-4 [&_svg]:shrink-0",
+          !onClose && "pe-3",
           className,
         )}
         aria-keyshortcuts={onClose ? "Delete" : undefined}
@@ -178,9 +178,9 @@ function DockTab({
           tabIndex={-1}
           aria-label={closeLabel}
           onClick={onClose}
-          className="mr-1 flex size-6 shrink-0 items-center justify-center rounded text-tertiary transition-colors duration-150 hover:bg-v2-surface-active hover:text-main"
+          className="flex size-control shrink-0 items-center justify-center rounded-md text-secondary transition-colors duration-150 hover:bg-hover hover:text-main"
         >
-          <XIcon aria-hidden="true" className="size-3" />
+          <XIcon aria-hidden="true" className="size-4" />
         </button>
       ) : null}
     </div>
@@ -206,7 +206,7 @@ function DockBar({ className, ...props }: React.ComponentProps<"button">) {
       type="button"
       data-slot="dock-bar"
       className={cn(
-        "flex h-8 w-full shrink-0 items-center gap-2 border-t border-main bg-chrome px-3 text-left type-meta text-secondary transition-colors duration-150 hover:text-main focus-visible:text-main [&_svg]:size-3.5 [&_svg]:shrink-0",
+        "flex h-control w-full shrink-0 items-center gap-2 border-t border-rule bg-chrome px-3 text-left type-meta text-secondary transition-colors duration-150 hover:text-main focus-visible:text-main [&_svg]:size-4 [&_svg]:shrink-0",
         className,
       )}
       {...props}

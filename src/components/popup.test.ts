@@ -4,7 +4,7 @@ import { createElement as h, type ReactElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 
 import { Dialog, DialogTitle } from "./dialog"
-import { Menu, MenuContent, MenuItem, MenuTrigger } from "./menu"
+import { Menu, MenuCheckboxItem, MenuContent, MenuItem, MenuTrigger } from "./menu"
 import { Popover, PopoverContent, PopoverTrigger } from "./popover"
 import { loader, pendingTriggerProps, popups, type TriggerKeyPress } from "./popup"
 import { Tooltip } from "./tooltip"
@@ -30,7 +30,7 @@ const popover = (props: { open?: boolean }) =>
   h(
     Popover,
     props,
-    h(PopoverTrigger, { variant: "plain", "aria-label": "Language" }, "L"),
+    h(PopoverTrigger, { "aria-label": "Language" }, "L"),
     h(PopoverContent, null, "English"),
   )
 const tooltip = () =>
@@ -124,6 +124,31 @@ describe("popups before their code arrives", () => {
     expect(html(popover({}))).toBe(before.popover)
     expect(html(tooltip())).toBe(before.tooltip)
   })
+})
+
+test("menu rows expose the disabled reason and checkbox state", async () => {
+  await popups.load()
+  const markup = renderToStaticMarkup(
+    h(
+      Menu,
+      { open: true },
+      h(
+        MenuItem,
+        { disabled: true, description: "Requires write access", tone: "destructive" },
+        "Remove",
+      ),
+      h(MenuCheckboxItem, { defaultChecked: true, shortcut: "Ctrl L" }, "Show logs"),
+    ),
+  )
+  expect(markup).toContain('aria-disabled="true"')
+  const reason = markup.match(/aria-describedby="([^"]+)"/)?.[1]
+  expect(reason).toBeDefined()
+  expect(markup).toContain('id="' + reason + '"')
+  expect(markup).toContain("Requires write access")
+  expect(markup).toContain("text-fail-strong")
+  expect(markup).toContain('role="menuitemcheckbox"')
+  expect(markup).toContain('aria-checked="true"')
+  expect(markup).toContain("<kbd")
 })
 
 describe("loading once", () => {
