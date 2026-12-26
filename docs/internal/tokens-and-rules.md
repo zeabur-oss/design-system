@@ -30,7 +30,8 @@ does not merge a type role with a Tailwind size.
 
 - `--spacing-control` is 2rem. Use `h-control`, `size-control` or `min-w-control`.
   A text control uses `px-3 gap-1.5 rounded-md text-sm` and 16px icons.
-  Editable fields use `text-base sm:text-sm` to prevent zoom on phones. A mono field uses
+  Editable fields use `text-base field-text sm:text-sm`. On phones this is 16px text, which
+  stops iOS from zooming in, drawn at the size of body text. A mono field uses
   `font-mono` and disables spelling and translation. Put errors in `FieldError`.
 - Use one default Button for the main action, secondary for other actions and ghost in rows
   and bars. Use secondary-destructive to ask about a removal and destructive to carry it out.

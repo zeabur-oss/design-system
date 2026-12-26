@@ -18,6 +18,9 @@ Use DialogContent for a short decision, CommandDialogContent for search and Draw
 Remove overlay sizes, variants and position. CollapsibleTrigger draws its own caret.
 Use Empty with icon, title, description and action for a page, or EmptyLine for a section.
 Replace the problem alert with a destructive Alert. The other severities are neutral, info and warn.
+On a phone, a CardRow or ListRow keeps one button, a switch or a Select on the right. A field,
+or two or more buttons, fill the next line. Text in fields is as large as body text there.
+
 Move AlertAction to the action prop and pass diagnostic content as details. Keep live roles on Alert.
 
 Use IconBox tone for tile colours. Remove its size, from and to props. Drop Illustration seed
