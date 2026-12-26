@@ -2,14 +2,11 @@ import { cva } from "class-variance-authority"
 
 export const tableScrollVariants = cva("relative w-full overflow-auto")
 export const tableVariants = cva("w-full caption-bottom type-body")
-export const tableHeaderVariants = cva(
-  "border-b border-rule bg-plane [&_tr]:hover:bg-transparent",
-  {
-    variants: { sticky: { true: "sticky top-0 z-1" } },
-  },
-)
+export const tableHeaderVariants = cva("border-b border-rule bg-card [&_tr]:hover:bg-transparent", {
+  variants: { sticky: { true: "sticky top-0 z-1" } },
+})
 export const tableBodyVariants = cva("divide-y divide-rule")
-export const tableFooterVariants = cva("border-t border-rule bg-plane font-medium")
+export const tableFooterVariants = cva("border-t border-rule font-medium")
 export const tableRowVariants = cva(
   "transition-colors hover:bg-hover has-aria-expanded:bg-hover data-[state=selected]:bg-selected",
 )

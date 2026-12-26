@@ -3,10 +3,9 @@ import { cva } from "class-variance-authority"
 export const listRowVariants = cva(
   "relative isolate flex min-h-14 min-w-0 flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2.5 type-body wrap-anywhere sm:px-4 has-[a[data-slot=row-link]]:hover:bg-hover",
 )
-export const listRowLeadingVariants = cva(
-  "flex min-h-5 shrink-0 items-center self-start [&>svg]:size-4",
-)
-export const listRowTextVariants = cva("min-w-0 flex-1 basis-48")
+export const listRowMainVariants = cva("flex min-w-0 flex-1 basis-48 items-start gap-3")
+export const listRowLeadingVariants = cva("flex min-h-5 shrink-0 items-center [&>svg]:size-4")
+export const listRowTextVariants = cva("min-w-0 flex-1")
 export const listRowTitleVariants = cva("font-medium text-main")
 export const listRowLinkVariants = cva("after:absolute after:inset-0")
 export const listRowDescriptionVariants = cva(

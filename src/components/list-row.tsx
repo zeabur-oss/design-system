@@ -5,6 +5,7 @@ import {
   listRowDescriptionVariants,
   listRowLeadingVariants,
   listRowLinkVariants,
+  listRowMainVariants,
   listRowMetaVariants,
   listRowTextVariants,
   listRowTitleVariants,
@@ -32,18 +33,20 @@ function ListRow({
 }) {
   return (
     <Row data-slot="list-row" className={cn(listRowVariants(), className)} {...props}>
-      {leading != null && <span className={listRowLeadingVariants()}>{leading}</span>}
-      <div className={listRowTextVariants()}>
-        <div className={listRowTitleVariants()}>
-          {href == null ? (
-            title
-          ) : (
-            <a data-slot="row-link" href={href} className={listRowLinkVariants()}>
-              {title}
-            </a>
-          )}
+      <div className={listRowMainVariants()}>
+        {leading != null && <span className={listRowLeadingVariants()}>{leading}</span>}
+        <div className={listRowTextVariants()}>
+          <div className={listRowTitleVariants()}>
+            {href == null ? (
+              title
+            ) : (
+              <a data-slot="row-link" href={href} className={listRowLinkVariants()}>
+                {title}
+              </a>
+            )}
+          </div>
+          {description != null && <div className={listRowDescriptionVariants()}>{description}</div>}
         </div>
-        {description != null && <div className={listRowDescriptionVariants()}>{description}</div>}
       </div>
       {meta != null && <div className={listRowMetaVariants()}>{meta}</div>}
       {actions != null && <div className={listRowActionsVariants()}>{actions}</div>}
