@@ -1,14 +1,27 @@
 import { cn } from "cn"
 
 function IconBox({
-  tone = "violet",
+  tone = "neutral",
   className,
   children,
 }: {
-  tone?: "violet" | "orangered" | "green"
+  tone?: "neutral" | "violet" | "orangered" | "green"
   className?: string
   children: React.ReactNode
 }) {
+  if (tone === "neutral")
+    return (
+      <span
+        data-slot="icon-box"
+        aria-hidden="true"
+        className={cn(
+          "inline-flex size-10 shrink-0 items-center justify-center rounded-lg border border-border bg-card type-body font-medium text-main [&_svg]:size-5 [&_svg]:text-secondary",
+          className,
+        )}
+      >
+        {children}
+      </span>
+    )
   return (
     <span
       data-slot="icon-box"

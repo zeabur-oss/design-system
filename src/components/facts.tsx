@@ -8,8 +8,22 @@ import {
   factVariants,
 } from "../variants/facts"
 
-function Facts({ className, ...props }: React.ComponentProps<"dl">) {
-  return <dl data-slot="facts" className={cn(factsVariants(), className)} {...props} />
+function Facts({
+  compact = false,
+  className,
+  ...props
+}: React.ComponentProps<"dl"> & {
+  /** Short rows without lines, for one of several cards side by side. */
+  compact?: boolean
+}) {
+  return (
+    <dl
+      data-slot="facts"
+      data-compact={compact || undefined}
+      className={cn(factsVariants({ compact }), className)}
+      {...props}
+    />
+  )
 }
 
 function Fact({

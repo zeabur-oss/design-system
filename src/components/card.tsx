@@ -65,7 +65,7 @@ function CardRow({
 }) {
   return (
     <Row data-slot="card-row" className={cn(cardRowVariants(), className)} {...props}>
-      <div className="min-w-0 sm:flex-1">
+      <div className="min-w-0 flex-1 basis-40">
         <div className={cardRowLabelVariants()}>{label}</div>
         {description != null && <div className={cardRowDescriptionVariants()}>{description}</div>}
       </div>

@@ -14,9 +14,9 @@ export const tableRowVariants = cva(
   "transition-colors hover:bg-hover has-aria-expanded:bg-hover data-[state=selected]:bg-selected",
 )
 export const tableHeadVariants = cva(
-  "h-10 px-3 text-start align-middle text-xs font-medium tracking-wider whitespace-nowrap text-secondary uppercase [&:has([role=checkbox])]:pe-0",
+  "h-10 px-3 text-start align-middle type-meta font-medium whitespace-nowrap text-secondary sm:first:ps-4 sm:last:pe-4 [&:has([role=checkbox])]:pe-0",
 )
 export const tableCellVariants = cva(
-  "px-3 py-2.5 align-middle whitespace-nowrap text-main [&:has([role=checkbox])]:pe-0",
+  "px-3 py-2.5 align-middle whitespace-nowrap text-main sm:first:ps-4 sm:last:pe-4 [&:has([role=checkbox])]:pe-0",
 )
 export const tableCaptionVariants = cva("mt-4 text-xs text-secondary")
