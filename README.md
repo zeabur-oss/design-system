@@ -108,13 +108,14 @@ import { Inline } from "@zeabur-oss/design-system/components/inline"
 
 Choose a `gap` by what it separates.
 
-| Gap       | Between                                  | Space |
-| --------- | ---------------------------------------- | ----- |
-| `text`    | A title and its description              | 2 px  |
-| `items`   | An icon and text, buttons or short lines | 8 px  |
-| `content` | A heading and its content                | 12 px |
-| `peers`   | Cards or fields                          | 16 px |
-| `blocks`  | Independent parts of a page              | 24 px |
+| Gap       | Between                     | Space |
+| --------- | --------------------------- | ----- |
+| `text`    | A title and its description | 2 px  |
+| `icon`    | An icon and its text        | 4 px  |
+| `items`   | Buttons or short lines      | 8 px  |
+| `content` | A heading and its content   | 12 px |
+| `peers`   | Cards or fields             | 16 px |
+| `blocks`  | Independent parts of a page | 24 px |
 
 `Section` keeps `content` between its title and what follows, and `PageColumn` keeps `blocks` between
 its sections. For fields in columns, add only the grid, as in

@@ -88,13 +88,14 @@ import { Inline } from "@zeabur-oss/design-system/components/inline"
 
 依項目之間的關係選擇 `gap`。
 
-| 間距      | 相鄰的內容             | 大小  |
-| --------- | ---------------------- | ----- |
-| `text`    | 標題與說明             | 2 px  |
-| `items`   | 圖示與文字、按鈕或短句 | 8 px  |
-| `content` | 標題與下方內容         | 12 px |
-| `peers`   | 卡片或欄位             | 16 px |
-| `blocks`  | 頁面上各自獨立的區塊   | 24 px |
+| 間距      | 相鄰的內容           | 大小  |
+| --------- | -------------------- | ----- |
+| `text`    | 標題與說明           | 2 px  |
+| `icon`    | 圖示與它的文字       | 4 px  |
+| `items`   | 按鈕或短句           | 8 px  |
+| `content` | 標題與下方內容       | 12 px |
+| `peers`   | 卡片或欄位           | 16 px |
+| `blocks`  | 頁面上各自獨立的區塊 | 24 px |
 
 `Section` 的標題與內容之間固定是 `content`，`PageColumn` 的區塊之間固定是 `blocks`。欄位要分成多欄時，只加上格線，例如 `<Stack gap="peers" className="grid sm:grid-cols-2">`。
 

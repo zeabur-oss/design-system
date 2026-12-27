@@ -10,6 +10,7 @@ import { sectionHeadingVariants, sectionVariants } from "../variants/section"
 test("both directions use the same spacing for each relationship", () => {
   for (const [gap, utility] of [
     ["text", "gap-0.5"],
+    ["icon", "gap-1"],
     ["items", "gap-2"],
     ["content", "gap-3"],
     ["peers", "gap-4"],

@@ -69,8 +69,10 @@ export const ServiceActions: Story = {
   name: "Inline",
   render: () => (
     <Inline gap="items" justify="between">
-      <CubeIcon aria-hidden="true" />
-      <span>web</span>
+      <Inline gap="icon">
+        <CubeIcon aria-hidden="true" />
+        <span>web</span>
+      </Inline>
       <Badge variant="ok">Running</Badge>
       <Inline gap="items" render={<ul />}>
         <li>
