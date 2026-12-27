@@ -4,7 +4,6 @@ import XIcon from "~icons/ph/x"
 
 import {
   commandDialogContentVariants,
-  dialogBackdropVariants,
   dialogBodyVariants,
   dialogCloseButtonVariants,
   dialogContentVariants,
@@ -13,6 +12,7 @@ import {
   dialogHeaderVariants,
   dialogTitleVariants,
 } from "../variants/dialog"
+import { DialogBackdrop } from "./dialog-backdrop"
 import type { RootProps } from "./popup"
 
 // Not from popup.tsx: an app opens a dialog without a trigger, so code that failed to load would
@@ -46,7 +46,7 @@ function CommandDialogContent({ className, ...props }: ContentProps) {
 function Popup({ backdropClassName, ...props }: ContentProps) {
   return (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Backdrop className={cn(dialogBackdropVariants(), backdropClassName)} />
+      <DialogBackdrop className={backdropClassName} />
       <DialogPrimitive.Popup {...props} />
     </DialogPrimitive.Portal>
   )
