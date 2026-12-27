@@ -20,7 +20,8 @@ function check(rule, filename = "src/view.tsx") {
       visitor.TemplateElement({ value: { raw } })
     },
     element(name, type) {
-      const attributes = type ? [{ name: { name: "type" }, value: { value: type } }] : []
+      const value = typeof type === "string" ? literal(type) : type
+      const attributes = type ? [{ name: { name: "type" }, value }] : []
       visitor.JSXOpeningElement({ name: { name }, attributes })
     },
     attribute(tag, name, value) {
@@ -132,6 +133,8 @@ test("an input points to the component for its type, or to none", () => {
     expect.stringContaining("Use Checkbox "),
     expect.stringContaining("Use RadioGroup "),
   ])
+  rule.element("input", { type: "JSXExpressionContainer", expression: literal("hidden") })
+  expect(rule.errors).toHaveLength(3)
 })
 
 test("lists, paragraphs, labels and component tags keep their meaning", () => {

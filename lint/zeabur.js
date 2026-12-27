@@ -240,7 +240,8 @@ const inputs = { checkbox: "Checkbox", radio: "RadioGroup", file: null, hidden: 
 function replacementOf(node) {
   const tag = node.name.name
   if (!Object.hasOwn(replacements, tag)) return null
-  const type = node.attributes.find((attribute) => attribute.name?.name === "type")?.value?.value
+  const value = node.attributes.find((attribute) => attribute.name?.name === "type")?.value
+  const type = value?.type === "JSXExpressionContainer" ? value.expression.value : value?.value
   return tag === "input" && Object.hasOwn(inputs, type) ? inputs[type] : replacements[tag]
 }
 
