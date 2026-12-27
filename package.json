@@ -39,6 +39,7 @@
     },
     "./components/*": "./src/components/*.tsx",
     "./variants/*": "./src/variants/*.ts",
+    "./component-map": "./src/component-map.ts",
     "./theme": "./src/components/theme.ts",
     "./lint": "./lint/zeabur.js",
     "./vendor/*": "./vendor/*",

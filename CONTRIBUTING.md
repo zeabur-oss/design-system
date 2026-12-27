@@ -55,6 +55,9 @@ one form. Add a variant only when it serves a different job.
   icon), not `@phosphor-icons/react`.
 - **Write a story** in `stories/` showing each use, in light and dark. Stories follow
   the same lint as components.
+- Add the component to [the map](src/component-map.ts) and the three `patterns/components.mdx`
+  tables. Name the task in the user's words. Say in `why` what existing components cannot do.
+  List parts under their parent.
 - **Keep it app-free**: no app stores, routes, API calls, analytics or copy in a language. A
   component that needs app state or words takes them as props (the toaster's `theme`,
   `CopyInput`'s `copyLabel`).

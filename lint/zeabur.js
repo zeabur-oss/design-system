@@ -48,6 +48,17 @@ function paletteClasses(text) {
     )
 }
 
+function stringVisitor(check) {
+  return {
+    Literal(node) {
+      if (typeof node.value === "string") check(node, node.value)
+    },
+    TemplateElement(node) {
+      check(node, node.value.cooked ?? node.value.raw)
+    },
+  }
+}
+
 const noPaletteClasses = {
   meta: {
     type: "problem",
@@ -63,14 +74,7 @@ const noPaletteClasses = {
           message: `"${token}" names a palette colour. Use the semantic token for what it is (surface-raised, track, rail, primary, danger, on-primary …; docs/internal/tokens-and-rules.md), or add one in src/tokens.css.`,
         })
     }
-    return {
-      Literal(node) {
-        if (typeof node.value === "string") check(node, node.value)
-      },
-      TemplateElement(node) {
-        check(node, node.value.cooked ?? node.value.raw)
-      },
-    }
+    return stringVisitor(check)
   },
 }
 
@@ -90,14 +94,7 @@ const noUnguardedMotion = {
           message: `"${token}" moves things for people who asked for reduced motion. Prefix it with motion-safe:, or use a motion utility (popup-motion, collapse-motion, swap-in …; the design system's docs/internal/tokens-and-rules.md, "Motion").`,
         })
     }
-    return {
-      Literal(node) {
-        if (typeof node.value === "string") check(node, node.value)
-      },
-      TemplateElement(node) {
-        check(node, node.value.cooked ?? node.value.raw)
-      },
-    }
+    return stringVisitor(check)
   },
 }
 
@@ -202,9 +199,70 @@ const noOwnFrame = {
   },
 }
 
+// The value must look like one, so that names such as "my-app" pass.
+const spacing =
+  /^-?(?:gap(?:-[xy])?|space-[xy]|[pm](?:[xytrblse]|b[se])?)-(\d+(?:\.\d+)?|px|auto|control|tree-indent|fact-label|illustration-inset|\[.+\]|\(.+\))$/
+const reset = /^(?:0|auto|\[(?:0(?:[a-z]+|%)?|auto)\])$/
+
+const noOwnSpacing = {
+  meta: { type: "problem", docs: { description: "Let layout components set the spacing." } },
+  create(context) {
+    return stringVisitor((node, text) => {
+      for (const token of text.split(/\s+/)) {
+        const value = spacing.exec(utilityOf(token))?.[1]
+        if (value && !reset.test(value))
+          context.report({
+            node,
+            message: `Remove "${token}". Use Stack or Inline for gaps and the component's own slots for padding.`,
+          })
+      }
+    })
+  },
+}
+
+const replacements = {
+  button: "Button",
+  h1: "PageHeader",
+  h2: "Section",
+  h3: "Section",
+  h4: "Section",
+  h5: "Section",
+  h6: "Section",
+  table: "Table",
+  input: "Input",
+  select: "Select",
+  textarea: "Textarea",
+  dl: "Facts and Fact",
+  hr: "Separator",
+}
+const inputs = { checkbox: "Checkbox", radio: "RadioGroup", file: null, hidden: null }
+
+function replacementOf(node) {
+  const tag = node.name.name
+  if (!Object.hasOwn(replacements, tag)) return null
+  const value = node.attributes.find((attribute) => attribute.name?.name === "type")?.value
+  const type = value?.type === "JSXExpressionContainer" ? value.expression.value : value?.value
+  return tag === "input" && Object.hasOwn(inputs, type) ? inputs[type] : replacements[tag]
+}
+
+const noRawElements = {
+  meta: { type: "problem", docs: { description: "Use the component for this element." } },
+  create(context) {
+    return {
+      JSXOpeningElement(node) {
+        const component = replacementOf(node)
+        if (component)
+          context.report({ node, message: `Use ${component} in place of <${node.name.name}>.` })
+      },
+    }
+  },
+}
+
 export default {
   meta: { name: "zeabur" },
   rules: {
+    "no-own-spacing": noOwnSpacing,
+    "no-raw-elements": noRawElements,
     "no-own-control-height": noOwnControlHeight,
     "no-own-frame": noOwnFrame,
     "no-palette-classes": noPaletteClasses,

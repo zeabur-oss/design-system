@@ -86,7 +86,9 @@ only `src/tokens.css` names them.
 
 Apps run the same rules on their code (the Zeabur OSS app's `.oxlintrc.json` uses this setup with
 `componentImports: ["^@zeabur-oss/design-system/components/"]`). The package exports the `zeabur/*`
-rules as `@zeabur-oss/design-system/lint` for an app's `jsPlugins`. Set each rule to `error`, as [`.oxlintrc.json`](../../.oxlintrc.json) does here.
+rules as `@zeabur-oss/design-system/lint` for an app's `jsPlugins`. Start with the rules in
+[`.oxlintrc.json`](../../.oxlintrc.json). Only apps opt in to
+[`no-own-spacing` and `no-raw-elements`](../../README.md#opt-in-to-app-lint).
 
 ## Motion
 

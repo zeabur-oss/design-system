@@ -2,7 +2,8 @@
   "$schema": "https://raw.githubusercontent.com/fallow-rs/fallow/v3.33.1/schema.json",
   // covers/ is its own package; render.ts imports each cover by path.
   "workspaces": { "patterns": ["covers"] },
-  "entry": ["covers/render.ts"],
+  // Apps run the baseline CLI and read the map from the installed package.
+  "entry": ["covers/render.ts", "lint/baseline.js", "src/component-map.ts"],
   "dynamicallyLoaded": ["covers/*/cover.ts", "covers/**/*.css"],
   // scripts/icons.ts requires @svgr/plugin-jsx, which fallow does not follow; unplugin-icons loads
   // the icon set by name; `~icons/…` is its virtual module.
@@ -34,6 +35,7 @@
         "*.css",
         "src/*.css",
         "src/*.test.ts",
+        "src/component-map.ts",
         "src/test-support.ts",
         "scripts/**",
         "*.config.ts",

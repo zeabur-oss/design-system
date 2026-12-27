@@ -84,6 +84,73 @@ under a `.dark` class on `<html>` (set it before the first paint); pass the app'
 (`components/sonner`). `Toaster` needs a Content Security Policy that allows inline styles (Sonner
 adds a `<style>` element).
 
+## Layout
+
+[Choose a component](docs/patterns/components.mdx) by what people want to do. The same list is in
+`@zeabur-oss/design-system/component-map` for tools. Leave padding to each component's own slots.
+
+Use `Stack` for a column and `Inline` for a row. Rows centre items vertically and wrap.
+`justify="between"` pushes the last item to the end. Use `render` to keep the element a `<form>`,
+`<ul>` or `<section>`.
+
+```tsx
+import { Stack } from "@zeabur-oss/design-system/components/stack"
+import { Inline } from "@zeabur-oss/design-system/components/inline"
+
+;<Stack gap="peers" render={<form />}>
+  <Input aria-label="Name" />
+  <Inline gap="items" justify="between">
+    <Button variant="secondary">Cancel</Button>
+    <Button>Save</Button>
+  </Inline>
+</Stack>
+```
+
+Choose a `gap` by what it separates.
+
+| Gap       | Between                     | Space |
+| --------- | --------------------------- | ----- |
+| `text`    | A title and its description | 2 px  |
+| `icon`    | An icon and its text        | 4 px  |
+| `items`   | Buttons or short lines      | 8 px  |
+| `content` | A heading and its content   | 12 px |
+| `peers`   | Cards or fields             | 16 px |
+| `blocks`  | Independent parts of a page | 24 px |
+
+`Section` keeps `content` between its title and what follows, and `PageColumn` keeps `blocks` between
+its sections. For fields in columns, add only the grid, as in
+`<Stack gap="peers" className="grid sm:grid-cols-2">`.
+
+### Opt in to app lint
+
+Add the plugin and both rules below to the app's Oxlint config. They flag local gaps, padding
+and margins (except zero and `auto`) and native elements with a shared component.
+
+For a gradual rollout, save this separate config as `oxlint-layout.json`. Keep the app's regular
+lint job unchanged. Turn off the correctness category only in this extra check.
+
+```json
+{
+  "jsPlugins": ["@zeabur-oss/design-system/lint"],
+  "ignorePatterns": ["node_modules"],
+  "categories": { "correctness": "off" },
+  "rules": {
+    "zeabur/no-own-spacing": "error",
+    "zeabur/no-raw-elements": "error"
+  }
+}
+```
+
+Run the first command in the app root and commit `layout-baseline.json`. Run the second in CI.
+
+```sh
+bun node_modules/@zeabur-oss/design-system/lint/baseline.js --write
+bun node_modules/@zeabur-oss/design-system/lint/baseline.js
+```
+
+The check fails when any file has more cases of a rule than the baseline. After a fix, run `--write` again and commit the lower
+counts. CI fails on stale counts too. When you move a file, change its path in the baseline.
+
 ## Server-rendered pages
 
 A page that is not a React app (such as the sign-in pages of Zeabur Identity, askama templates
