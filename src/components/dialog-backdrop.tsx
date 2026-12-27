@@ -24,7 +24,7 @@ const hiddenBy = new Map<Element, number>()
  * element open. Content that loads into them later would be read behind the dialog.
  * A page that the app or Base UI already hides stays theirs to show again. */
 function hidePage() {
-  const pages = [...document.querySelectorAll("main")].filter(
+  const pages = [...document.querySelectorAll("main:not([data-base-ui-portal] *)")].filter(
     (page) => hiddenBy.has(page) || page.getAttribute("aria-hidden") !== "true",
   )
   for (const page of pages) {
