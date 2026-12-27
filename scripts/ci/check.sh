@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Format (scripts/ci/fmt.sh), lint, types, fallow, shellcheck and jactionlint.
+# Format (scripts/ci/fmt.sh), lint, types, fallow, shellcheck and arbitre.
 # `fallow audit --base HEAD^` needs the parent commit (fetch-depth: 2).
 set -euo pipefail
 cd "$(dirname "$0")/../.."
@@ -13,7 +13,7 @@ if [[ "$want" != "$have" ]]; then
 fi
 
 shellcheck scripts/ci/*.sh
-jactionlint
+arbitre
 bun ci
 scripts/ci/fmt.sh
 bun run lint
