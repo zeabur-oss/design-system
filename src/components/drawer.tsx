@@ -2,7 +2,7 @@ import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 import { cn } from "cn"
 import type { ReactNode } from "react"
 
-import { dialogBackdropVariants, drawerVariants } from "../variants/dialog"
+import { drawerVariants } from "../variants/dialog"
 import {
   Dialog,
   DialogBody,
@@ -11,6 +11,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "./dialog"
+import { DialogBackdrop } from "./dialog-backdrop"
 
 function Drawer({
   open,
@@ -41,7 +42,7 @@ function Drawer({
   return (
     <Dialog open={open} onOpenChange={onOpenChange} disablePointerDismissal={!dismissible}>
       <DialogPrimitive.Portal>
-        <DialogPrimitive.Backdrop className={dialogBackdropVariants()} />
+        <DialogBackdrop />
         <DialogPrimitive.Popup data-slot="drawer" className={cn(drawerVariants(), className)}>
           {title == null && description == null && !showCloseButton ? null : (
             <DialogHeader close={showCloseButton} closeLabel={closeLabel}>
