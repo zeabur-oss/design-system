@@ -1,0 +1,101 @@
+---
+title: Choosing a component
+description: Find a component by what people want to do on the page.
+---
+
+## Pages and navigation
+
+| What people need               | Component     | When to use it                                          |
+| ------------------------------ | ------------- | ------------------------------------------------------- |
+| A workspace with a sidebar     | `AppFrame`    | Keep navigation in place while the page scrolls.        |
+| Where can I go from here?      | `Sidebar`     | Group destinations and mark the current page.           |
+| Which account am I using?      | `ContextChip` | Show the account, workspace and any extra access.       |
+| A page title and its actions   | `PageHeader`  | Name the page and put its main action beside the title. |
+| A page with several sections   | `PageColumn`  | Keep sections aligned at a shared width.                |
+| Jump to a part of this page    | `SectionNav`  | Link to headings on a long page.                        |
+| Switch between parts of a page | `Tabs`        | Show one panel at a time under its tab.                 |
+| Keep a tool open while I work  | `Dock`        | Put logs or a terminal below the page.                  |
+
+## Groups and rows
+
+| What people need                 | Component     | When to use it                                                  |
+| -------------------------------- | ------------- | --------------------------------------------------------------- |
+| A block with a title             | `Section`     | Name a group of cards, a list or a table.                       |
+| A setting and its control        | `Card`        | Put each setting in `CardRow`. Use `CardBody` for free text.    |
+| Items one below another          | `Stack`       | Keep a title close to its note or separate groups of fields.    |
+| Items side by side               | `Inline`      | Keep actions together and wrap them when space runs out.        |
+| A list whose rows open something | `ListRow`     | Link each item to its details and keep extra actions separate.  |
+| A label and its value            | `Facts`       | Use one `Fact` per property of the same item.                   |
+| Compare items side by side       | `Table`       | Line up the same property in each column.                       |
+| Show more details                | `Collapsible` | Reveal optional information in place.                           |
+| A line between groups            | `Separator`   | Mark a boundary where the surrounding component has no divider. |
+
+## Actions and choices
+
+| What people need                   | Component     | When to use it                                            |
+| ---------------------------------- | ------------- | --------------------------------------------------------- |
+| Do one thing                       | `Button`      | Run an action such as Save.                               |
+| One usual action with alternatives | `SplitButton` | Keep the usual action visible and put the rest in a menu. |
+| A shortcut with a picture          | `ActionTile`  | Pair an icon with the name of a common task.              |
+| More actions for this item         | `Menu`        | Offer commands that apply to the selected item.           |
+| Keep a mode on or off              | `Toggle`      | Show whether a tool is active.                            |
+| Change how I see the same data     | `ToggleGroup` | Switch between views such as a list and a grid.           |
+| Choose one from a list             | `Select`      | Show the current choice until the list opens.             |
+| Type to find an option             | `Combobox`    | Narrow a long list as someone types.                      |
+| Pick one of a few visible options  | `RadioGroup`  | Show all choices and explain each one with `RadioOption`. |
+| Tick all that apply                | `Checkbox`    | Let each choice stand on its own.                         |
+| Turn a setting on or off           | `Switch`      | Apply a change as soon as the switch moves.               |
+
+## Forms and dialogs
+
+| What people need                      | Component        | When to use it                                                |
+| ------------------------------------- | ---------------- | ------------------------------------------------------------- |
+| A question with a hint or error       | `Field`          | Connect the answer to its label, help and validation message. |
+| The name of a control                 | `Label`          | Let people click the name to focus the control.               |
+| Enter a short value                   | `Input`          | Take a single line such as a project name.                    |
+| Write several lines                   | `Textarea`       | Leave room for a description or the text of a file.           |
+| Copy a value                          | `CopyInput`      | Keep a command or address read-only with a copy action.       |
+| Review my unsaved changes             | `DraftBar`       | Keep review and discard actions in reach as the page scrolls. |
+| Edit one item beside the list         | `Drawer`         | Keep the original page visible while editing.                 |
+| A short task before I continue        | `Dialog`         | Ask for a name or another brief answer.                       |
+| Check what will change before I agree | `ConfirmContent` | List the consequences inside a `Dialog`.                      |
+| See more without leaving the page     | `Popover`        | Open details or controls beside their trigger.                |
+| What does this icon do?               | `Tooltip`        | Explain an action on hover or focus.                          |
+
+## Status and numbers
+
+| What people need              | Component        | When to use it                                                |
+| ----------------------------- | ---------------- | ------------------------------------------------------------- |
+| How is this service doing?    | `SummaryCard`    | Bring status, key facts and actions together.                 |
+| A short status next to a name | `Badge`          | Mark an item as running or stopped.                           |
+| Key numbers at a glance       | `StatGroup`      | Use a `Stat` for each figure and its label.                   |
+| How much have I used?         | `Meter`          | Show a share of a limit and mark a threshold.                 |
+| What makes up the total?      | `MeterStack`     | Compare each part as a share of one bar.                      |
+| How close am I to the limit?  | `SegmentedBar`   | Show usage in small steps and flag high values.               |
+| Compare trends                | `ChartContainer` | Identify each series by colour and explain points on a chart. |
+| What happened and when?       | `Timeline`       | Put the newest event first.                                   |
+| A number or word that changes | `SwapText`       | Draw attention to a new value in place.                       |
+
+## Messages and loading
+
+| What people need                     | Component      | When to use it                                              |
+| ------------------------------------ | -------------- | ----------------------------------------------------------- |
+| Something needs my attention         | `Alert`        | Keep a warning or instruction beside the affected content.  |
+| Did my action work?                  | `Toaster`      | Show a brief result without interrupting the next task.     |
+| Nothing here yet                     | `Empty`        | Explain an empty page and offer the first step.             |
+| No items in this section             | `EmptyLine`    | Keep the heading and give a short explanation below.        |
+| A picture for an empty page or error | `Illustration` | Give a state a visual cue beside its message.               |
+| A preview while the page loads       | `Skeleton`     | Reserve the shape of the content to come.                   |
+| Is it still loading?                 | `Spinner`      | Announce progress when there is no visible loading message. |
+| An action in progress                | `LoadingDots`  | Add movement beside text that already explains the wait.    |
+
+## Names and symbols
+
+| What people need            | Component | When to use it                                    |
+| --------------------------- | --------- | ------------------------------------------------- |
+| A profile picture           | `Avatar`  | Show initials when the image is missing.          |
+| A picture beside an item    | `IconBox` | Make a service or task easy to recognise.         |
+| Which keys do I press?      | `Kbd`     | Show one key or group a shortcut with `KbdGroup`. |
+| What is the technical name? | `Term`    | Put the exact identifier beside its plain name.   |
+| The Zeabur name and symbol  | `Logo`    | Identify Zeabur where the full name fits.         |
+| The Zeabur symbol alone     | `Mark`    | Identify Zeabur in a small square.                |

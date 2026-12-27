@@ -69,6 +69,62 @@ import { Button } from "@zeabur-oss/design-system/components/button"
 
 用 `TooltipProvider`（`components/tooltip`）包住整個應用程式。主題預設是亮色，`<html>` 加上 `.dark` 類別就是暗色（要在第一次繪製之前設好）；把應用程式的主題傳給 `Toaster`（`components/sonner`）。`Toaster` 需要允許行內樣式的內容安全政策（Sonner 會加一個 `<style>` 元素）。
 
+## 排列與間距
+
+依使用者要做的事[挑選元件](docs/zh-TW/patterns/components.mdx)，工具可以從 `@zeabur-oss/design-system/component-map` 讀取同一份對照表。內距交給元件本身的插槽處理。垂直排列用 `Stack`，水平排列用 `Inline`。同一列的項目上下置中，放不下就換行。`justify="between"` 將最後一項推到列尾。用 `render` 保留表單、清單或區塊的語意。
+
+```tsx
+import { Stack } from "@zeabur-oss/design-system/components/stack"
+import { Inline } from "@zeabur-oss/design-system/components/inline"
+
+;<Stack gap="peers" render={<form />}>
+  <Input aria-label="名稱" />
+  <Inline gap="items" justify="between">
+    <Button variant="secondary">取消</Button>
+    <Button>儲存</Button>
+  </Inline>
+</Stack>
+```
+
+依項目之間的關係選擇 `gap`。
+
+| 間距      | 相鄰的內容             | 大小  |
+| --------- | ---------------------- | ----- |
+| `text`    | 標題與說明             | 2 px  |
+| `items`   | 圖示與文字、按鈕或短句 | 8 px  |
+| `content` | 標題與下方內容         | 12 px |
+| `peers`   | 卡片或欄位             | 16 px |
+| `blocks`  | 頁面上各自獨立的區塊   | 24 px |
+
+`Section` 的標題與內容之間固定是 `content`，`PageColumn` 的區塊之間固定是 `blocks`。欄位要分成多欄時，只加上格線，例如 `<Stack gap="peers" className="grid sm:grid-cols-2">`。
+
+### 在應用程式啟用檢查
+
+把下方的外掛和兩條規則加進應用程式的 Oxlint 設定，即可找出自行指定的間距（零和 `auto` 除外），以及已有共用元件的原生元素。
+
+若要逐步導入，將下列設定另存為 `oxlint-layout.json`，保留原有的檢查。只在這份額外設定中關閉 `correctness`。
+
+```json
+{
+  "jsPlugins": ["@zeabur-oss/design-system/lint"],
+  "ignorePatterns": ["node_modules"],
+  "categories": { "correctness": "off" },
+  "rules": {
+    "zeabur/no-own-spacing": "error",
+    "zeabur/no-raw-elements": "error"
+  }
+}
+```
+
+在應用程式根目錄執行第一行，將 `layout-baseline.json` 納入版本控制。CI 執行第二行。
+
+```sh
+bun node_modules/@zeabur-oss/design-system/lint/baseline.js --write
+bun node_modules/@zeabur-oss/design-system/lint/baseline.js
+```
+
+任一檔案的任一規則違規次數增加，檢查就會失敗。修正後請再執行 `--write` 並提交更新。次數減少卻沒更新檔案，CI 也會失敗。搬移檔案時，請一併更新 `layout-baseline.json` 裡的路徑。
+
 ## 伺服器端渲染的頁面
 
 頁面不是 React 應用程式時（例如 Zeabur Identity 的登入頁，用 Tailwind CSS v4 CLI 編譯 askama 範本），改用 `tokens.css`：裡面有 token、文字角色、工具類別和基礎樣式，沒有元件和 `@font-face`，也沒有需要解析的 `url()`（標誌的遮罩已經內嵌）。

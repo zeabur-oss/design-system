@@ -5,4 +5,4 @@
   pages: [checklist]
 - group: patterns
   label: Patterns
-  pages: [unavailable-actions, sections, create-and-edit]
+  pages: [components, unavailable-actions, sections, create-and-edit]

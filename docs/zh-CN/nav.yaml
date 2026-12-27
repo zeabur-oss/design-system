@@ -5,6 +5,7 @@
 - group: patterns
   label: 常见场景
   pages:
+    components: 选择组件
     unavailable-actions: 无法使用的操作
     sections: 区块与标题
     create-and-edit: 新建与编辑

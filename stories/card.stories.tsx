@@ -4,6 +4,8 @@ import { Badge } from "../src/components/badge"
 import { Button } from "../src/components/button"
 import { Card, CardBody, CardRow } from "../src/components/card"
 import { Facts, Fact } from "../src/components/facts"
+import { Inline } from "../src/components/inline"
+import { Stack } from "../src/components/stack"
 import { ListRow } from "../src/components/list-row"
 import { PageColumn } from "../src/components/page-column"
 import { Section } from "../src/components/section"
@@ -40,6 +42,47 @@ const meta = {
 
 export default meta
 type Story = StoryObj<typeof meta>
+
+export const ContactForm: Story = {
+  name: "Stack",
+  render: () => (
+    <Stack gap="blocks" render={<form />}>
+      <Stack gap="content">
+        <Stack gap="text">
+          <strong>Contact details</strong>
+          <p className="text-secondary">We send service updates to this address.</p>
+        </Stack>
+        <Stack gap="peers">
+          <Input aria-label="Name" placeholder="Name" />
+          <Input aria-label="Email" type="email" placeholder="Email" />
+        </Stack>
+      </Stack>
+      <Inline gap="items">
+        <Button>Save</Button>
+        <Button variant="secondary">Cancel</Button>
+      </Inline>
+    </Stack>
+  ),
+}
+
+export const ServiceActions: Story = {
+  name: "Inline",
+  render: () => (
+    <Inline gap="items" justify="between">
+      <CubeIcon aria-hidden="true" />
+      <span>web</span>
+      <Badge variant="ok">Running</Badge>
+      <Inline gap="items" render={<ul />}>
+        <li>
+          <Button variant="secondary">View logs</Button>
+        </li>
+        <li>
+          <Button>Redeploy</Button>
+        </li>
+      </Inline>
+    </Inline>
+  ),
+}
 
 export const Cards: Story = {
   render: () => (

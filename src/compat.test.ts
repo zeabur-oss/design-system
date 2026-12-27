@@ -58,6 +58,7 @@ const exports: Record<string, string[]> = {
   field: ["Field", "FieldControl", "FieldDescription", "FieldError", "FieldLabel"],
   frame: ["AppFrame", "FramePanel", "FrameSidebar", "PanelHeader"],
   illustration: ["Illustration"],
+  inline: ["Inline", "inlineVariants"],
   input: ["Input"],
   label: ["Label"],
   menu: ["Menu", "MenuTrigger", "MenuContent", "MenuItem", "MenuSeparator"],
@@ -80,6 +81,7 @@ const exports: Record<string, string[]> = {
   sonner: ["Toaster"],
   spinner: ["Spinner"],
   "split-button": ["SplitButton"],
+  stack: ["Stack", "stackVariants"],
   stat: ["Stat", "StatGroup"],
   switch: ["Switch"],
   table: [
