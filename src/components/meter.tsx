@@ -8,7 +8,6 @@ function Meter({
   value,
   mark,
   tone = "ok",
-  size = "md",
   unbounded,
   label,
   className,
@@ -16,7 +15,6 @@ function Meter({
   value?: number
   mark?: number
   tone?: keyof typeof toneFill
-  size?: "sm" | "md"
   unbounded?: boolean
   /** Without it the bar is hidden from assistive technology. */
   label?: string
@@ -30,8 +28,7 @@ function Meter({
       data-slot="meter"
       style={{ "--value": at(value ?? 0), "--mark": at(mark ?? 0) } as React.CSSProperties}
       className={cn(
-        "relative w-full overflow-hidden rounded-full bg-track",
-        size === "md" ? "h-1.5" : "h-1",
+        "relative w-full h-1.5 overflow-hidden rounded-full bg-track",
         // The hatching replaces the track's fill on light; on dark it is drawn over the track.
         unbounded && "bg-hatch text-hatch-line dark:bg-track",
         className,
@@ -50,14 +47,12 @@ function Meter({
 function MeterStack({
   parts,
   label,
-  size = "md",
   className,
 }: {
   /** In any unit; only their proportions count. */
   parts: readonly number[]
   /** Without it the bar is hidden from assistive technology. */
   label?: string
-  size?: "sm" | "md"
   className?: string
 }) {
   return (
@@ -66,11 +61,7 @@ function MeterStack({
       aria-label={label}
       aria-hidden={label ? undefined : true}
       data-slot="meter"
-      className={cn(
-        "flex w-full gap-0.5 overflow-hidden rounded-full bg-track",
-        size === "md" ? "h-1.5" : "h-1",
-        className,
-      )}
+      className={cn("flex w-full gap-0.5 h-1.5 overflow-hidden rounded-full bg-track", className)}
     >
       {parts.map((part, i) =>
         part > 0 ? (

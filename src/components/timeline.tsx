@@ -29,7 +29,7 @@ function TimelineItem({
     <li
       data-slot="timeline-item"
       className={cn(
-        "group/timeline relative flex min-w-0 gap-3 pb-4 last:pb-0 before:absolute before:top-3 before:bottom-0 before:left-0.75 before:border-l before:border-main last:before:hidden",
+        "group/timeline relative flex min-w-0 gap-3 pb-4 last:pb-0 before:absolute before:top-3 before:bottom-0 before:start-0.75 before:border-s before:border-rule last:before:hidden",
         className,
       )}
       {...props}
@@ -42,7 +42,7 @@ function TimelineItem({
             <span className="text-xs text-tertiary tabular-nums">{time}</span>
           )}
           {actions === undefined ? null : (
-            <span className="ml-auto flex shrink-0 items-center gap-1.5">{actions}</span>
+            <span className="ms-auto flex shrink-0 items-center gap-1.5">{actions}</span>
           )}
         </div>
         {meta === undefined ? null : <span className="text-xs text-secondary">{meta}</span>}

@@ -9,7 +9,7 @@ function AppFrame({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="app-frame"
-      className={cn("flex h-dvh overflow-clip bg-background text-foreground", className)}
+      className={cn("flex h-dvh overflow-clip bg-background text-main", className)}
       {...props}
     />
   )
@@ -30,7 +30,7 @@ function FrameSidebar({
       data-slot="frame-sidebar"
       data-collapsed={collapsed ? "" : undefined}
       className={cn(
-        "hidden w-sidebar shrink-0 overflow-clip border-r border-main bg-chrome data-collapsed:w-0 data-collapsed:border-r-0 md:block motion-safe:transition-width motion-safe:duration-fast motion-safe:ease-emphasized",
+        "hidden w-sidebar shrink-0 overflow-clip border-e border-border bg-chrome data-collapsed:w-0 data-collapsed:border-e-0 md:block motion-safe:transition-width motion-safe:duration-fast motion-safe:ease-emphasized",
         className,
       )}
     >
@@ -64,10 +64,7 @@ function PanelHeader({ className, ...props }: React.ComponentProps<"header">) {
   return (
     <header
       data-slot="panel-header"
-      className={cn(
-        "flex h-12 shrink-0 items-center gap-2 border-b border-v2-border px-4",
-        className,
-      )}
+      className={cn("flex h-12 shrink-0 items-center gap-2 border-b border-rule px-4", className)}
       {...props}
     />
   )

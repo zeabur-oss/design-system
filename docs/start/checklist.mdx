@@ -14,9 +14,21 @@ Go through this list before you ask for a review. Check the page in a browser wi
 
 ## Layout
 
-- Sections that show data have a gray header, and sections with settings have a plain title. See [Sections and titles](../patterns/sections.mdx).
+- Give each section a text heading. Use the same title style for peers. Reserve a grey bar for a named card among several or for controls that affect only that card. Never repeat the section title. See [Sections and titles](../patterns/sections.mdx).
 - Creating something with a form of its own opens a page, editing one item opens a side panel, and a dialog only confirms or asks for a name. See [Creating and editing](../patterns/create-and-edit.mdx).
 - Edges line up: titles, cards, buttons and columns.
+
+## One form for each thing
+
+| Task                             | Use                                                |
+| -------------------------------- | -------------------------------------------------- |
+| Name part of a page              | `Section` for the heading and `Card` for the frame |
+| Change a setting                 | `CardRow` with the control on the right            |
+| Read one item's properties       | `Facts` with a `Fact` for each value               |
+| Browse items or compare columns  | `ListRow` for each item or `Table` for columns     |
+| Confirm or name something        | `Dialog`                                           |
+| Inspect, edit or review changes  | `Drawer` with actions in the footer                |
+| Start an action or enter a value | A 32 px button or field                            |
 
 ## Actions
 

@@ -2,7 +2,13 @@ import { expect, test } from "bun:test"
 import { createElement as h } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 
-import { ConfirmChanges, ConfirmFooter, ConfirmRow, type ConfirmChange } from "./confirm-dialog"
+import {
+  ConfirmChoice,
+  ConfirmChanges,
+  ConfirmFooter,
+  ConfirmRow,
+  type ConfirmChange,
+} from "./confirm-dialog"
 import { Dialog } from "./dialog"
 
 function changes(...items: ConfirmChange[]) {
@@ -58,4 +64,12 @@ test("asking for a name disables the action on open", () => {
     )
   expect(footer("orders")).toMatch(/<button [^>]* disabled=""[^>]*>Remove/)
   expect(footer()).not.toContain(' disabled=""')
+})
+
+test("a disabled choice keeps its explanation", () => {
+  const html = renderToStaticMarkup(
+    h(ConfirmChoice, { label: "Delete disk", detail: "A backup is running.", disabled: true }),
+  )
+  expect(html).toMatch(/aria-describedby="([^"]+)".*id="\1"[^>]*>A backup is running\./)
+  expect(html).toContain("disabled")
 })

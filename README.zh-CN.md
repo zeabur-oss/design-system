@@ -100,10 +100,10 @@ import { Button } from "@zeabur-oss/design-system/components/button"
 ```ts
 import { buttonVariants } from "@zeabur-oss/design-system/variants/button"
 
-buttonVariants({ variant: "default", size: "lg" })
+buttonVariants({ variant: "secondary", icon: true })
 ```
 
-标志写 `brand-logo h-5`，分区标签写 `type-label`。
+标志用 `brand-logo h-5`。用 `Section` 显示区块标题，用 `Card` 添加边框。需要区分多张卡片或在标题栏放置卡片专属操作时，再给卡片设置标题。详见[区块与标题](docs/zh-CN/patterns/sections.mdx)。
 
 ## 参与开发
 

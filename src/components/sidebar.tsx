@@ -51,7 +51,7 @@ function SidebarFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sidebar-footer"
-      className={cn("flex shrink-0 flex-col gap-y-1 border-t border-main pt-3", className)}
+      className={cn("flex shrink-0 flex-col gap-y-1 border-t border-border pt-3", className)}
       {...props}
     />
   )
@@ -68,7 +68,7 @@ function SidebarSeparator({ className, ...props }: React.ComponentProps<"div">) 
     <div
       data-slot="sidebar-separator"
       role="separator"
-      className={cn("mx-2 my-1 border-t border-v2-separator", className)}
+      className={cn("mx-2 my-1 border-t border-rule", className)}
       {...props}
     />
   )
@@ -98,8 +98,8 @@ function SidebarSection({
       onOpenChange={(next) => onOpenChange?.(next)}
       className={cn("group/section mt-3 flex flex-col first:mt-0", className)}
     >
-      <div className="flex h-6 items-center gap-0.5 pr-1 pl-2">
-        <CollapsiblePrimitive.Trigger className="flex h-6 min-w-0 flex-1 items-center gap-1 text-left type-label hover:text-secondary [&:not([data-panel-open])>svg]:-rotate-90 [&:not([data-panel-open])>svg]:opacity-100">
+      <div className="flex h-control items-center gap-0.5 pr-1 pl-2">
+        <CollapsiblePrimitive.Trigger className="flex h-control min-w-0 flex-1 items-center gap-1 text-left type-label hover:text-secondary [&:not([data-panel-open])>svg]:-rotate-90 [&:not([data-panel-open])>svg]:opacity-100">
           <span className="truncate">{title}</span>
           <CaretDownIcon
             aria-hidden="true"
@@ -268,7 +268,7 @@ function SidebarSearch({
       data-slot="sidebar-search"
       className={cn(
         sidebarItemVariants(),
-        "group/search shrink-0 justify-between rounded-md border-main bg-sidebar-search",
+        "group/search shrink-0 justify-between rounded-md border-border bg-sidebar-search",
         className,
       )}
       {...props}
@@ -308,13 +308,13 @@ function SidebarPicker({
       {
         type: render ? undefined : "button",
         className: cn(
-          "group/picker flex w-full min-w-0 shrink-0 items-center gap-2 rounded-md px-2 py-1.5 text-left type-body font-medium transition-colors hover:bg-v2-surface-hover data-popup-open:bg-v2-surface-hover",
+          "group/picker flex w-full min-w-0 shrink-0 items-center gap-2 rounded-md px-2 py-1.5 text-left type-body font-medium transition-colors hover:bg-hover data-popup-open:bg-hover",
           className,
         ),
         children: (
           <>
             {avatar === undefined ? null : (
-              <span className="flex size-6 shrink-0 items-center justify-center">{avatar}</span>
+              <span className="flex shrink-0 items-center justify-center">{avatar}</span>
             )}
             <span className="flex min-w-0 flex-1 flex-col">
               <span className="truncate text-secondary group-hover/picker:text-main">{label}</span>
@@ -353,7 +353,7 @@ function SidebarCopyPill({
     <div
       data-slot="sidebar-copy-pill"
       className={cn(
-        "flex min-w-0 shrink-0 items-center gap-x-2 rounded-full bg-muted px-3 py-1",
+        "flex min-w-0 shrink-0 items-center gap-x-1.5 rounded-full bg-muted ps-3",
         className,
       )}
     >
@@ -365,7 +365,7 @@ function SidebarCopyPill({
         type="button"
         onClick={() => void copy()}
         aria-label={copyLabel}
-        className="flex size-6 shrink-0 items-center justify-center text-secondary transition-colors hover:text-main"
+        className="flex size-control shrink-0 items-center justify-center rounded-md text-secondary transition-colors hover:text-main"
       >
         {copied ? (
           <CheckIcon aria-hidden="true" className="size-4 text-ok" />

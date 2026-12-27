@@ -43,41 +43,41 @@ toolbar.
 
 ## Components
 
-Components are on Base UI, in shadcn/ui's style (`cva` variants, `cn`, `data-slot`). A treatment
-an app repeats becomes a variant or size here, not a className in the app.
+Components are on Base UI, in shadcn/ui's style (`cva` variants, `cn`, `data-slot`). Give each job
+one form. Add a variant only when it serves a different job.
 
 - **Classes**: a component's classes are `cva` functions in `src/variants/<name>.ts`, one for each
-  part (`cardVariants`, `cardTitleVariants`). These modules import only `class-variance-authority` and each other (`tone.ts` holds the status tones):
+  part (`cardVariants`, `cardRowVariants`). These modules import only `class-variance-authority` and each other (`tone.ts` holds the status tones):
   server-rendered pages call them without React. Lint rejects a `cva` anywhere else.
 
 - **Imports**: siblings as `./<name>` (apps compile these sources with their own `@/` alias, so
   lint rejects `@/` imports); `cn` from `cn`; icons as `~icons/ph/<name>` (Phosphor, one import per
   icon), not `@phosphor-icons/react`.
-- **Write a story** in `stories/` showing each variant and size, in light and dark. Stories follow
+- **Write a story** in `stories/` showing each use, in light and dark. Stories follow
   the same lint as components.
 - **Keep it app-free**: no app stores, routes, API calls, analytics or copy in a language. A
   component that needs app state or words takes them as props (the toaster's `theme`,
   `CopyInput`'s `copyLabel`).
-- **Look**: Zeabur's dashboard. Text in `text-main`, `text-secondary` and `text-tertiary`; edges in
-  `border-v2-border` (cards, menus), `border-input` (controls) or `border-main` (the sidebar,
-  containers, tables); surfaces `bg-surface-page`, `bg-card`, `bg-surface-frame`,
-  `bg-v2-surface-hover`. Controls are `h-control-xs` … `h-control-lg` (28 / 32 / 36 / 40px) and
-  rounded 6 (`rounded-md`), navigation rows and banners rounded 8, cards rounded 12. Violet
-  (`primary`, `brand`) is for actions, focus and the current place; orange-red (`danger`,
-  `destructive`) for errors. Body text is `type-body`, section labels `type-label`. Motion uses
+- **Look**: Zeabur's dashboard. Text in `text-main`, `text-secondary` and `text-tertiary`. Use frames in
+  `border-border`, internal lines in `border-rule` and field edges in `border-input`. Use `bg-plane`
+  for a card bar or table head, `bg-muted` for quiet fills, `bg-hover` under the pointer and
+  `bg-selected` for the current item. Controls are 32 px high (`h-control`, `size-control` for icons)
+  with `rounded-md` corners. A card uses `rounded-lg`. Body text is `type-body`.
+  Use `Section` for the heading (`type-heading`) and `Card` for the frame. Follow the
+  [title rule](docs/patterns/sections.mdx) for named cards. Motion uses
   the motion utilities, `ease-emphasized` and the four durations (docs/internal/tokens-and-rules.md, "Motion").
 - **Only tokens**: no arbitrary value, hex colour or palette class (`zGray-*`, `white`) in a
   component or story, and no inline style but custom properties. Use the token for what the thing
   is (docs/internal/tokens-and-rules.md); when none fits, add one to `src/tokens.css` (light and dark, a
   Tailwind theme variable if it makes a class). The palettes appear only there. `bun run lint`
   checks all of this; a disable comment needs a reason after `--` and is rare.
-- **Restyling**: a component does not take colour, spacing, shape or type from a className, its
-  own included when it uses another (Drawer's DialogHeader): give it a variant or a prop
-  (`variant="panel"`, `tone`, `endSlot`). Text sizes and named sizes go in the variant that owns
-  them, since `cn` does not merge `type-*` or named sizes with Tailwind's.
+- **Restyling**: a component does not take colour, spacing, shape or type from a className, including
+  when it uses another component. Put the styling in the part that owns it. A button's
+  `icon` prop gives it a square hit area. Keep text roles there too, since `cn` does not merge
+  `type-*` with Tailwind text sizes.
 - **Names are an interface**: apps that import them use the same component,
-  prop, variant, token and utility names (`src/compat.test.ts` lists them). Add; do not rename or
-  remove without a major change that says so.
+  prop, variant, token and utility names (`src/compat.test.ts` lists them). Document removals and renames
+  in a breaking changeset.
 - Menus, popovers and tooltips go through `src/components/popup.tsx`, which loads their Base UI
   code after the first page; do not import `@base-ui/react/{menu,popover,tooltip}` directly
   elsewhere. `dialog.tsx` imports its own, since apps open dialogs without a trigger.

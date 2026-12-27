@@ -4,7 +4,6 @@ import { skeletonVariants } from "../variants/skeleton"
 
 function Skeleton({
   className,
-  variant = "default",
   delay = "default",
   ...props
 }: React.ComponentProps<"div"> & VariantProps<typeof skeletonVariants>) {
@@ -12,7 +11,7 @@ function Skeleton({
     <div
       data-slot="skeleton"
       aria-hidden="true"
-      className={cn(skeletonVariants({ variant, delay, className }))}
+      className={cn(skeletonVariants({ delay, className }))}
       {...props}
     />
   )

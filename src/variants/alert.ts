@@ -1,32 +1,29 @@
 import { cva } from "class-variance-authority"
-
 import { toneNotice } from "./tone"
 
 export const alertVariants = cva(
-  "group/alert relative grid w-full gap-0.5 rounded-lg border px-4 py-3 text-left type-body has-data-[slot=alert-action]:relative has-data-[slot=alert-action]:pr-18 has-[>svg]:grid-cols-icon has-[>svg]:gap-x-2.5 *:[svg]:row-span-2 *:[svg]:translate-y-0.5 *:[svg]:text-current *:[svg:not([class*='size-'])]:size-4",
+  "group/alert grid w-full min-w-0 gap-1 rounded-lg border px-4 py-3 text-start type-body wrap-anywhere has-[>svg]:grid-cols-icon has-[>svg]:gap-x-2.5 *:min-w-0 *:[svg]:mt-0.5 *:[svg]:size-4",
   {
     variants: {
       variant: {
-        default: toneNotice.neutral,
+        neutral: toneNotice.neutral,
         info: toneNotice.info,
-        destructive: toneNotice.fail,
         warn: toneNotice.warn,
-        problem:
-          "gap-y-1.5 rounded-xl border-danger/30 bg-card px-4 py-3 text-card-foreground *:data-[slot=alert-description]:text-main *:[svg]:text-danger",
+        destructive: toneNotice.fail,
       },
     },
-    defaultVariants: {
-      variant: "default",
-    },
+    defaultVariants: { variant: "neutral" },
   },
 )
 
-export const alertTitleVariants = cva(
-  "text-sm leading-5 font-medium group-has-[>svg]/alert:col-start-2 [&_a]:underline [&_a]:underline-offset-3",
-)
-
-export const alertDescriptionVariants = cva(
-  "leading-relaxed text-pretty text-secondary group-has-[>svg]/alert:col-start-2 [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-main [&_p:not(:last-child)]:mb-3",
-)
-
-export const alertActionVariants = cva("absolute top-2.5 right-2.5")
+const content = "group-has-[>svg]/alert:col-start-2"
+export const alertTitleVariants = cva([
+  content,
+  "font-medium [&_a]:underline [&_a]:underline-offset-3",
+])
+export const alertDescriptionVariants = cva([
+  content,
+  "text-pretty text-secondary [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-main [&_p:not(:last-child)]:mb-3",
+])
+export const alertDetailsVariants = cva([content, "text-main"])
+export const alertActionVariants = cva([content, "mt-1 flex flex-wrap items-center gap-2"])

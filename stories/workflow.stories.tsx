@@ -19,19 +19,15 @@ type Story = StoryObj<typeof meta>
 export const ContextChips: Story = {
   render: () => (
     <div className="flex w-60 flex-col gap-3">
+      <ContextChip avatar={<Avatar name="prod" />} place="prod-tokyo" identity="ada@example.com" />
       <ContextChip
-        avatar={<Avatar size="xs" name="prod" />}
-        place="prod-tokyo"
-        identity="ada@example.com"
-      />
-      <ContextChip
-        avatar={<Avatar size="xs" name="prod" />}
+        avatar={<Avatar name="prod" />}
         place="prod-tokyo"
         identity="ada@example.com"
         elevated="Admin until 14:20"
       />
       <ContextChip
-        avatar={<Avatar size="xs" name="ada" />}
+        avatar={<Avatar name="ada" />}
         place="a-very-long-cluster-context-name-that-truncates"
         identity="ada.lovelace.with.a.long.address@example.com"
         elevated="Admin until 14:20"
@@ -77,10 +73,8 @@ export const DraftBars: Story = {
         detail="Variables, Compute"
         actions={
           <>
-            <Button variant="ghost" size="sm">
-              Discard
-            </Button>
-            <Button size="sm">Review</Button>
+            <Button variant="ghost">Discard</Button>
+            <Button>Review</Button>
           </>
         }
       />
@@ -89,12 +83,8 @@ export const DraftBars: Story = {
         blocked="Memory limit is below its request."
         actions={
           <>
-            <Button variant="ghost" size="sm">
-              Discard
-            </Button>
-            <Button size="sm" disabled>
-              Review
-            </Button>
+            <Button variant="ghost">Discard</Button>
+            <Button disabled>Review</Button>
           </>
         }
       />
@@ -111,10 +101,8 @@ export const DraftBarOnPhone: Story = {
       detail="Scheduled restart, Scale by CPU"
       actions={
         <>
-          <Button variant="ghost" size="sm">
-            Discard all
-          </Button>
-          <Button size="sm">Review changes</Button>
+          <Button variant="ghost">Discard all</Button>
+          <Button>Review changes</Button>
         </>
       }
     />
@@ -136,22 +124,14 @@ export const Timelines: Story = {
         tone="fail"
         title="Back-off restarting failed container"
         time="10 min ago"
-        actions={
-          <Button variant="outline" size="xs">
-            Logs
-          </Button>
-        }
+        actions={<Button variant="secondary">Logs</Button>}
       />
       <TimelineItem
         tone="ok"
         title="Release 13"
         time="Yesterday"
         meta="Image ghcr.io/acme/api:1.4.2"
-        actions={
-          <Button variant="outline" size="xs">
-            Roll back
-          </Button>
-        }
+        actions={<Button variant="secondary">Roll back</Button>}
       />
       <TimelineItem tone="brand" title="Variable DATABASE_URL changed" time="3 days ago" />
       <TimelineItem title="Created" time="Oct 2" />

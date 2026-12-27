@@ -49,7 +49,7 @@ function RadioOption({
     <RadioPrimitive.Root
       data-slot="radio-option"
       className={cn(
-        "group/radio flex w-full cursor-pointer items-start gap-3 rounded-md border border-v2-border px-3 py-2.5 text-left transition-colors hover:bg-v2-surface-hover data-checked:border-primary data-checked:bg-primary/5 data-disabled:cursor-not-allowed data-disabled:opacity-50",
+        "group/radio flex w-full cursor-pointer items-start gap-1.5 rounded-md text-start data-disabled:cursor-not-allowed data-disabled:opacity-50",
         className,
       )}
       {...props}
@@ -58,15 +58,15 @@ function RadioOption({
         aria-hidden="true"
         className={cn(
           ring,
-          "mt-0.5 group-hover/radio:border-primary/60 group-data-checked/radio:border-primary",
+          "mt-1.75 group-hover/radio:border-primary/60 group-data-checked/radio:border-primary",
         )}
       >
         <span className={dot} />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-sm text-main">{label}</span>
+        <span className="flex min-h-control items-center text-sm text-main">{label}</span>
         {description === undefined ? null : (
-          <span className="mt-0.5 block type-body text-secondary">{description}</span>
+          <span className="block type-body text-secondary">{description}</span>
         )}
       </span>
     </RadioPrimitive.Root>

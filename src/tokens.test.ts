@@ -45,6 +45,20 @@ function textRoles(css: string) {
   return [...roles]
 }
 
+test("controls share one height and the theme has no dangling token references", () => {
+  const tokens = uncommented(read("src/tokens.css"))
+  expect(tokens).toContain("--spacing-control: 2rem;")
+  expect(tokens).not.toMatch(
+    /--(?:spacing-control-|v2-|border-main:|surface-frame:|segmented-border:|table-row-hover:)/,
+  )
+  const names = new Set(Array.from(tokens.matchAll(/(--[\w-]+):/g), (m) => group(m)))
+  for (const match of tokens.matchAll(/var\((--[\w-]+)/g)) {
+    const key = group(match)
+    if (["--from", "--to", "--available-height"].includes(key)) continue
+    expect(names.has(key), key).toBe(true)
+  }
+})
+
 describe("the type scale", () => {
   const tokens = read("src/tokens.css")
   const utilities = read("src/utilities.css")
@@ -67,12 +81,14 @@ describe("the type scale", () => {
       expect(roles).toContain(role)
   })
 
-  test("each size has its line height", () => {
-    for (const role of roles) expect(tokens).toContain(`--text-${role}--line-height:`)
+  test("each size except mono has a line height", () => {
+    for (const role of roles)
+      if (role !== "mono") expect(tokens).toContain(`--text-${role}--line-height:`)
   })
 
   test("each role's utility reads its size, and its line height but for mono", () => {
     for (const role of roles) {
+      if (role === "xs" || role === "sm") continue
       const body = new RegExp(`@utility type-${role} \\{([^}]*)\\}`).exec(utilities)?.[1]
       expect(body).toBeDefined()
       expect(body).toContain(`font-size: var(--text-${role});`)
@@ -83,9 +99,18 @@ describe("the type scale", () => {
     }
   })
 
-  test("the older --type-* names stay as aliases", () => {
-    for (const role of roles.filter((role) => role !== "kbd" && role !== "mono"))
-      expect(tokens).toContain(`--type-${role}: var(--text-${role});`)
+  test("Tailwind text sizes match the body and metadata roles", () => {
+    for (const [size, role] of [
+      ["sm", "body"],
+      ["xs", "meta"],
+    ] as const)
+      for (const suffix of ["", "--line-height"]) {
+        const value = (name: string) =>
+          new RegExp("--text-" + name + suffix + ": ([^;]+);").exec(tokens)?.[1]
+        expect(value(size)).toBeDefined()
+        expect(value(size)).toBe(value(role))
+      }
+    expect(tokens).not.toContain("--type-")
   })
 })
 
@@ -103,8 +128,11 @@ describe("raw values live in src/tokens.css only", () => {
     const tokens = read("src/tokens.css")
     for (const name of [
       "surface-raised",
-      "segmented-track",
-      "segmented-border",
+      "plane",
+      "border",
+      "hover",
+      "selected",
+      "rule",
       "track",
       "rail",
       "nav-current",

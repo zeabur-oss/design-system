@@ -29,7 +29,7 @@ function Kbd({
     <kbd
       data-slot="kbd"
       className={cn(
-        "inline-flex shrink-0 items-center gap-0.5 rounded border border-main px-1.5 py-0.5 font-sans type-kbd text-tertiary",
+        "inline-flex shrink-0 items-center gap-0.5 rounded border border-border px-1.5 py-0.5 font-sans type-kbd text-tertiary",
         className,
       )}
       {...props}

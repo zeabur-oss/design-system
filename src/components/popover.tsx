@@ -1,5 +1,4 @@
 import type { Popover as PopoverPrimitive } from "@base-ui/react/popover"
-import type { VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
 import {
@@ -30,13 +29,9 @@ function Popover({
   )
 }
 
-function PopoverTrigger({
-  className,
-  variant = "default",
-  ...props
-}: TriggerProps<PopoverPrimitive.Trigger.Props> & VariantProps<typeof popoverTriggerVariants>) {
+function PopoverTrigger({ className, ...props }: TriggerProps<PopoverPrimitive.Trigger.Props>) {
   const parts = usePopups()
-  const classes = cn(popoverTriggerVariants({ variant, className }))
+  const classes = cn(!props.render && popoverTriggerVariants(), className)
   if (!parts)
     return (
       <PendingTrigger
@@ -72,7 +67,7 @@ function PopoverContent({
         <P.Popup
           data-slot="popover-content"
           className={cn(
-            "z-popup w-72 overflow-hidden rounded-md border border-v2-border bg-popover p-1 text-sm text-popover-foreground shadow-lg outline-none popup-motion",
+            "z-popup w-72 overflow-hidden rounded-md border border-border bg-popover p-1 text-sm text-popover-foreground shadow-lg outline-none popup-motion",
             className,
           )}
           {...props}

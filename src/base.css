@@ -42,10 +42,12 @@ html {
   outline: 2px solid var(--focus-ring);
   outline-offset: 1px;
 }
+[data-slot="tabs-trigger"]:focus-visible {
+  outline-offset: -2px;
+}
 /* Fields show focus by their edge instead. */
 :is(input, textarea, select, [contenteditable]):focus-visible,
-[data-slot="input"]:focus-visible,
-[role="combobox"]:focus-visible {
+[data-slot="input"]:focus-visible {
   outline: none;
 }
 

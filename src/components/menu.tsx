@@ -1,6 +1,8 @@
 import type { Menu as MenuPrimitive } from "@base-ui/react/menu"
 import { cn } from "cn"
 import { useId, type ReactNode } from "react"
+import CheckIcon from "~icons/ph/check"
+import { Kbd } from "./kbd"
 
 import {
   PendingRoot,
@@ -48,7 +50,7 @@ function MenuContent({
         <M.Popup
           data-slot="menu-content"
           className={cn(
-            "min-w-56 overflow-hidden rounded-md border border-v2-border bg-popover p-1 text-sm text-popover-foreground shadow-lg outline-none popup-motion",
+            "min-w-56 max-h-(--available-height) overflow-y-auto rounded-md border border-border bg-popover p-1 text-sm text-popover-foreground shadow-lg outline-none popup-motion",
             className,
           )}
           {...props}
@@ -58,42 +60,91 @@ function MenuContent({
   )
 }
 
+type RowProps = {
+  description?: ReactNode
+  shortcut?: string | readonly string[]
+  tone?: "destructive"
+  children?: ReactNode
+}
+
+function useMenuRow({ description, shortcut, tone, children }: RowProps) {
+  const id = useId()
+  const described = description != null
+  const details = id + "-description"
+  return {
+    "aria-labelledby": described || shortcut ? id : undefined,
+    "aria-describedby": described ? details : undefined,
+    className: cn(
+      "flex min-h-control w-full cursor-pointer items-center gap-1.5 rounded-md px-3 py-1.5 text-sm transition-colors outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-hover [&_svg]:size-4 [&_svg]:shrink-0",
+      tone === "destructive" ? "text-fail-strong" : "text-main",
+    ),
+    children: (
+      <>
+        <span className="min-w-0 flex-1">
+          <span id={id} className="flex items-center gap-1.5">
+            {children}
+          </span>
+          {described && (
+            <span id={details} className="block type-meta wrap-anywhere text-secondary">
+              {description}
+            </span>
+          )}
+        </span>
+        {shortcut && <Kbd keys={shortcut} />}
+      </>
+    ),
+  }
+}
+
 function MenuItem({
   className,
   description,
+  shortcut,
+  tone,
   children,
   ...props
-}: MenuPrimitive.Item.Props & {
-  /** One line under the item about what it does. */
-  description?: ReactNode
-}) {
+}: MenuPrimitive.Item.Props & RowProps) {
+  const {
+    children: content,
+    className: classes,
+    ...aria
+  } = useMenuRow({ description, shortcut, tone, children })
   const { Menu: M } = useLoadedPopups()
-  const id = useId()
-  const described = description != null
   return (
-    <M.Item
-      data-slot="menu-item"
-      className={cn(
-        "flex w-full cursor-pointer items-center gap-2.5 rounded-md px-2.5 py-2 text-secondary transition-colors outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-v2-surface-hover data-highlighted:text-main [&_svg]:size-4 [&_svg]:shrink-0",
-        className,
-      )}
-      aria-labelledby={described ? `${id}-label` : undefined}
-      aria-describedby={described ? `${id}-description` : undefined}
+    <M.Item data-slot="menu-item" className={cn(classes, className)} {...aria} {...props}>
+      {content}
+    </M.Item>
+  )
+}
+
+function MenuCheckboxItem({
+  className,
+  description,
+  shortcut,
+  tone,
+  children,
+  ...props
+}: MenuPrimitive.CheckboxItem.Props & RowProps) {
+  const {
+    children: content,
+    className: classes,
+    ...aria
+  } = useMenuRow({ description, shortcut, tone, children })
+  const { Menu: M } = useLoadedPopups()
+  return (
+    <M.CheckboxItem
+      data-slot="menu-checkbox-item"
+      className={cn(classes, className)}
+      {...aria}
       {...props}
     >
-      {described ? (
-        <span className="flex min-w-0 flex-col gap-0.5">
-          <span id={`${id}-label`} className="flex items-center gap-2.5 text-main">
-            {children}
-          </span>
-          <span id={`${id}-description`} className="type-meta text-secondary">
-            {description}
-          </span>
-        </span>
-      ) : (
-        children
-      )}
-    </M.Item>
+      <span className="size-4 shrink-0">
+        <M.CheckboxItemIndicator>
+          <CheckIcon aria-hidden="true" />
+        </M.CheckboxItemIndicator>
+      </span>
+      {content}
+    </M.CheckboxItem>
   )
 }
 
@@ -102,7 +153,7 @@ function MenuSeparator({ className, ...props }: MenuPrimitive.Separator.Props) {
   return (
     <M.Separator
       data-slot="menu-separator"
-      className={cn("-mx-1 my-1 h-px bg-v2-border", className)}
+      className={cn("-mx-1 my-1 h-px bg-rule", className)}
       {...props}
     />
   )
@@ -118,4 +169,4 @@ function MenuLabel({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-export { Menu, MenuTrigger, MenuContent, MenuItem, MenuSeparator, MenuLabel }
+export { Menu, MenuTrigger, MenuContent, MenuItem, MenuCheckboxItem, MenuSeparator, MenuLabel }

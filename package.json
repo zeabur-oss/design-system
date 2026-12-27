@@ -51,7 +51,7 @@
     "storybook": "storybook dev --port 6006",
     "build-storybook": "storybook build --output-dir storybook-static",
     "typecheck": "tsc -b",
-    "test": "bun test src/",
+    "test": "bun test src/ lint/",
     "lint": "oxlint --deny-warnings --report-unused-disable-directives",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",

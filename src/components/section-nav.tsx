@@ -33,8 +33,8 @@ function SectionNav({
                 aria-current={active ? "location" : undefined}
                 onClick={onSelect ? (event) => onSelect(item.id, event) : undefined}
                 className={cn(
-                  "flex h-control-sm items-center gap-2 rounded-md px-2.5 type-body whitespace-nowrap transition-colors hover:bg-v2-surface-hover hover:text-main focus-visible:ring-2 focus-visible:ring-ring",
-                  active ? "bg-v2-surface-hover font-medium text-main" : "text-secondary",
+                  "flex h-control items-center gap-1.5 rounded-md px-3 type-body whitespace-nowrap transition-colors hover:bg-hover hover:text-main focus-visible:ring-2 focus-visible:ring-ring",
+                  active ? "bg-selected font-medium text-main" : "text-secondary",
                 )}
               >
                 <span className="min-w-0 flex-1 truncate">{item.label}</span>

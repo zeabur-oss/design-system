@@ -100,10 +100,10 @@ import { Button } from "@zeabur-oss/design-system/components/button"
 ```ts
 import { buttonVariants } from "@zeabur-oss/design-system/variants/button"
 
-buttonVariants({ variant: "default", size: "lg" })
+buttonVariants({ variant: "secondary", icon: true })
 ```
 
-標誌寫 `brand-logo h-5`，區段標籤寫 `type-label`。
+標誌用 `brand-logo h-5`。區塊標題用 `Section`，需要外框再加 `Card`。同一頁有好幾張卡片要分別命名，或操作只會影響這張卡片時，才加上卡片標題。請看[區塊與標題](docs/zh-TW/patterns/sections.mdx)。
 
 ## 參與開發
 

@@ -6,10 +6,7 @@ function StatGroup({ className, ...props }: React.ComponentProps<"dl">) {
   return (
     <dl
       data-slot="stat-group"
-      className={cn(
-        "grid grid-cols-stats gap-px overflow-hidden rounded-xl border border-v2-border bg-v2-border",
-        className,
-      )}
+      className={cn("grid grid-cols-stats gap-px bg-rule", className)}
       {...props}
     />
   )
@@ -31,7 +28,7 @@ function Stat({
   return (
     <div
       data-slot="stat"
-      className={cn("flex min-w-0 flex-col gap-1 bg-card px-5 py-4", className)}
+      className={cn("flex min-w-0 flex-col gap-1 bg-card p-3 sm:p-4", className)}
     >
       <dt className="truncate text-xs font-medium text-secondary">{label}</dt>
       <dd className="flex min-w-0 items-center gap-2 type-figure text-main">

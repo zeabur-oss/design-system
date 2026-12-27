@@ -1,7 +1,7 @@
 import { cva } from "class-variance-authority"
 
 export const sidebarItemVariants = cva(
-  "group/item box-border flex h-8 w-full min-w-0 shrink-0 items-center gap-x-2 rounded-lg border border-transparent px-2 text-left type-body font-medium text-secondary transition-colors duration-150 select-none hover:text-main data-ancestor:text-main data-current:rounded-md data-current:text-nav-current data-popup-open:text-main [&_svg]:shrink-0",
+  "group/item box-border flex h-control w-full min-w-0 shrink-0 items-center gap-x-2 rounded-lg border border-transparent px-2 text-left type-body font-medium text-secondary transition-colors duration-150 select-none hover:text-main data-ancestor:text-main data-current:rounded-md data-current:text-nav-current data-popup-open:text-main [&_svg]:shrink-0",
   {
     variants: {
       tone: {
