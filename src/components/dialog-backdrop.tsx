@@ -21,9 +21,12 @@ function Backdrop({ open, ...props }: React.ComponentProps<"div"> & { open: bool
 const hiddenBy = new Map<Element, number>()
 
 /** Base UI hides the page once, as the dialog opens, and leaves the containers of an `aria-live`
- * element open. Content that loads into them later would be read behind the dialog. */
+ * element open. Content that loads into them later would be read behind the dialog.
+ * A page that the app or Base UI already hides stays theirs to show again. */
 function hidePage() {
-  const pages = [...document.querySelectorAll("main")]
+  const pages = [...document.querySelectorAll("main")].filter(
+    (page) => hiddenBy.has(page) || page.getAttribute("aria-hidden") !== "true",
+  )
   for (const page of pages) {
     hiddenBy.set(page, (hiddenBy.get(page) ?? 0) + 1)
     page.setAttribute("aria-hidden", "true")

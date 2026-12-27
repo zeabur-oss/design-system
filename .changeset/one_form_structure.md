@@ -1,5 +1,5 @@
 ---
-default: minor
+default: major
 ---
 
 # Use Section for section titles and Card for the frame
