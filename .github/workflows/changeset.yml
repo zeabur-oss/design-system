@@ -14,4 +14,4 @@ concurrency:
 jobs:
   changeset:
     name: Changelog
-    uses: zeabur-oss/.github/.github/workflows/changeset.yml@04f6352ae505034516bbe14e08f1727367a897ec # main
+    uses: zeabur-oss/.github/.github/workflows/changeset.yml@93a8fbbdc047aa14a1d4d436b63bd54d49f0bfcf # main
