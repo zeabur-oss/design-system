@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here. Versions follow [Semantic Versioning](https://semver.org/); each section comes from the change files in `.changeset/` (CONTRIBUTING.md, "Changelog and releases").
 
+## 0.2.1 (2026-12-28)
+
+### Features
+
+#### Arrange components with `Stack` and `Inline`
+
+Choose a gap by what it separates. Apps can opt in to `zeabur/no-own-spacing` and
+`zeabur/no-raw-elements` and record existing violations while they migrate. `component-map` lists
+what each component is for.
+
 ## 0.2.0 (2026-12-27)
 
 ### Breaking Changes
